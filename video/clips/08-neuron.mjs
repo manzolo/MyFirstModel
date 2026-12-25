@@ -11,7 +11,7 @@ export const scenes = [
         "This thing here is a neuron. Inputs come in from the left, each with its weight, and a single number comes out on the right", a => a.picture(1)),
     s("one", "Passo 1", "Lo addestriamo con sette scontrini. Parte da zero, e i tre numeri si muovono insieme",
         "We train it with seven receipts. It starts from zero, and the three numbers move together", async a => { await a.press(1); await a.mark(1, "mossa     0", "mossa   500"); }),
-    s("one-see", "", "Pizza sette euro, bibita due e cinquanta, consegna tre. Ha separato i prezzi, anche se vedeva solo i totali",
+    s("one-see", "", "Pizza sette euro, bibita due e cinquanta, consegna tre. Il modello vedeva solo il totale, eppure ha separato i tre prezzi",
         "Pizza seven euros, drink two fifty, delivery three. It separated the prices, though it only saw the totals", a => a.mark(1, "per il modello")),
     s("two", "Passo 2", "Ora la prova che conta: sei pizze e tre bibite, un ordine che non ha mai visto",
         "Now the test that matters: six pizzas and three drinks, an order it has never seen", a => a.press(2)),

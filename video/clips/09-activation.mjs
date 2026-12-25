@@ -12,7 +12,7 @@ export const scenes = [
     s("name", "", "Una funzione messa all'uscita del neurone si chiama funzione di attivazione. Ora il neurone è completo",
         "A function placed at the neuron's output is called an activation function. Now the neuron is complete", a => a.text("funzione di attivazione")),
     s("one", "Passo 1", "Prima senza. Il neurone risponde anche meno 0,25. E lo 0,25 non è un no convinto",
-        "First without it. The neuron even answers minus 0.25. And 0.25 is not a firm no", async a => { await a.press(1); await a.mark(1, "-0.25", " 0.25"); }),
+        "First without it. The neuron even answers minus 0.25. And 0.25 is not a firm no", async a => { await a.press(1); await a.mark(1, "0  0 ", "0  1 ", "1  0 "); }),
     s("two", "Passo 2", "Con la sigmoide è un'altra cosa: 0,93 quando sono chiusi tutti e due, quasi zero negli altri casi",
         "With the sigmoid it is another story: 0.93 when both are closed, almost zero otherwise", async a => { await a.press(2); await a.mark(2, "1  1 "); }),
     s("score", "", "Attenzione: è un punteggio, non una certezza. Un modello può dire 0,99 e sbagliare",

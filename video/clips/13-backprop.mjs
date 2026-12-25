@@ -19,7 +19,7 @@ export const scenes = [
         "Let's train the stairs light network: it learns, with twelve thousand calculations", async a => { await a.press(2); await a.mark(2, "addestramento: "); }),
     s("three", "Passo 3", "A tentativi dà lo stesso risultato, ma i calcoli diventano duecentosedicimila",
         "By trial the result is the same, but the calculations become two hundred and sixteen thousand", async a => { await a.press(3); await a.mark(3, "addestramento: "); }),
-    s("four", "Passo 4", "Ora una rete più grande, 33 pesi. Con la backpropagation i giri sono ancora dodicimila",
+    s("four", "Passo 4", "Proviamo una rete più grande: i pesi adesso sono trentatré. Con la backpropagation i giri sono ancora dodicimila",
         "Now a bigger network, 33 weights. With backpropagation the trips are still twelve thousand", async a => { await a.press(4); await a.mark(4, "33 pesi", "addestramento: "); }),
     s("five", "Passo 5", "A tentativi, invece, si aspetta. Sono quasi ottocentomila",
         "By trial, instead, we wait. They are almost eight hundred thousand", async a => { await a.press(5); await a.mark(5, "addestramento: "); }),

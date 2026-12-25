@@ -141,8 +141,8 @@ def sigmoid_curve():
     body = plot.axes("la somma del neurone", "quello che esce", [-8, -4, 0, 4, 8], [0, 0.5, 1])
     body.append(line(plot.px(-8), plot.py(0.5), plot.px(8), plot.py(0.5), "#dccbb8", 1.5, "5 5"))
     body.append(curve([(plot.px(i / 10), plot.py(1 / (1 + math.exp(-i / 10)))) for i in range(-80, 81)], CLAY))
-    body += [text(plot.px(-7.7), plot.py(0.28), "somma molto negativa: quasi 0 (no)", MUTED, "start"),
-             text(plot.px(7.9), plot.py(0.76), "somma molto positiva: quasi 1 (sì)", MUTED, "end"),
+    body += [text(plot.px(-7.7), plot.py(0.28), "molto negativa: quasi 0", MUTED, "start"),
+             text(plot.px(7.9), plot.py(0.76), "molto positiva: quasi 1", MUTED, "end"),
              circle(plot.px(0), plot.py(0.5), 6, BLUE), text(plot.px(0) + 12, plot.py(0.5) + 20, "somma 0: 0,5 (boh)", BLUE, "start")]
     return svg(700, 330, body, "La sigmoide: schiaccia qualunque somma fra 0 e 1. Somme molto negative danno quasi 0, molto positive quasi 1, zero dà 0,5.")
 
@@ -159,7 +159,7 @@ def one_line():
         body += [text(left + 100, 36, name, INK, weight="bold", size=16),
                  line(px(-0.3), py(0), px(1.35), py(0), MUTED, 1.5), line(px(0), py(-0.3), px(0), py(1.3), MUTED, 1.5),
                  text(px(1.35), py(0) + 22, "interruttore 1 →", MUTED, "end", 12),
-                 f'<text transform="translate({px(0) - 18:.0f} {py(0.2):.0f}) rotate(-90)" fill="{MUTED}" font-size="12">interruttore 2 →</text>']
+                 f'<text transform="translate({px(0) - 38:.0f} {py(0.2):.0f}) rotate(-90)" fill="{MUTED}" font-size="12">interruttore 2 →</text>']
         if cut:
             body.append(line(px(cut[0][0]), py(cut[0][1]), px(cut[1][0]), py(cut[1][1]), BLUE, 3))
         else:
@@ -188,10 +188,12 @@ def network(backward=False):
     body += [circle(out[0], out[1], 46, CLAY, CLAY), text(out[0], out[1] + 5, out[2] if not backward else "finale", "#fff", size=13, weight="bold")]
     body += [text(70, 262, "ingressi", MUTED), text(300, 276, "primo strato", MUTED), text(530, 226, "secondo strato", MUTED)]
     if backward:
-        body += [arrow(110, 60, 590, 60, GREEN, 3), text(350, 52, "avanti: si calcola la risposta", GREEN, size=13),
-                 arrow(590, 300, 110, 300, BLUE, 3), text(350, 320, "indietro: si distribuisce la colpa dell'errore", BLUE, size=13),
-                 text(640, 155, "errore", BLUE, "start", 14, "bold")]
-    return svg(700, 335 if backward else 295, body,
+        # room for the arrow: everything but the title moves down
+        body = [body[0], '<g transform="translate(0 34)">', *body[1:], "</g>"]
+        body += [arrow(110, 72, 590, 72, GREEN, 3), text(350, 64, "avanti: si calcola la risposta", GREEN, size=13),
+                 arrow(590, 330, 110, 330, BLUE, 3), text(350, 350, "indietro: si distribuisce la colpa dell'errore", BLUE, size=13),
+                 text(640, 189, "errore", BLUE, "start", 14, "bold")]
+    return svg(700, 365 if backward else 295, body,
                "Due interruttori entrano in due neuroni del primo strato, che entrano in un neurone finale."
                + (" Una freccia va avanti per calcolare la risposta, una torna indietro per distribuire la colpa." if backward else ""))
 

@@ -65,6 +65,8 @@ function actions(d) {
     async function bring(handle, { frame = true, at = 0.12 } = {}) {
         await p().evaluate(([el, frame, at]) => new Promise(done => {
             document.querySelectorAll(".spot").forEach(e => e.classList.remove("spot"));
+            const closed = el.closest("details:not([open])");
+            if (closed) closed.open = true;
             if (frame) el.classList.add("spot");
             const box = el.getBoundingClientRect();
             const room = innerHeight - box.height;
@@ -129,6 +131,10 @@ function actions(d) {
                     if (texts.some(t => line.includes(t))) { span.className = "hit"; hits++; }
                     return [span, "\n"];
                 }));
+                const last = [...out.querySelectorAll(".hit")].pop();
+                if (last && last.getBoundingClientRect().bottom > innerHeight - 30) {
+                    scrollBy({ top: last.getBoundingClientRect().bottom - innerHeight + 60, behavior: "smooth" });
+                }
                 return hits;
             }, [n - 1, texts]);
             if (!found) throw new Error(`step ${n}: no output line with ${texts.join(" | ")}`);

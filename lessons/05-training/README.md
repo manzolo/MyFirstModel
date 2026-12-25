@@ -120,10 +120,10 @@ python3 lessons/05-training/lesson.py --start 0 --moves 5
 ```
 
 Dopo 5 mosse è a 0,747: vicino, ma non arrivato. Addestrare «di più» vuol dire semplicemente fare più mosse.
+</details>
 
 Una cosa da sapere, che vale per tutte le lezioni: **ogni volta che premi Esegui si riparte da capo**. Il programma
 non si ricorda i pesi trovati la volta prima. Due volte 5 mosse non fanno 10 mosse.
-</details>
 
 ## Cosa hai visto
 
