@@ -116,7 +116,8 @@ python3 lessons/07-bias/lesson.py --moves 300
   per il modello: una pizza costa 7.00 euro, la consegna 3.00 euro
 ```
 
-Guarda `w` e `b` muoversi insieme, e la loss andare a zero. Alla fine il modello dice: **7 euro a pizza, 3
+Guarda `w` e `b` muoversi insieme, e la loss scendere quasi a zero (0,0000 vuol dire «più piccolo di quello che
+stampiamo»: il bias è 2,998, non proprio 3). Arrotondando, il modello dice: **7 euro a pizza, 3
 euro di consegna**. Controlla sugli scontrini: 7 + 3 = 10, 14 + 3 = 17. Nessuno gli ha detto il listino:
 l'ha ricostruito da quattro scontrini.
 </details>

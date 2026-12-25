@@ -23,9 +23,13 @@ quattro, tutte le combinazioni:
 | 1 | 0 | 0 |
 | 1 | 1 | 1 |
 
-Se diamo questi esempi al neurone così com'è, risponde con numeri qualunque: 0,75, oppure −0,25. Ma che
-cosa vuol dire una lampadina accesa «meno 0,25»? Noi vogliamo una risposta **fra 0 e 1**, da leggere come
-«quanto sono sicuro che sia accesa»: 0,93 vuol dire «quasi certamente sì», 0,06 «quasi certamente no».
+Se diamo questi esempi al neurone così com'è, risponde con numeri qualunque: 0,75, oppure −0,25. Potremmo
+già accontentarci e decidere: «sopra 0,5 è un sì, sotto è un no». Ma ci fa comodo di più una risposta che
+stia sempre **fra 0 e 1**, da leggere come un punteggio a favore del sì: 0,93 punta forte sul sì, 0,06 forte
+sul no, 0,5 è un «boh». (Punteggio, non certezza: un modello può dire 0,99 e sbagliare.)
+
+C'è anche un secondo motivo, più importante, che scoprirai fra due lezioni: senza questo pezzo, mettere
+insieme tanti neuroni non servirebbe a niente.
 
 Per ottenerla, dopo la somma pesata si aggiunge un ultimo passaggio: una funzione che **schiaccia**
 qualunque numero fra 0 e 1. Si chiama **sigmoide**.
@@ -65,7 +69,7 @@ python3 lessons/09-activation/lesson.py --circuit series --activation none
 
 <!-- expected -->
 ```
-due interruttori in serie, attivazione: nessuna
+due interruttori in serie, attivazione: nessuna, learning rate 0.1
   interruttori   lampadina   il neurone dice
   0  0           0            -0.25
   0  1           0             0.25
@@ -74,8 +78,8 @@ due interruttori in serie, attivazione: nessuna
   w = [0.50, 0.50]   b = -0.25   loss = 0.0625
 ```
 
-Con gli interruttori aperti dice −0,25; con tutti e due chiusi, 0,75. Ha fatto del suo meglio con una somma,
-ma le risposte non si leggono come un sì o un no, e una esce perfino dall'intervallo fra 0 e 1.
+Con gli interruttori aperti dice −0,25; con tutti e due chiusi, 0,75. Tagliando a 0,5 la risposta sarebbe
+giusta, ma i numeri sono scomodi: uno è addirittura negativo, e lo 0,25 non è un no convinto.
 </details>
 
 **Passo 2.** Ora **con** la sigmoide.
@@ -88,7 +92,7 @@ python3 lessons/09-activation/lesson.py --circuit series --activation sigmoid
 
 <!-- expected -->
 ```
-due interruttori in serie, attivazione: sigmoide
+due interruttori in serie, attivazione: sigmoide, learning rate 1
   interruttori   lampadina   il neurone dice
   0  0           0             0.00
   0  1           0             0.06
@@ -113,7 +117,7 @@ python3 lessons/09-activation/lesson.py --circuit parallel --activation sigmoid
 
 <!-- expected -->
 ```
-due interruttori in parallelo, attivazione: sigmoide
+due interruttori in parallelo, attivazione: sigmoide, learning rate 1
   interruttori   lampadina   il neurone dice
   0  0           0             0.06
   0  1           1             0.97
@@ -129,8 +133,8 @@ due circuiti diversi. Che cosa fa un neurone sta tutto nei suoi pesi.
 
 ## Cosa hai visto
 
-- Per rispondere sì o no, il neurone ha bisogno di una funzione che porti la sua somma fra 0 e 1.
-- La risposta si legge come «quanto sono sicuro».
+- La sigmoide porta la somma del neurone fra 0 e 1: sopra 0,5 lo leggiamo come sì, sotto come no.
+- È un punteggio, non una garanzia.
 - Cambiando gli esempi, lo stesso neurone impara regole diverse.
 
 ## Le parole nuove

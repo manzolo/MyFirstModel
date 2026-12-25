@@ -9,10 +9,13 @@ Abbiamo solo quattro camminate misurate, e vogliamo che la lunghezza del passo s
 
 ## L'idea
 
+Prima una comodità: da qui in avanti contiamo i passi **a migliaia**. Scriviamo 4 per dire 4000 passi, così i
+numeri restano piccoli e il risultato esce direttamente in chilometri.
+
 Scriviamo la regola lasciando **un buco** al posto del numero che non conosciamo:
 
 ```
-chilometri = ? × passi
+chilometri = ? × migliaia di passi
 ```
 
 Quel punto interrogativo è un numero che possiamo girare come una manopola. Si chiama **peso**. La regola col
@@ -28,9 +31,6 @@ Ecco le quattro camminate (i punti) e cosa dice il modello con due pesi diversi 
 
 Cambiare il peso vuol dire **inclinare la retta**. Un buon peso è quello la cui retta passa più vicino ai
 punti. Nota che i punti non stanno tutti in fila: nessuna retta li prende tutti e quattro.
-
-Per comodità contiamo i passi **a migliaia**: 2 vuol dire duemila passi. Così il peso è «chilometri ogni
-mille passi», che è lo stesso numero dei metri per passo: 0,75.
 
 ## Il codice
 

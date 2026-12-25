@@ -120,7 +120,8 @@ python3 lessons/03-valley/lesson.py --from 0.75 --to 0.76 --step 0.001
   peso 0.76   loss   0.0075  ████████████████████████████
 ```
 
-Eccolo: **0,755**. Il passo medio di chi ha fatto quelle camminate è di 75 centimetri e mezzo. Nessuno
+Eccolo: **0,755**, con una loss di circa 0,00675 (i programmi ne stampano quattro cifre: a volte leggerai
+0,0067, a volte 0,0068, ma è lo stesso fondo). Il passo medio di chi ha fatto quelle camminate è di 75 centimetri e mezzo. Nessuno
 l'ha scritto: è venuto fuori dagli esempi.
 </details>
 

@@ -41,8 +41,18 @@ def network(weights, inputs, hidden_count, activation=sigmoid):
     return activation(total)
 ```
 
-Tutti i pesi della rete stanno in **un elenco solo**, in fila: tre numeri per ogni neurone del primo strato,
-poi i pesi e il bias del neurone finale. Il primo ciclo calcola i neuroni del primo strato, il secondo fa la
+Tutti i pesi della rete stanno in **un elenco solo**, in fila. Con due neuroni nel primo strato i posti sono
+questi (Python conta partendo da 0):
+
+| posti | a chi appartengono |
+|---|---|
+| 0, 1, 2 | primo neurone: due pesi e il bias |
+| 3, 4, 5 | secondo neurone: due pesi e il bias |
+| 6, 7 | neurone finale: un peso per ognuno dei due neuroni |
+| 8 | neurone finale: il bias |
+
+`weights[3 * h: 3 * h + 3]` vuol dire «i tre posti del neurone `h`»; `weights[-1]` vuol dire «l'ultimo
+dell'elenco», cioè il bias finale. Il primo ciclo calcola i neuroni del primo strato, il secondo fa la
 somma pesata del neurone finale. Tenere i pesi in fila serve alle pendenze, che sono il solito trucco
 ripetuto per ogni numero dell'elenco:
 
@@ -69,7 +79,7 @@ python3 lessons/11-learning-layers/lesson.py --seed 1
 
 <!-- expected -->
 ```
-rete con 2 neuroni nel primo strato: 9 pesi, partiti a caso (seme 1)
+rete con 2 neuroni nel primo strato: 9 pesi, seme 1, learning rate 2
   mossa     0   loss = 0.2597  ███████████████████████████████
   mossa   500   loss = 0.2468  ██████████████████████████████
   mossa  1000   loss = 0.0055  █
@@ -100,7 +110,7 @@ python3 lessons/11-learning-layers/lesson.py --seed 2
 
 <!-- expected -->
 ```
-rete con 2 neuroni nel primo strato: 9 pesi, partiti a caso (seme 2)
+rete con 2 neuroni nel primo strato: 9 pesi, seme 2, learning rate 2
   mossa     0   loss = 0.2512  ██████████████████████████████
   mossa   500   loss = 0.1330  ████████████████
   mossa  1000   loss = 0.1277  ███████████████
@@ -116,12 +126,13 @@ rete con 2 neuroni nel primo strato: 9 pesi, partiti a caso (seme 2)
   non ha imparato (prova un altro --seed, oppure --hidden 3)
 ```
 
-Stavolta **non ce la fa**. Stesso metodo, stessi esempi, ma da questa partenza la discesa finisce in una
-conca che non è il fondo vero: da lì la pendenza non indica più nessuna direzione utile. Con tante
-manopole la valle non è più una sola, è un paesaggio di montagna, e si può restare bloccati.
+Stavolta **non ce la fa**. Stesso metodo, stessi esempi, ma dopo 3000 mosse due risposte su quattro sono
+ancora «boh», e la loss quasi non si muove più. Con tante manopole il paesaggio non è più una valle sola: ci
+sono altipiani quasi piatti e conche che non sono il punto più basso, e da certe partenze ci si finisce
+dentro.
 </details>
 
-**Passo 3.** Un rimedio: un neurone in più nel primo strato. Stesso seme sfortunato.
+**Passo 3.** Un rimedio: una rete un po' più grande, con un neurone in più nel primo strato.
 
 ```
 python3 lessons/11-learning-layers/lesson.py --seed 2 --hidden 3
@@ -131,7 +142,7 @@ python3 lessons/11-learning-layers/lesson.py --seed 2 --hidden 3
 
 <!-- expected -->
 ```
-rete con 3 neuroni nel primo strato: 13 pesi, partiti a caso (seme 2)
+rete con 3 neuroni nel primo strato: 13 pesi, seme 2, learning rate 2
   mossa     0   loss = 0.2562  ███████████████████████████████
   mossa   500   loss = 0.0152  ██
   mossa  1000   loss = 0.0033
@@ -147,8 +158,8 @@ rete con 3 neuroni nel primo strato: 13 pesi, partiti a caso (seme 2)
   ha imparato
 ```
 
-Con tre neuroni (13 pesi invece di 9) impara anche da qui. Più neuroni vuol dire più strade per scendere:
-è uno dei motivi per cui le reti vere sono grandi.
+Con tre neuroni (13 pesi invece di 9) impara. Una rete un po' più grande del necessario di solito trova più
+facilmente una strada per scendere.
 </details>
 
 **Passo 4.** E l'attivazione serve davvero? Togliamola a tutti i neuroni.
@@ -161,7 +172,7 @@ python3 lessons/11-learning-layers/lesson.py --seed 1 --activation none
 
 <!-- expected -->
 ```
-rete con 2 neuroni nel primo strato: 9 pesi, partiti a caso (seme 1)
+rete con 2 neuroni nel primo strato: 9 pesi, seme 1, learning rate 0.05
   mossa     0   loss = 2.1745  ████████████████████████████████████████
   mossa   500   loss = 0.2500  ██████████████████████████████
   mossa  1000   loss = 0.2500  ██████████████████████████████
@@ -192,7 +203,8 @@ di fare qualcosa che un neurone solo non può.
 
 - **Inizializzazione**: i valori di partenza dei pesi, scelti a caso.
 - **Seme** (*seed*): il numero da cui parte la sequenza casuale. Fissarlo rende una prova ripetibile.
-- **Minimo locale**: una conca che non è il punto più basso. La discesa può fermarsi lì.
+- **Minimo locale**: una conca che non è il punto più basso. La discesa può fermarsi lì, oppure rallentare quasi
+  del tutto su un altopiano.
 
 ## Fatto quando…
 

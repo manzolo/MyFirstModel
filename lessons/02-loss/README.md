@@ -136,16 +136,16 @@ peso = 0.75
                             diviso 4 = la loss        0.0075
 ```
 
-Intorno a 0,75 la loss scende sotto 0,01. Ma non arriva mai a zero, qualunque peso provi: le camminate non
-sono perfette, e una regola sola non può accontentarle tutte e quattro. Va bene così: cerchiamo il peso che
-sbaglia **meno**, non quello che non sbaglia mai.
+Intorno a 0,75 la loss scende sotto 0,01. Ma non arriva a zero, qualunque peso provi: le quattro camminate non
+sono perfette, e nessuna regola del tipo «peso × passi» può riprodurle tutte. Va bene così: cerchiamo il peso
+che sbaglia **meno**, non quello che non sbaglia mai.
 </details>
 
 ## Cosa hai visto
 
 - Si può riassumere «quanto sbaglia il modello» in un numero solo.
 - Con quel numero, due pesi si confrontano senza guardare niente: vince quello con la loss più bassa.
-- Con dati veri la loss non arriva a zero.
+- Con queste quattro camminate e un peso solo, la loss non può arrivare a zero.
 
 ## Le parole nuove
 

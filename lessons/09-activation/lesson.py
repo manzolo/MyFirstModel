@@ -78,16 +78,16 @@ def main(argv=None):
     parser.add_argument("--circuit", choices=sorted(CIRCUITS), default="series", help="series = in serie, parallel = in parallelo")
     parser.add_argument("--activation", choices=["sigmoid", "none"], default="sigmoid", help="con o senza attivazione")
     parser.add_argument("--moves", type=whole_number, default=2000, help="quante mosse fare (2000)")
-    parser.add_argument("--lr", type=positive_float, default=1.0, help="lunghezza della mossa (1.0)")
+    parser.add_argument("--lr", type=positive_float, help="learning rate (1.0; senza attivazione 0.1)")
     args = parser.parse_args(argv)
 
     data = CIRCUITS[args.circuit]
     activation = sigmoid if args.activation == "sigmoid" else None
-    lr = args.lr if activation else min(args.lr, 0.1)  # without the squash, long moves blow up
+    lr = args.lr or (1.0 if activation else 0.1)  # without the squash, long moves blow up
     weights, bias = train(data, activation, args.moves, lr)
 
     name = "in serie" if args.circuit == "series" else "in parallelo"
-    print(f"due interruttori {name}, attivazione: {'sigmoide' if activation else 'nessuna'}")
+    print(f"due interruttori {name}, attivazione: {'sigmoide' if activation else 'nessuna'}, learning rate {lr:g}")
     print("  interruttori   lampadina   il neurone dice")
     for inputs, truth in data:
         answer = neuron(weights, bias, inputs, activation)

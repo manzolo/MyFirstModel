@@ -47,6 +47,9 @@ MUTANTS = [
     ("12-blame", "slope_w[1] += blame * inputs[1]", "slope_w[1] += blame * inputs[0]", "second weight blamed with the first input"),
     ("13-backprop", "blame_h = blame * weights[final + h] * hidden[h] * (1 - hidden[h])",
      "blame_h = blame * hidden[h] * (1 - hidden[h])", "blame skips the joining weight"),
+    ("14-workbench", '("(loss a destra + loss a sinistra) / 2 peli", lambda right, left, nudge: (right + left) / (2 * nudge)),',
+     '("(loss a destra + loss a sinistra) / 2 peli", lambda right, left, nudge: (right - left) / (2 * nudge)),',
+     "a wrong piece that secretly works"),
     ("13-backprop", "result[final + h] += blame * hidden[h]", "result[final + h] += blame", "final weights ignore their inputs"),
 ]
 

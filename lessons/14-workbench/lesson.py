@@ -1,0 +1,94 @@
+"""Lesson 14 - the workbench: put the training back together yourself.
+
+Usage: python3 lesson.py --show
+       python3 lesson.py --choices 1111
+"""
+import argparse
+import math
+
+# Receipts from lesson 07: (pizzas, euros paid). The truth: 7 euros each, 3 for the delivery.
+ORDERS = [(1, 10), (2, 17), (3, 24), (5, 38)]
+LR = 0.05
+MOVES = 300
+
+# Four holes, three pieces to choose from for each. (what it says, what it does)
+MODEL = [
+    ("w + x + b", lambda w, b, x: w + x + b),
+    ("w * x + b", lambda w, b, x: w * x + b),
+    ("w * x", lambda w, b, x: w * x),
+]
+LOSS = [
+    ("media degli sbagli al quadrato", lambda mistakes: sum(m * m for m in mistakes) / len(mistakes)),
+    ("somma degli sbagli, col loro segno", lambda mistakes: sum(mistakes)),
+    ("lo sbaglio del primo esempio soltanto", lambda mistakes: mistakes[0] * mistakes[0]),
+]
+SLOPE = [
+    ("loss un pelo a destra", lambda right, left, nudge: right),
+    ("(loss a destra + loss a sinistra) / 2 peli", lambda right, left, nudge: (right + left) / (2 * nudge)),
+    ("(loss a destra - loss a sinistra) / 2 peli", lambda right, left, nudge: (right - left) / (2 * nudge)),
+]
+MOVE = [
+    ("peso - learning rate x pendenza", lambda weight, slope: weight - LR * slope),
+    ("peso + learning rate x pendenza", lambda weight, slope: weight + LR * slope),
+    ("peso - learning rate", lambda weight, slope: weight - LR),
+]
+HOLES = [("il modello", MODEL), ("la loss", LOSS), ("la pendenza", SLOPE), ("la mossa", MOVE)]
+
+
+def train(choices):
+    """Run the training made of the four chosen pieces. Returns w, b."""
+    model, loss_of, slope_of, move = [pieces[c - 1][1] for c, (_, pieces) in zip(choices, HOLES)]
+
+    def loss(w, b):
+        return loss_of([model(w, b, x) - truth for x, truth in ORDERS])
+
+    w, b, nudge = 0.0, 0.0, 0.001
+    for _ in range(MOVES):
+        slope_w = slope_of(loss(w + nudge, b), loss(w - nudge, b), nudge)
+        slope_b = slope_of(loss(w, b + nudge), loss(w, b - nudge), nudge)
+        w, b = move(w, slope_w), move(b, slope_b)
+        if not (math.isfinite(w) and math.isfinite(b)) or max(abs(w), abs(b)) > 1e9:
+            return math.inf, math.inf
+    return w, b
+
+
+def four_digits(text):
+    if len(text) != 4 or any(c not in "123" for c in text):
+        raise argparse.ArgumentTypeError(f"servono quattro cifre fra 1 e 3, per esempio 1111: {text}")
+    return [int(c) for c in text]
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Rimonta l'addestramento: quattro buchi, tre pezzi per ognuno.")
+    parser.add_argument("--show", action="store_true", help="mostra i pezzi fra cui scegliere")
+    parser.add_argument("--choices", type=four_digits, default=[1, 1, 1, 1], help="un pezzo per buco, per esempio 1111")
+    args = parser.parse_args(argv)
+
+    if args.show:
+        for number, (name, pieces) in enumerate(HOLES, 1):
+            print(f"buco {number}: {name}")
+            for n, (says, _) in enumerate(pieces, 1):
+                print(f"   {n})  {says}")
+        return
+
+    for number, (choice, (name, pieces)) in enumerate(zip(args.choices, HOLES), 1):
+        print(f"  buco {number}, {name}: {pieces[choice - 1][0]}")
+    w, b = train(args.choices)
+    model = MODEL[args.choices[0] - 1][1]
+    if math.isinf(w):
+        print("l'addestramento è esploso: i pesi sono diventati enormi")
+        return
+    print("  pizze   pagato   il modello dice")
+    worst = 0.0
+    for x, truth in ORDERS:
+        answer = model(w, b, x)
+        worst = max(worst, abs(answer - truth))
+        print(f"  {x:5d}   {truth:6.2f}   {answer:15.2f}")
+    if worst < 0.05:
+        print(f"funziona! una pizza {w:.2f} euro, la consegna {b:.2f} euro")
+    else:
+        print(f"non ha imparato: sbaglia fino a {worst:.2f} euro")
+
+
+if __name__ == "__main__":
+    main()

@@ -19,18 +19,19 @@ finale, esce la risposta. Lungo la strada ci si **segna tutte le risposte interm
 
 - Per il **neurone finale** è la lezione 12, tale e quale: colpa di partenza, indietro attraverso la sua
   sigmoide, divisa fra i suoi pesi in base ai suoi ingressi (che qui sono le risposte del primo strato).
-- Poi il passaggio nuovo. Quanta colpa tocca a un **neurone del primo strato**? Dipende da quanto il
-  neurone finale lo ha ascoltato, cioè dal **peso che li collega**. Peso grande: gli ha dato retta, tanta
-  colpa. Peso vicino a zero: l'ha ignorato, quasi niente. In numeri: `colpa del finale × peso che li
-  collega`.
+- Poi la tappa nuova. Quanta colpa tocca a un **neurone del primo strato**? Dipende da quanto il neurone finale
+  lo ha ascoltato, cioè dal **peso che li collega**. Peso grande: gli ha dato retta, tanta colpa. Peso vicino a
+  zero: l'ha ignorato, quasi niente. Peso negativo: gli ha dato retta **al contrario**, e la colpa cambia segno.
+  In numeri: `colpa del finale × peso che li collega`.
 - Arrivata lì, la colpa fa quello che sa: indietro attraverso la sigmoide di quel neurone, e divisa fra i
   suoi pesi in base agli interruttori.
 
 ![Una freccia va avanti per calcolare la risposta, una torna indietro per distribuire la colpa.](backprop.svg)
 
-Questo è tutto. Si chiama **backpropagation**: «propagazione all'indietro» (dell'errore). Con dieci strati
-si fa uguale: la colpa passa da uno strato a quello prima, ogni volta attraverso i pesi che li collegano.
-Un giro in avanti e uno indietro, e si hanno **tutte** le pendenze, fossero anche miliardi.
+Si chiama **backpropagation**: «propagazione all'indietro» (dell'errore). Con più strati si ripete: la colpa passa
+da uno strato a quello prima, attraverso i pesi che li collegano. Una sola aggiunta: se un neurone è ascoltato da
+**più** neuroni dello strato dopo, gli tornano più colpe, una per collegamento, e si **sommano**. Un giro in
+avanti e uno indietro, e si hanno **tutte** le pendenze, fossero anche miliardi.
 
 È il motivo per cui le reti neurali si possono addestrare davvero.
 
@@ -88,7 +89,8 @@ le 9 pendenze della rete, pesi di partenza del seme 1
   calcoli della rete: 72 a tentativi, 4 con la backpropagation
 ```
 
-Le due colonne coincidono. A tentativi la rete è stata calcolata 72 volte, con la backpropagation 4.
+Le due colonne coincidono in tutte le cifre stampate: la differenza più grande è di pochi miliardesimi, perché il
+metodo a tentativi è una stima. A tentativi la rete è stata calcolata 72 volte, con la backpropagation 4.
 </details>
 
 **Passo 2.** Addestriamo la rete con la backpropagation.
@@ -161,7 +163,8 @@ pendenze: backpropagation
   calcoli della rete durante l'addestramento: 12000
 ```
 
-Ancora 12000 calcoli: il numero dei pesi è quasi quadruplicato e il lavoro è rimasto lo stesso.
+Ancora 12000 giri in avanti, uno per esempio a ogni mossa, anche se i pesi sono quasi quadruplicati. Attenzione:
+ogni giro adesso è un po' più lungo, perché la rete è più grande. Quello che **non** cresce è il numero dei giri.
 </details>
 
 **Passo 5.** …e poi a tentativi. Ci mette qualche secondo: lo senti.
@@ -185,15 +188,17 @@ pendenze: a tentativi
   calcoli della rete durante l'addestramento: 792000
 ```
 
-792000 calcoli, sessantasei volte la backpropagation, per lo stesso identico risultato. Con 33 pesi è
-un'attesa di qualche secondo. Con un miliardo di pesi è la differenza fra «un giorno» e «mai».
+792000 giri in avanti, sessantasei volte tanti, per lo stesso risultato. Qui il numero dei giri cresce coi pesi:
+due per ogni peso, per ogni esempio, a ogni mossa. Con 33 pesi è un'attesa di qualche secondo. Con un miliardo
+di pesi non finirebbe mai.
 </details>
 
 ## Cosa hai visto
 
 - In una rete la colpa dell'errore passa da uno strato a quello prima attraverso i pesi che li collegano.
 - Un giro in avanti e uno indietro danno tutte le pendenze.
-- Il costo non cresce col numero dei pesi: per questo si possono addestrare reti enormi.
+- Una rete più grande costa di più a ogni giro, ma i giri restano sempre uno avanti e uno indietro. A tentativi ne
+  servirebbero due per ogni peso: per questo senza backpropagation le reti grandi non si addestrerebbero.
 
 ## Le parole nuove
 
@@ -208,14 +213,4 @@ un'attesa di qualche secondo. Con un miliardo di pesi è la differenza fra «un 
 
 Sai dire perché un neurone del primo strato collegato al finale con un peso vicino a zero riceve poca colpa.
 
-## Fine del capitolo Muro
-
-Fermati un momento a guardare cosa hai in mano. Un **modello** fatto di **neuroni** in **strati**, con i suoi
-**pesi** partiti a caso. Una **loss** che dice quanto sbaglia. La **backpropagation** che trova il
-**gradiente**. La **discesa del gradiente** che corregge i pesi, col suo **learning rate**. Sono tutte le
-parole che sentivi dire, e adesso le hai costruite una per una.
-
-Un modello che scrive è fatto di questi stessi pezzi: molti di più, e disposti in un modo particolare. Nel
-prossimo capitolo, **Casa**, diamo alla rete dei dati veri.
-
-← [Lezione 12](../12-blame/README.md)
+← [Lezione 12](../12-blame/README.md) · → [Lezione 14 · Rimonta tu i pezzi](../14-workbench/README.md)

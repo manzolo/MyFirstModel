@@ -80,15 +80,40 @@ def whole_number(text):
     return value
 
 
+def show_one_example():
+    """The whole trip for one example, with its numbers."""
+    weights, bias = [0.5, -0.3], 0.1
+    inputs, truth = (1, 0), 0
+    total = weights[0] * inputs[0] + weights[1] * inputs[1] + bias
+    answer = sigmoid(total)
+    start = 2 * (answer - truth) / len(SERIES)
+    through = start * answer * (1 - answer)
+    print("esempio: interruttori 1 e 0, la risposta giusta è 0")
+    print("pesi: w = [0.5, -0.3], b = 0.1")
+    print("andata")
+    print(f"  somma    = 0.5 x 1 + (-0.3) x 0 + 0.1 = {total:.4f}")
+    print(f"  risposta = sigmoide({total:.4f}) = {answer:.4f}")
+    print("ritorno")
+    print(f"  tappa 1, dalla loss:     2 x ({answer:.4f} - 0) / 4 = {start:.4f}")
+    print(f"  tappa 2, la sigmoide:    {start:.4f} x {answer:.4f} x (1 - {answer:.4f}) = {through:.4f}")
+    print(f"  tappa 3, al peso 1:      {through:.4f} x 1 = {through * inputs[0]:.4f}")
+    print(f"           al peso 2:      {through:.4f} x 0 = {through * inputs[1]:.4f}")
+    print(f"           al bias:        {through:.4f}")
+
+
 def main(argv=None):
     global calls
     parser = argparse.ArgumentParser(description="Le pendenze con una formula, invece che a tentativi.")
+    parser.add_argument("--one", action="store_true", help="il viaggio di un esempio solo, coi numeri")
     parser.add_argument("--check", action="store_true", help="confronta le pendenze dei due metodi, senza addestrare")
     parser.add_argument("--method", choices=["formula", "nudge"], default="formula", help="formula, o a tentativi (nudge)")
     parser.add_argument("--moves", type=whole_number, default=2000, help="quante mosse fare (2000)")
     parser.add_argument("--lr", type=positive_float, default=1.0, help="lunghezza della mossa (1.0)")
     args = parser.parse_args(argv)
 
+    if args.one:
+        show_one_example()
+        return
     if args.check:
         weights, bias = [0.5, -0.3], 0.1
         calls = 0

@@ -96,17 +96,17 @@ def hidden_number(text):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="La rete trova da sola i pesi per la luce delle scale.")
     parser.add_argument("--moves", type=whole_number, default=3000, help="quante mosse fare (3000)")
-    parser.add_argument("--lr", type=positive_float, default=2.0, help="lunghezza della mossa (2.0)")
+    parser.add_argument("--lr", type=positive_float, help="learning rate (2.0; senza attivazione 0.05)")
     parser.add_argument("--seed", type=int, default=1, help="il seme dei numeri casuali di partenza (1)")
     parser.add_argument("--hidden", type=hidden_number, default=2, help="quanti neuroni nel primo strato (2)")
     parser.add_argument("--activation", choices=["sigmoid", "none"], default="sigmoid", help="con o senza attivazione")
     args = parser.parse_args(argv)
 
     activation = sigmoid if args.activation == "sigmoid" else straight
-    lr = args.lr if activation is sigmoid else min(args.lr, 0.05)  # without the squash, long moves blow up
+    lr = args.lr or (2.0 if activation is sigmoid else 0.05)  # without the squash, long moves blow up
     weights, history = train(args.moves, lr, args.seed, args.hidden, activation)
 
-    print(f"rete con {args.hidden} neuroni nel primo strato: {len(weights)} pesi, partiti a caso (seme {args.seed})")
+    print(f"rete con {args.hidden} neuroni nel primo strato: {len(weights)} pesi, seme {args.seed}, learning rate {lr:g}")
     every = max(1, args.moves // 6)
     for move, value in history:
         if move % every == 0 or move == args.moves:

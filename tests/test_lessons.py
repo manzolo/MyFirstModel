@@ -360,6 +360,12 @@ class Lesson12(Base):
         self.assertAlmostEqual(slope_w[1], 0.0)
         self.assertAlmostEqual(slope_b, 0.125)
 
+    def test_one_example_by_hand(self):
+        # sum 0.6 -> sigmoid 0.6457 -> 2 * 0.6457 / 4 = 0.3228 -> x 0.6457 x 0.3543 = 0.0739
+        text = run_main(self.m, ["--one"])
+        for number in ("0.6000", "0.6457", "0.3228", "0.0739 x 0 = 0.0000"):
+            self.assertIn(number, text)
+
     def test_counts_and_same_result(self):
         text = run_main(self.m, ["--check"])
         self.assertIn("24 a tentativi, 4 con la formula", text)
@@ -398,6 +404,42 @@ class Lesson13(Base):
     def test_refuses_wrong_values(self):
         self.refused(["--hidden", "20"], "da 1 a 8")
         self.refused(["--method", "magic"], "invalid choice")
+
+
+    def test_blame_through_a_negative_joining_weight_changes_sign(self):
+        # same network, joining weight +2 and then -2: the hidden neuron's slopes must swap sign
+        # (final sum kept at 0 by the bias, so the answer is 0.5 in both cases on input (1, 1))
+        self.m.STAIRS = [((1, 1), 0)]
+        plus = self.m.slopes_by_backprop([0, 0, 0, 2, -1], 1)
+        minus = self.m.slopes_by_backprop([0, 0, 0, -2, 1], 1)
+        # blame = 2 * 0.5 * 0.25 = 0.25; through +-2 and the hidden sigmoid (0.25): +-0.125
+        self.assertAlmostEqual(plus[0], 0.125)
+        self.assertAlmostEqual(minus[0], -0.125)
+
+
+class Lesson14(Base):
+    folder = "14-workbench"
+
+    def test_only_one_combination_works(self):
+        works = []
+        for code in range(81):
+            choices = [code // 27 % 3 + 1, code // 9 % 3 + 1, code // 3 % 3 + 1, code % 3 + 1]
+            if "funziona!" in run_main(self.m, ["--choices", "".join(map(str, choices))]):
+                works.append(choices)
+        self.assertEqual(works, [[2, 1, 3, 1]])
+
+    def test_the_right_pieces_find_the_price_list(self):
+        w, b = self.m.train([2, 1, 3, 1])
+        self.assertAlmostEqual(w, 7.0, places=2)
+        self.assertAlmostEqual(b, 3.0, places=2)
+
+    def test_the_starting_combination_is_wrong(self):
+        self.assertNotIn("funziona!", run_main(self.m, ["--choices", "1111"]))
+        self.assertIn("esploso", run_main(self.m, ["--choices", "2132"]))
+
+    def test_refuses_wrong_values(self):
+        for bad in ("111", "11111", "1141", "abcd"):
+            self.refused(["--choices", bad], "servono quattro cifre fra 1 e 3")
 
 
 class Pages(unittest.TestCase):

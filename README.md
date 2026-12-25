@@ -41,7 +41,7 @@ Una lezione, un'idea sola. Ogni lezione riparte dal codice della precedente e ag
 | ✅ | **Prima di cominciare** | [00 cosa stiamo per costruire](lessons/00-rule-by-hand/README.md) |
 | ✅ | **Argilla**: un numero che impara | [01 una regola con un buco](lessons/01-one-weight/README.md) · [02 quanto sbaglia?](lessons/02-loss/README.md) · [03 la valle](lessons/03-valley/README.md) · [04 la pendenza](lessons/04-slope/README.md) · [05 l'addestramento](lessons/05-training/README.md) · [06 la lunghezza della mossa](lessons/06-learning-rate/README.md) |
 | ✅ | **Mattone**: il neurone | [07 due manopole](lessons/07-bias/README.md) · [08 il neurone](lessons/08-neuron/README.md) · [09 sì o no](lessons/09-activation/README.md) |
-| ✅ | **Muro**: la rete | [10 un neurone non basta](lessons/10-layers/README.md) · [11 la rete impara da sola](lessons/11-learning-layers/README.md) · [12 la colpa torna indietro](lessons/12-blame/README.md) · [13 la backpropagation](lessons/13-backprop/README.md) |
+| ✅ | **Muro**: la rete | [10 un neurone non basta](lessons/10-layers/README.md) · [11 la rete impara da sola](lessons/11-learning-layers/README.md) · [12 la colpa torna indietro](lessons/12-blame/README.md) · [13 la backpropagation](lessons/13-backprop/README.md) · [14 rimonta tu i pezzi](lessons/14-workbench/README.md) |
 | ⏳ | **Casa**: dati veri | cifre scritte a mano · capire se ha imparato davvero · il file dei pesi |
 | ⏳ | **Palazzo**: un modello che scrive | dal testo ai numeri · indovinare la lettera dopo · embedding · attention · il nostro piccolo GPT |
 | ⏳ | **Consegna** | addestrarlo su un testo vero · farlo scrivere · pubblicare i pesi |
@@ -57,7 +57,8 @@ cd MyFirstModel
 python3 lessons/00-rule-by-hand/lesson.py
 ```
 
-Per avere la pagina sul proprio PC: `make serve`, poi `http://localhost:8000`.
+Per avere la pagina sul proprio PC, dalla cartella del repo: `python3 tools/serve.py 8000` (oppure `make serve`), poi si
+apre `http://localhost:8000`.
 
 ## Per chi vuole controllare
 

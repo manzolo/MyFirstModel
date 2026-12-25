@@ -30,8 +30,12 @@ distanza fra i due punti. Ha un **segno** e una **grandezza**:
 
 - segno **meno**: andando a destra si scende → il peso deve crescere;
 - segno **più**: andando a destra si sale → il peso deve calare;
-- numero **grande**: terreno ripido, sei lontano dal fondo;
-- numero **vicino a zero**: quasi piatto, sei quasi arrivato.
+- numero **grande**: terreno ripido;
+- numero **vicino a zero**: terreno quasi piatto.
+
+In una valle semplice come la nostra, ripido vuol dire anche «lontano dal fondo» e piatto «quasi arrivato».
+Ma attento: la pendenza racconta solo il terreno **sotto i piedi**. Nelle reti più complicate, che vedremo
+nel capitolo Muro, si può trovare un tratto piatto anche lontano dal punto migliore.
 
 ## Il codice
 
@@ -126,18 +130,19 @@ peso = 0.755   loss = 0.0067
   è piatto: sei sul fondo della valle
 ```
 
-Piatto: a destra e a sinistra la loss è uguale. Quando la pendenza è zero non c'è più niente da migliorare.
+Piatto: a destra e a sinistra la loss è uguale. In questa valle vuol dire che siamo arrivati.
 </details>
 
 ## Cosa hai visto
 
 - Da un peso qualunque si può sapere da che parte sta il fondo, senza vedere la valle.
-- Il segno della pendenza dice la direzione, la grandezza dice quanto sei lontano.
+- Il segno della pendenza dice la direzione, la grandezza dice quanto è ripido lì dove sei.
 - Sul fondo la pendenza è zero.
 
 ## Le parole nuove
 
-- **Pendenza**: di quanto cambia la loss se sposto il peso di un pelo.
+- **Pendenza**: quanto cambia la loss, diviso quanto ho spostato il peso. Dice quanto è ripido il terreno in quel
+  punto, e verso dove.
 - **Gradiente**: il nome che si usa quando i pesi sono tanti. È l'elenco delle pendenze, una per ogni peso:
   a ognuno dice «tu cresci» o «tu cala», e di quanto conta. Con un peso solo, gradiente e pendenza sono la
   stessa cosa.

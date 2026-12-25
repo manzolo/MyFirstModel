@@ -35,6 +35,7 @@ export function makeClip(name, title, scenes) {
         await d.page.goto(`${SITE}#lessons/${name}/README.md`);
         await d.page.waitForFunction(() => document.getElementById("python-status")?.dataset.state === "ready", null, { timeout: 90000 });
         await d.page.addStyleTag({ content: STYLE });
+        await d.page.evaluate(() => { const p = document.querySelector("main h1 + p"); if (p) p.innerHTML = p.innerHTML.replace(/ · 🎬.*$/s, ""); });
         await d.page.waitForFunction(() => [...document.images].every(i => i.complete));
         await d.page.evaluate(() => window.scrollTo(0, 0));
         d.vm("DISPLAY=:0 ~/lab/video/mv.py 1560 860 0.1");

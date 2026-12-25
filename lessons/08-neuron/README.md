@@ -77,7 +77,7 @@ quanto pesa ogni cosa sul conto finale, guardando scontrini in cui pizze e bibit
 </details>
 
 **Passo 2.** Ora la prova che conta: un ordine che **non ha mai visto**. Sei pizze e tre bibite non
-compaiono in nessuno scontrino.
+compaiono in nessuno scontrino. (Il comando riparte da capo: riaddestra il neurone e poi gli fa la domanda.)
 
 ```
 python3 lessons/08-neuron/lesson.py --moves 500 --pizzas 6 --drinks 3
@@ -131,7 +131,8 @@ modello addestrato poco sbaglia sugli esempi **e** sui casi nuovi.
 
 - Un neurone: tanti ingressi, un peso per ciascuno, una somma, un bias.
 - Si addestra come tutto il resto: una pendenza per parametro.
-- Un modello addestrato bene risponde giusto anche a casi che non ha mai visto.
+- Qui il modello risponde bene anche a un ordine nuovo. Non succede da solo: per saperlo bisogna **provarlo su
+  esempi tenuti da parte**, mai usati per correggere i pesi. Ci torneremo coi dati veri.
 
 ## Le parole nuove
 

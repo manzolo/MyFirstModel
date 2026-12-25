@@ -10,7 +10,8 @@ sbagliato.
 
 ## L'idea
 
-Quel numero si chiama **learning rate** (si abbrevia `lr`): decide **quanto è lunga ogni mossa**.
+Quel numero si chiama **learning rate** (si abbrevia `lr`). La mossa è `learning rate × pendenza`: a parità di
+pendenza, un learning rate più grande fa **mosse più lunghe**.
 
 - **Troppo piccolo**: passettini da formica. Si scende, ma servono migliaia di mosse.
 - **Giusto**: poche mosse e sei sul fondo.
@@ -18,7 +19,8 @@ Quel numero si chiama **learning rate** (si abbrevia `lr`): decide **quanto è l
   di dove eri partito. Da lì la pendenza è ancora più ripida, il salto dopo è ancora più lungo. Invece di
   scendere, sali.
 
-Non c'è una formula per sceglierlo: si prova. È la prima manopola che chiunque addestri un modello impara a
+Di solito si sceglie provando, e il valore buono **cambia da un problema all'altro**: dipende dai dati e dal
+modello. Qui 0,04 esplode; nelle prossime lezioni, con altri dati, useremo 0,05 e perfino 1. È la prima manopola che chiunque addestri un modello impara a
 girare, ed è il motivo per cui un addestramento a volte «non parte» o «esplode».
 
 ## Il codice
@@ -152,7 +154,7 @@ arriva, sprecando strada. Fra 0,03 e 0,04 c'è il confine fra «arriva» ed «es
 
 ## Le parole nuove
 
-- **Learning rate** (*tasso di apprendimento*, `lr`): la lunghezza di ogni mossa.
+- **Learning rate** (*tasso di apprendimento*, `lr`): il numero per cui si moltiplica la pendenza per avere la mossa.
 - **Divergere**: quando la loss sale invece di scendere. È il segno di un learning rate troppo alto.
 - **Convergere**: quando la loss scende e si ferma. È quello che vogliamo.
 

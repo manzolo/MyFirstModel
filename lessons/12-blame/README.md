@@ -17,24 +17,30 @@ neurone solo, nella prossima sulla rete.
 Torniamo al neurone della lezione 09 (interruttori in serie). Quando sbaglia, facciamoci una domanda da
 officina: **di chi è la colpa?** Di quale peso, e quanta?
 
-Si può rispondere ragionando all'indietro, dall'errore verso i pesi, in tre passaggi:
+Si risponde camminando **all'indietro**, dall'errore verso i pesi. Facciamolo con un esempio vero: il primo
+interruttore è chiuso (1), il secondo aperto (0), quindi la lampadina è spenta e la risposta giusta è 0. Il
+neurone, coi pesi ancora sbagliati, risponde 0,65.
 
-1. **Quanto ha sbagliato la risposta.** Se il neurone dice 0,6 e doveva dire 0, la risposta è troppo alta
-   di 0,6. Questa è la colpa di partenza.
-2. **Indietro attraverso la sigmoide.** La sigmoide è piatta agli estremi e ripida al centro (guarda la
-   curva della lezione 09). Se il neurone è già molto sicuro (vicino a 0 o a 1), toccare la somma cambia
-   poco la risposta: la colpa che passa è piccola. Se è incerto (vicino a 0,5), ne passa tanta. In numeri,
-   la colpa si moltiplica per `risposta × (1 − risposta)`.
-3. **Divisa fra i pesi.** Ogni peso moltiplica il suo ingresso. Se l'ingresso era 0 (interruttore aperto),
-   quel peso non ha contribuito per niente: colpa zero. Se era 1, si prende la colpa intera. In numeri: la
-   colpa di ogni peso è `colpa × il suo ingresso`. Il bias non moltiplica niente, quindi la prende sempre
-   tutta.
+**Tappa 1: dalla loss alla risposta.** Se la risposta salisse di un pelo, di quanto salirebbe la loss? La loss è
+il quadrato dello sbaglio, e per il quadrato c'è una regola comodissima: **la pendenza del quadrato è il doppio
+del numero**. Provala: 0,60 al quadrato fa 0,3600; 0,61 al quadrato fa 0,3721. Il numero è salito di 0,01, il
+quadrato di circa 0,012: poco più di 1,2 volte tanto, cioè il doppio di 0,60. Quindi la tappa 1 è
+`2 × sbaglio`, diviso 4 perché la loss è una media di quattro esempi.
 
-Il numero che ne esce per ogni peso **è la sua pendenza**: la stessa che trovavamo a tentativi, ottenuta
-calcolando il neurone **una volta sola**.
+**Tappa 2: attraverso la sigmoide.** La sigmoide è ripida al centro e piatta agli estremi (guarda la curva della
+lezione 09). Dove è ripida, muovere la somma muove tanto la risposta; dove è piatta, quasi niente. Anche qui
+c'è una regola pronta: la sua pendenza è `risposta × (1 − risposta)`. Con 0,5 fa 0,25, il massimo; con 0,99 fa
+0,01. La colpa si **moltiplica** per questo numero.
 
-Non serve fidarsi: in questa lezione calcoliamo le pendenze in tutti e due i modi e le mettiamo una accanto
-all'altra.
+**Tappa 3: dalla somma ai pesi.** Ogni peso entra nella somma moltiplicato per il suo ingresso. Se l'ingresso è 0
+(interruttore aperto), quel peso in questo esempio non ha fatto niente: colpa zero. Se è 1, si prende la colpa
+intera. Il bias entra sempre, quindi la prende sempre intera.
+
+Il numero che arriva a ogni peso, sommato sui quattro esempi, **è la sua pendenza**: la stessa che cercavamo a
+tentativi, ma trovata calcolando il neurone una volta sola per esempio.
+
+La parola «colpa» è un'immagine; sotto c'è una pendenza, e come tutte le pendenze ha un **segno**: più vuol dire
+«questo peso deve calare», meno «deve crescere».
 
 ## Il codice
 
@@ -51,13 +57,39 @@ def slopes_by_formula(weights, bias):
     return slope_w, slope_b
 ```
 
-Le tre righe numerate sono i tre passaggi di sopra. `blame` è la colpa. Il `2` e la divisione per il numero
-di esempi vengono dalla ricetta della loss (il quadrato e la media): sono solo il modo di tenere i conti
-allineati con quelli della lezione 02.
+Le righe numerate sono le tre tappe di sopra. `blame` («colpa») è il numero che cammina all'indietro.
 
 ## Proviamo
 
-**Passo 1.** Le pendenze nei due modi, sugli stessi pesi.
+**Passo 1.** Un esempio solo, tappa per tappa, coi numeri veri.
+
+```
+python3 lessons/12-blame/lesson.py --one
+```
+
+<details><summary>Cosa dovresti vedere</summary>
+
+<!-- expected -->
+```
+esempio: interruttori 1 e 0, la risposta giusta è 0
+pesi: w = [0.5, -0.3], b = 0.1
+andata
+  somma    = 0.5 x 1 + (-0.3) x 0 + 0.1 = 0.6000
+  risposta = sigmoide(0.6000) = 0.6457
+ritorno
+  tappa 1, dalla loss:     2 x (0.6457 - 0) / 4 = 0.3228
+  tappa 2, la sigmoide:    0.3228 x 0.6457 x (1 - 0.6457) = 0.0739
+  tappa 3, al peso 1:      0.0739 x 1 = 0.0739
+           al peso 2:      0.0739 x 0 = 0.0000
+           al bias:        0.0739
+```
+
+All'andata si calcola la risposta: 0,65 invece di 0. Al ritorno la colpa parte da 0,32, attraversa la sigmoide e
+diventa 0,07, poi si divide: tutta al peso 1 e al bias, **niente** al peso 2, perché il suo interruttore era aperto.
+</details>
+
+**Passo 2.** Lo stesso per tutti e quattro gli esempi, sommati. A sinistra le pendenze trovate a tentativi, a
+destra quelle della formula.
 
 ```
 python3 lessons/12-blame/lesson.py --check
@@ -75,11 +107,11 @@ pendenze con i pesi w = [0.5, -0.3], b = 0.1
   calcoli del neurone: 24 a tentativi, 4 con la formula
 ```
 
-**Uguali**, fino alla sesta cifra. Ma guarda l'ultima riga: a tentativi il neurone è stato calcolato 24
-volte, con la formula 4 (una per esempio). Stesso risultato, un sesto del lavoro.
+Coincidono in tutte le cifre stampate. Ma guarda l'ultima riga: a tentativi il neurone è stato calcolato 24 volte,
+con la formula 4, una per esempio.
 </details>
 
-**Passo 2.** Addestriamo il neurone usando la formula.
+**Passo 3.** Addestriamo il neurone usando la formula.
 
 ```
 python3 lessons/12-blame/lesson.py --method formula
@@ -99,11 +131,10 @@ due interruttori in serie, pendenze con la formula, 2000 mosse
   calcoli del neurone durante l'addestramento: 8000
 ```
 
-Gli stessi pesi della lezione 09 (5,48 – 5,48 – −8,31) e le stesse risposte. In tutto 8000 calcoli del
-neurone.
+Gli stessi pesi della lezione 09 (5,48 – 5,48 – −8,31) e le stesse risposte, calcolando il neurone 8000 volte.
 </details>
 
-**Passo 3.** E lo stesso addestramento col metodo vecchio.
+**Passo 4.** E lo stesso addestramento a tentativi.
 
 ```
 python3 lessons/12-blame/lesson.py --method nudge
@@ -123,27 +154,25 @@ due interruttori in serie, pendenze a tentativi, 2000 mosse
   calcoli del neurone durante l'addestramento: 48000
 ```
 
-Identico risultato, ma 48000 calcoli: sei volte tanto. E qui i parametri sono tre. Il costo del metodo a
-tentativi cresce con il numero dei pesi; quello della formula no.
+Stesso risultato, ma 48000 calcoli: sei volte tanto. E qui i parametri sono solo tre: a tentativi servono due
+ricalcoli **per ogni parametro**, e più parametri ci sono più il divario cresce.
 </details>
 
 ## Cosa hai visto
 
-- La pendenza di ogni peso si può calcolare ragionando all'indietro dall'errore, invece che a tentativi.
+- La pendenza di ogni peso si può calcolare camminando all'indietro dall'errore, invece che a tentativi.
 - I due modi danno gli stessi numeri: uno si usa per lavorare, l'altro per controllare.
-- La formula costa un solo calcolo del neurone per esempio, quanti che siano i pesi.
+- La formula non deve ricalcolare tutto due volte per ogni peso: basta un'andata e un ritorno per esempio.
 
 ## Le parole nuove
 
-- **Derivata**: il nome che la matematica dà alla pendenza calcolata con una formula invece che a tentativi.
-  È la stessa cosa che usi dalla lezione 04.
-- **Regola della catena** (*chain rule*): il principio usato qui. Se l'errore passa attraverso più passaggi
-  uno dopo l'altro (pesi → somma → sigmoide → risposta), la colpa si ottiene **moltiplicando** l'effetto di
-  ogni passaggio, andando all'indietro.
+- **Derivata**: il nome matematico della pendenza in un punto preciso. Spostare il peso di un pelo ne dà una stima
+  ottima; le formule di questa lezione la danno esatta.
+- **Regola della catena** (*chain rule*): il principio usato qui. Se l'errore attraversa più tappe una dopo l'altra
+  (peso → somma → sigmoide → risposta → loss), la pendenza totale è il **prodotto** delle pendenze di ogni tappa.
 
 ## Fatto quando…
 
-Hai visto le due colonne del passo 1 coincidere, e sai dire perché un peso con l'ingresso a 0 non riceve
-colpa.
+Guardando il passo 1, sai dire perché il peso 2 riceve colpa zero.
 
 ← [Lezione 11](../11-learning-layers/README.md) · → [Lezione 13 · La backpropagation](../13-backprop/README.md)
