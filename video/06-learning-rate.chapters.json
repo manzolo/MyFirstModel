@@ -1,0 +1,30 @@
+[
+ {
+  "label": "Inizio",
+  "t": 0.1
+ },
+ {
+  "label": "L'idea",
+  "t": 8.8
+ },
+ {
+  "label": "Passo 1",
+  "t": 24.3
+ },
+ {
+  "label": "Passo 2",
+  "t": 31.1
+ },
+ {
+  "label": "Passo 3",
+  "t": 41.3
+ },
+ {
+  "label": "Passo 4",
+  "t": 58.9
+ },
+ {
+  "label": "In breve",
+  "t": 69.0
+ }
+]

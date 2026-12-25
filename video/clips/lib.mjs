@@ -29,13 +29,13 @@ const STYLE = `
 // Short form for a scene: s("id", "chapter or empty", "italiano", "english", a => a.step(1))
 export const s = (id, label, it, en, act) => ({ id, it, en, ...(label && { label }), ...(act && { do: act }) });
 
-export function makeClip(name, title, scenes) {
+export function makeClip(name, title, scenes, page = `lessons/${name}`) {
     const seconds = voiceSeconds(name);
     const cues = scenes.map(({ id, it, en }) => ({ id, it, en }));
 
     async function setup(d) {
         await d.page.goto("about:blank");
-        await d.page.goto(`${SITE}#lessons/${name}/README.md`);
+        await d.page.goto(`${SITE}#${page}/README.md`);
         await d.page.waitForFunction(() => document.getElementById("python-status")?.dataset.state === "ready", null, { timeout: 90000 });
         await d.page.addStyleTag({ content: STYLE });
         await d.page.evaluate(() => { const p = document.querySelector("main h1 + p"); if (p) p.innerHTML = p.innerHTML.replace(/ · 🎬.*$/s, ""); });
@@ -138,6 +138,24 @@ function actions(d) {
                 return hits;
             }, [n - 1, texts]);
             if (!found) throw new Error(`step ${n}: no output line with ${texts.join(" | ")}`);
+        },
+        // Open the n-th "what you should see" box and colour some of its lines.
+        async expected(n, ...texts) {
+            const box = await p().locator("main details:not(.transcript)").nth(n - 1).elementHandle();
+            const hits = await p().evaluate(([el, texts]) => {
+                el.open = true;
+                const pre = el.querySelector("pre");
+                let hits = 0;
+                pre.replaceChildren(...pre.textContent.split("\n").flatMap(line => {
+                    const span = document.createElement("span");
+                    span.textContent = line || " ";
+                    if (texts.some(t => line.includes(t))) { Object.assign(span.style, { background: "#7a4a10", color: "#fff" }); hits++; }
+                    return [span, "\n"];
+                }));
+                return hits;
+            }, [box, texts]);
+            if (texts.length && !hits) throw new Error(`box ${n}: no line with ${texts.join(" | ")}`);
+            await bring(box, { frame: false, at: 0.1 });
         },
         output: async n => bring(await form(n).elementHandle(), { frame: false, at: 0.04 }),
         wait: ms => d.sleep(dry ? 0 : ms),

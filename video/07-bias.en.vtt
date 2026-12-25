@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:08.674
+So far the model had a single knob. Now we add another one, and to see why we need it we go to a pizzeria
+
+00:00:09.473 --> 00:00:17.897
+We have four receipts: how many pizzas, and how much was paid. One pizza ten euros, two pizzas seventeen
+
+00:00:18.354 --> 00:00:27.180
+Two pizzas do not cost twice as much as one. There is something you always pay: the delivery. A single weight can't express it
+
+00:00:28.154 --> 00:00:37.463
+So the rule gets a second hole. The weight is the price of a pizza, and the fixed number added at the end is called the bias
+
+00:00:38.454 --> 00:00:45.975
+Training works exactly as before: each knob has its own slope, and every move shifts both
+
+00:00:46.969 --> 00:00:54.422
+First without the bias, to see the trouble. The loss stops at 2, and never drops further
+
+00:00:54.879 --> 00:00:59.954
+Now with both knobs. The loss drops almost to zero
+
+00:01:00.406 --> 00:01:08.361
+And the model has recovered the price list: seven euros a pizza, three for delivery. Nobody had told it
+
+00:01:08.820 --> 00:01:18.407
+With only twenty moves the sums are almost right already, but it thinks delivery costs 2.40. The bias is the slowest to arrive
+
+00:01:18.864 --> 00:01:26.125
+If a model can't express the right rule, more training won't help. You have to give it the missing piece

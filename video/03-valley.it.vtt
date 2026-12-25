@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:05.783
+Adesso abbiamo un voto per ogni peso. Che forma ha, se li proviamo tutti in fila?
+
+00:00:07.329 --> 00:00:16.144
+Ha la forma di una valle. Ai lati la loss è alta, in mezzo c'è un fondo. Il peso che cerchiamo è quello sul fondo
+
+00:00:17.487 --> 00:00:25.730
+Proviamo sedici pesi, da zero a 1,5. Ogni riga è un peso, e la striscia è la sua loss
+
+00:00:26.187 --> 00:00:34.942
+Le strisce si accorciano, poi si allungano di nuovo: è la valle, messa di lato. Il fondo è vicino a 0,8
+
+00:00:35.401 --> 00:00:41.567
+Ingrandisco il fondo: da 0,7 a 0,8, a passi più piccoli
+
+00:00:42.021 --> 00:00:50.474
+E ancora di più. Eccolo: 0,755. È il peso migliore per queste quattro camminate
+
+00:00:50.930 --> 00:00:57.388
+Allora abbiamo finito? No. Provare tutto funziona solo perché il peso è uno
+
+00:00:57.844 --> 00:01:02.997
+Con tre pesi, sedici valori per ognuno, i tentativi diventano già più di quattromila
+
+00:01:04.645 --> 00:01:10.754
+Con dieci pesi sono più di mille miliardi. E i modelli veri di pesi ne hanno miliardi
+
+00:01:11.873 --> 00:01:17.460
+Serve un modo per scendere al fondo senza vedere tutta la valle. È la prossima lezione

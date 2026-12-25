@@ -8,7 +8,7 @@
 //        node tools/check-page.mjs --shots DIR   (also saves screenshots there)
 
 import { spawn, execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, mkdirSync, writeFileSync, readdirSync } from "node:fs";
+import { mkdtempSync, rmSync, mkdirSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -133,6 +133,22 @@ for (const lesson of readdirSync(join(ROOT, "lessons")).sort()) {
     }
     if (lesson.startsWith("01")) { await js("window.scrollTo(0, 0)"); await shot("lesson-01-top.png"); }
     if (lesson.startsWith("10")) { await js("document.querySelector('#page img').scrollIntoView({block: 'start'}); window.scrollBy(0, -70)"); await shot("lesson-10-figure.png"); }
+}
+await open("lessons/06-learning-rate/README.md");
+
+// 2b. every lesson that has a video shows it, with its steps, its subtitles and the transcript
+const pages = ["lessons", "pytorch"].flatMap(chapter => readdirSync(join(ROOT, chapter)).filter(n => /^\d\d-/.test(n)).sort()
+    .map(n => [`${chapter}/${n}/README.md`, (chapter === "pytorch" ? "pytorch-" : "") + n]));
+for (const [page, video] of pages) {
+    if (!existsSync(join(ROOT, "video", `${video}.mp4`))) { console.log(`--   ${video}: no video yet`); continue; }
+    await open(page);
+    await waitFor("transcript", () => js("!!document.querySelector('.transcript p')"));
+    await waitFor("video ready", () => js("document.querySelector('.video video').readyState >= 1"));
+    await js("document.querySelectorAll('.video-steps button')[2].click()");
+    await waitFor("jump", () => js("document.querySelector('.video video').currentTime > 5"));
+    const seen = await js("(() => { const v = document.querySelector('.video video'); v.pause(); return [v.duration, v.textTracks.length, document.querySelectorAll('.video-steps button').length]; })()");
+    check(seen[0] > 40 && seen[1] === 2 && seen[2] >= 4, `${video}: plays ${Math.round(seen[0])} s, ${seen[1]} subtitle tracks, ${seen[2]} buttons that jump`);
+    if (video.startsWith("00")) { await js("window.scrollTo(0, 0)"); await sleep(800); await shot("video.png"); }
 }
 await open("lessons/06-learning-rate/README.md");
 

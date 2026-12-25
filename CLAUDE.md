@@ -59,6 +59,12 @@ chiama `main(argv)` dello stesso `lesson.py`. In locale: `make serve`.
   pulsante «Ferma».
 - **Da misurare prima di prometterlo**: quanto ci mette il browser ad addestrare il modello finale.
 
+## Il capitolo PyTorch
+
+`pytorch/NN-name/`: si lancia dal terminale con `.venv/bin/python` (venv del progetto: `torch`, `numpy`), mai nella pagina, che
+lo mostra soltanto. I dati stanno in `pytorch/data/`, i pesi prodotti in `pytorch/out/` (fuori da git). Riquadri con
+`make expected-pytorch`, test con `make test-pytorch`. I video filmano la pagina con le uscite vere: la VM non ha la scheda video.
+
 ## Test
 
 `make test` prima di ogni commit. Due parti:
@@ -70,13 +76,13 @@ chiama `main(argv)` dello stesso `lesson.py`. In locale: `make serve`.
   deve passare), poi il difetto (deve fallire). Lezione nuova → almeno un mutante nuovo sulla riga che conta.
 - `tests/site.test.mjs` (Node, senza dipendenze): il renderer, e che ogni lezione resti dentro quello che sa.
 - `make check-page`, dopo ogni modifica a `site/` o a una lezione: Chrome senza finestra, «Esegui» su ogni
-  passo, confronto col terminale, valore sbagliato, «Ferma», schermo stretto. Non sta in `make test` perché
+  passo, confronto col terminale, valore sbagliato, «Ferma», schermo stretto, ogni video col suo salto ai passi. Non sta in `make test` perché
   vuole Chrome e la rete.
 
 ## Video
 
-Regole e formato in `video/README.md`. Un video per lezione, stessi passi numerati della pagina; si girano
-con la skill `cameraman` dopo che il capitolo è stato fatto da Andrea.
+Procedura in `video/README.md`. Un video per lezione, stessi passi numerati della pagina. Cambia il testo o l'uscita di una
+lezione → si rilegge il suo copione in `video/clips/` e, se serve, si rigira quel video soltanto.
 
 ## Pubblicazione
 

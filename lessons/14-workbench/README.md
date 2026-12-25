@@ -22,8 +22,8 @@ pizza e 3 di consegna. Per ogni buco hai **tre pezzi** fra cui scegliere, e uno 
 
 ## Il codice
 
-La scelta si scrive con quattro cifre, una per buco. `2131` vuol dire: pezzo 2 per il modello, pezzo 1 per la loss, pezzo
-3 per la pendenza, pezzo 1 per la mossa. Il programma monta quei pezzi e fa **davvero** 300 mosse di addestramento: non ti
+La scelta si scrive con quattro cifre, una per buco. Per esempio `1233` vuol dire: pezzo 1 per il modello, pezzo 2 per la
+loss, pezzo 3 per la pendenza, pezzo 3 per la mossa. Il programma monta quei pezzi e fa **davvero** 300 mosse di addestramento: non ti
 dà un voto, ti fa vedere cosa succede.
 
 ```python
@@ -67,6 +67,7 @@ Prima di andare avanti, scegline uno per buco e scrivi le quattro cifre da qualc
 </details>
 
 **Passo 2.** Monta. Parti da 1111, che è sbagliato, e correggi un buco alla volta finché non leggi «funziona!».
+Una correzione giusta può non bastare a vedere un miglioramento: finché resta un altro pezzo sbagliato, può esplodere lo stesso.
 
 ```
 python3 lessons/14-workbench/lesson.py --choices 1111

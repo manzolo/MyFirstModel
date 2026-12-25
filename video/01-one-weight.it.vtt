@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:07.277
+Nella lezione scorsa la regola l'avevamo scritta noi. Adesso facciamo finta di non sapere quanto è lungo un passo
+
+00:00:08.973 --> 00:00:16.288
+Prima una comodità: contiamo i passi a migliaia. Scriviamo 4 per dire quattromila passi
+
+00:00:16.742 --> 00:00:21.895
+Poi scriviamo la regola lasciando un buco, al posto del numero che non conosciamo
+
+00:00:23.328 --> 00:00:30.810
+Quel buco è una manopola da girare. Si chiama peso. La regola col buco è il nostro primo modello
+
+00:00:31.263 --> 00:00:38.674
+I punti sono le quattro camminate vere. Le rette sono quello che dice il modello, con due pesi diversi
+
+00:00:39.348 --> 00:00:47.356
+Proviamo il peso 0,5. Per ogni camminata ci sono due strisce: la verità, e quello che dice il modello
+
+00:00:47.808 --> 00:00:55.482
+Il modello sta sempre sotto. Sull'ultima camminata sbaglia di oltre due chilometri. Il peso è troppo piccolo
+
+00:00:56.321 --> 00:01:03.721
+Giro la manopola su 0,8. Adesso le strisce quasi coincidono, ma il modello va un po' troppo lungo
+
+00:01:04.176 --> 00:01:12.696
+Con 0,7 torna un po' troppo corto. Il numero buono sta lì in mezzo, fra 0,7 e 0,8
+
+00:01:13.152 --> 00:01:22.739
+Funziona, ma siamo noi a guardare e a decidere. Per farlo fare al computer serve un voto: un numero che dica quanto sbaglia il peso

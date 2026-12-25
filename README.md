@@ -42,12 +42,14 @@ Una lezione, un'idea sola. Ogni lezione riparte dal codice della precedente e ag
 | ✅ | **Argilla**: un numero che impara | [01 una regola con un buco](lessons/01-one-weight/README.md) · [02 quanto sbaglia?](lessons/02-loss/README.md) · [03 la valle](lessons/03-valley/README.md) · [04 la pendenza](lessons/04-slope/README.md) · [05 l'addestramento](lessons/05-training/README.md) · [06 la lunghezza della mossa](lessons/06-learning-rate/README.md) |
 | ✅ | **Mattone**: il neurone | [07 due manopole](lessons/07-bias/README.md) · [08 il neurone](lessons/08-neuron/README.md) · [09 sì o no](lessons/09-activation/README.md) |
 | ✅ | **Muro**: la rete | [10 un neurone non basta](lessons/10-layers/README.md) · [11 la rete impara da sola](lessons/11-learning-layers/README.md) · [12 la colpa torna indietro](lessons/12-blame/README.md) · [13 la backpropagation](lessons/13-backprop/README.md) · [14 rimonta tu i pezzi](lessons/14-workbench/README.md) |
+| ✅ | **In casa, con PyTorch**: sul proprio PC | [1 l'officina](pytorch/01-setup/README.md) · [2 la stessa rete](pytorch/02-same-network/README.md) · [3 le cifre e l'esame](pytorch/03-digits/README.md) · [4 il file dei pesi](pytorch/04-weights-file/README.md) · [5 un modello che scrive](pytorch/05-writer/README.md) |
 | ⏳ | **Casa**: dati veri | cifre scritte a mano · capire se ha imparato davvero · il file dei pesi |
 | ⏳ | **Palazzo**: un modello che scrive | dal testo ai numeri · indovinare la lettera dopo · embedding · attention · il nostro piccolo GPT |
 | ⏳ | **Consegna** | addestrarlo su un testo vero · farlo scrivere · pubblicare i pesi |
 
-Fino alla Consegna tutto è Python puro, poi NumPy, con i conti scritti a mano: per questo gira anche nella
-pagina. Le parole incontrate fin qui stanno nel [glossario](glossary.md).
+Le lezioni 00–14 sono Python puro, con i conti scritti a mano: per questo girano anche nella pagina, e così sarà
+per i capitoli in preparazione (⏳). Il capitolo PyTorch invece si fa sul proprio PC, dal terminale: nella pagina si
+legge e si guarda. Si può fare subito dopo il Muro. Le parole incontrate fin qui stanno nel [glossario](glossary.md).
 
 ## Dal terminale
 
@@ -67,11 +69,12 @@ make test
 ```
 
 Ogni lezione ha i suoi risultati attesi, calcolati a mano, e ogni riquadro «cosa dovresti vedere» è
-confrontato con quello che il comando stampa davvero. Poi i test vengono messi alla prova: si rompe apposta
+confrontato con quello che il comando stampa davvero. (I programmi del capitolo PyTorch hanno i loro
+test a parte: `make test-pytorch`.) Poi i test vengono messi alla prova: si rompe apposta
 una riga per volta in una copia delle lezioni e si controlla che se ne accorgano. `make check-page` apre la
 pagina in un Chrome senza finestra, preme «Esegui» su ogni passo e confronta con il terminale.
 
 ## Licenze
 
 Tutto aperto. Codice: MIT. Testi delle lezioni e figure: CC BY-SA 4.0. Dati: solo di pubblico dominio o con
-licenza libera, dichiarata nella lezione che li usa. Vedi [`LICENSE`](LICENSE).
+licenza libera, dichiarata nella lezione che li usa (*Pinocchio* è di pubblico dominio, le cifre sono CC BY 4.0). Vedi [`LICENSE`](LICENSE).

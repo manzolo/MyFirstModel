@@ -28,6 +28,10 @@ finale, esce la risposta. Lungo la strada ci si **segna tutte le risposte interm
 
 ![Una freccia va avanti per calcolare la risposta, una torna indietro per distribuire la colpa.](backprop.svg)
 
+Coi numeri. La colpa del finale, già passata per la sua sigmoide, è 0,04. Il peso che lo collega al neurone A è −2: tornando
+indietro diventa 0,04 × −2 = −0,08. Il neurone A aveva risposto 0,5, quindi la sua sigmoide moltiplica per 0,5 × 0,5 = 0,25: resta
+−0,02. Se i suoi ingressi erano 1 e 0, il primo peso prende −0,02, il secondo 0, il bias −0,02.
+
 Si chiama **backpropagation**: «propagazione all'indietro» (dell'errore). Con più strati si ripete: la colpa passa
 da uno strato a quello prima, attraverso i pesi che li collegano. Una sola aggiunta: se un neurone è ascoltato da
 **più** neuroni dello strato dopo, gli tornano più colpe, una per collegamento, e si **sommano**. Un giro in

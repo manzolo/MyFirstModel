@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:03.899
+Questa è la lezione in cui il computer comincia a imparare da solo
+
+00:00:05.617 --> 00:00:16.893
+Siamo ancora nella nebbia. Senti la pendenza, fai un passo in discesa. Risenti la pendenza, un altro passo. E così fino al fondo
+
+00:00:17.349 --> 00:00:23.750
+In numeri è una riga sola: il peso nuovo è il peso vecchio, meno un pezzetto della pendenza
+
+00:00:25.221 --> 00:00:33.048
+Dove è ripido le mosse sono lunghe, vicino al fondo si accorciano da sole. Ripetere questa mossa è l'addestramento
+
+00:00:34.379 --> 00:00:39.880
+Partiamo dal peso zero, il modello che non sa niente. Venti mosse
+
+00:00:40.332 --> 00:00:54.406
+Dopo una mossa è a 0,45. Dopo otto è già a 0,75. Alla fine arriva a 0,755: lo stesso numero trovato provandoli tutti
+
+00:00:54.866 --> 00:01:04.357
+E se partiamo dall'altra parte? Da 1,5 il peso scende, invece di salire, e arriva nello stesso posto
+
+00:01:04.814 --> 00:01:13.985
+Con cinque mosse soltanto si ferma a 0,747: vicino, ma non arrivato. Addestrare di più vuol dire fare più mosse
+
+00:01:14.442 --> 00:01:21.799
+Attenzione: ogni volta che premi Esegui si riparte da capo. Il programma non ricorda i pesi della volta prima
+
+00:01:23.028 --> 00:01:32.686
+Nessuno ha scritto 0,755 nel programma. L'ha trovato lui, da quattro esempi. Questo è un modello addestrato

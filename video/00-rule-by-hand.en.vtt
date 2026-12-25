@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:09.482
+Hello! In this course we build a small artificial intelligence model together, from scratch. You need no prior knowledge
+
+00:00:10.044 --> 00:00:17.636
+Let's start from a normal program. A person knows the rule, writes it down, and the computer just does the sum
+
+00:00:18.702 --> 00:00:24.715
+But many rules nobody can write. What is the rule for spotting a cat in a photo?
+
+00:00:26.217 --> 00:00:34.364
+So we turn the game around. We give the computer many examples with the right answer, and it finds the rule
+
+00:00:34.822 --> 00:00:41.198
+A rule found this way is called a model. The work of finding it is called training
+
+00:00:41.836 --> 00:00:49.983
+Let's try the normal program. One step is 75 centimetres: how many kilometres are four thousand steps?
+
+00:00:50.441 --> 00:00:58.449
+I press the Run button. Three kilometres: the computer did one multiplication, with the rule we gave it
+
+00:00:59.956 --> 00:01:08.519
+I change the number in the box, ten thousand steps, and press again. Same rule, only the data changes
+
+00:01:08.973 --> 00:01:14.240
+And now the question that changes everything. What if we did not know how long a step is?
+
+00:01:16.132 --> 00:01:22.465
+We would only have walks already done, with steps and kilometres measured. These are the examples
+
+00:01:24.004 --> 00:01:33.175
+They are not perfect: four thousand steps here make 3.1 kilometres, not 3. Real life is always like that
+
+00:01:33.635 --> 00:01:39.716
+In the next lesson the computer will have to dig the rule out of these: four walks

@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:07.277
+Last time we wrote the rule ourselves. Now let's pretend we don't know how long a step is
+
+00:00:08.973 --> 00:00:16.288
+First, a convenience: we count steps in thousands. We write 4 to mean four thousand steps
+
+00:00:16.742 --> 00:00:21.895
+Then we write the rule leaving a hole where the unknown number goes
+
+00:00:23.328 --> 00:00:30.810
+That hole is a knob we can turn. It is called a weight. The rule with the hole is our first model
+
+00:00:31.263 --> 00:00:38.674
+The dots are the four real walks. The lines are what the model says, with two different weights
+
+00:00:39.348 --> 00:00:47.356
+Let's try the weight 0.5. Each walk has two bars: the truth, and what the model says
+
+00:00:47.808 --> 00:00:55.482
+The model is always short. On the last walk it is off by over two kilometres. The weight is too small
+
+00:00:56.321 --> 00:01:03.721
+I turn the knob to 0.8. Now the bars almost match, but the model goes a little too far
+
+00:01:04.176 --> 00:01:12.696
+With 0.7 it is a little short again. The good number is in between, from 0.7 to 0.8
+
+00:01:13.152 --> 00:01:22.739
+It works, but we are the ones looking and deciding. For the computer to do it we need a mark: a number saying how wrong the weight is

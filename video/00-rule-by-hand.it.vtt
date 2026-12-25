@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:09.482
+Ciao! In questo corso costruiamo insieme, da zero, un piccolo modello di intelligenza artificiale. Non serve sapere niente prima
+
+00:00:10.044 --> 00:00:17.636
+Partiamo da un programma normale. Una persona conosce la regola, la scrive, e il computer fa solo il conto
+
+00:00:18.702 --> 00:00:24.715
+Ma tante regole nessuno le sa scrivere. Qual è la regola per riconoscere un gatto in una foto?
+
+00:00:26.217 --> 00:00:34.364
+Allora si rovescia il gioco. Al computer diamo tanti esempi con la risposta giusta, e la regola la trova lui
+
+00:00:34.822 --> 00:00:41.198
+La regola trovata così si chiama modello. Il lavoro di trovarla si chiama addestramento
+
+00:00:41.836 --> 00:00:49.983
+Proviamo il programma normale. Un passo è lungo 75 centimetri: quanti chilometri sono quattromila passi?
+
+00:00:50.441 --> 00:00:58.449
+Premo il pulsante Esegui. Tre chilometri: il computer ha fatto una moltiplicazione, con la regola che gli abbiamo dato noi
+
+00:00:59.956 --> 00:01:08.519
+Cambio il numero nella casella, diecimila passi, e premo di nuovo. La regola è la stessa, cambia solo il dato
+
+00:01:08.973 --> 00:01:14.240
+E adesso la domanda che cambia tutto. E se non sapessimo quanto è lungo il passo?
+
+00:01:16.132 --> 00:01:22.465
+Avremmo solo delle camminate già fatte, con i passi e i chilometri misurati. Questi sono gli esempi
+
+00:01:24.004 --> 00:01:33.175
+Non sono perfetti: quattromila passi qui fanno 3,1 chilometri, non 3. Nella vita vera è sempre così
+
+00:01:33.635 --> 00:01:39.716
+Nella prossima lezione il computer dovrà tirare fuori la regola proprio da qui: da quattro camminate

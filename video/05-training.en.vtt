@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:03.899
+This is the lesson where the computer starts learning on its own
+
+00:00:05.617 --> 00:00:16.893
+We are still in the fog. Feel the slope, take a step down. Feel it again, another step. And so on to the bottom
+
+00:00:17.349 --> 00:00:23.750
+In numbers it is a single line: the new weight is the old weight, minus a little piece of the slope
+
+00:00:25.221 --> 00:00:33.048
+Where it is steep the moves are long, near the bottom they get shorter by themselves. Repeating this move is training
+
+00:00:34.379 --> 00:00:39.880
+We start from weight zero, the model that knows nothing. Twenty moves
+
+00:00:40.332 --> 00:00:54.406
+After one move it is at 0.45. After eight, already at 0.75. In the end it reaches 0.755: the same number we found by trying them all
+
+00:00:54.866 --> 00:01:04.357
+And if we start from the other side? From 1.5 the weight goes down instead of up, and reaches the same place
+
+00:01:04.814 --> 00:01:13.985
+With only five moves it stops at 0.747: close, but not there. Training more means making more moves
+
+00:01:14.442 --> 00:01:21.799
+Careful: every time you press Run it starts over. The program does not remember the weights from last time
+
+00:01:23.028 --> 00:01:32.686
+Nobody wrote 0.755 in the program. It found it, from four examples. This is a trained model

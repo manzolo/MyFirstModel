@@ -70,6 +70,18 @@ for (const lesson of lessons) {
     });
 }
 
+for (const lesson of readdirSync(join(ROOT, "pytorch")).filter(name => /^\d\d-/.test(name))) {
+    test(`pytorch ${lesson}: readable on the page, never run by it`, () => {
+        const markdown = readFileSync(join(ROOT, "pytorch", lesson, "README.md"), "utf8");
+        const html = render(markdown);
+        assert.equal(count(html, /class="run"/g), 0, "PyTorch does not run in the browser");
+        assert.equal(count(markdown, /^\*\*Passo \d+\.\*\*/gm), count(markdown, /<!-- expected/g), "one real output per step");
+        assert.ok(!/<!-- expected[^>]*-->\n```\n```/.test(markdown), "an expected box is empty: run make expected-pytorch");
+        const outsideCode = html.replace(/<pre>[\s\S]*?<\/pre>/g, "").replace(/<code>[\s\S]*?<\/code>/g, "");
+        assert.ok(!/\*\*|```|\]\(|<!--/.test(outsideCode), "leftover Markdown in the page");
+    });
+}
+
 for (const page of ["README.md", "glossary.md"]) {
     test(`${page} renders with nothing left over`, () => {
         const html = render(readFileSync(join(ROOT, page), "utf8"));

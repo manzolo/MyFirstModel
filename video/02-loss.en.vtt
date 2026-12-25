@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:06.957
+The computer can't judge bars by eye. It needs a single number saying how wrong a weight is
+
+00:00:08.545 --> 00:00:18.089
+We build it in three moves. First: the mistake on each walk, what the model says minus the truth
+
+00:00:18.544 --> 00:00:27.480
+Second: we multiply each mistake by itself. It becomes always positive, and big mistakes count much more
+
+00:00:28.201 --> 00:00:35.128
+Third: we take the average. That number is called the loss. The lower, the better
+
+00:00:35.580 --> 00:00:43.823
+Here are the sums for the weight 0.5, one row per walk. The mistake, and next to it the mistake squared
+
+00:00:44.278 --> 00:00:52.443
+At the bottom is the mark: about 1.96. On its own it says little. It is there to compare
+
+00:00:52.902 --> 00:01:03.427
+With the weight 0.8 the loss drops to 0.07: almost thirty times lower. Now even a computer can compare
+
+00:01:03.885 --> 00:01:14.261
+With 0.7 it is a bit higher, almost 0.1. So of the two 0.8 is better, with no need to judge by eye
+
+00:01:14.719 --> 00:01:26.023
+I try 0.75, and the loss drops again. But it never reaches zero: the walks are not perfect, and one weight can't please them all
+
+00:01:26.479 --> 00:01:32.922
+From here on, training means one precise thing: finding the weight with the lowest loss

@@ -1,4 +1,4 @@
-.PHONY: help test serve check-page expected figures
+.PHONY: help test test-pytorch serve check-page expected figures
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/'
@@ -8,11 +8,17 @@ test: ## Known results for every lesson and for the page renderer, then prove th
 	python3 tests/mutants.py
 	node --test --test-reporter=dot tests/site.test.mjs
 
+test-pytorch: ## Test the PyTorch chapter (needs .venv with torch)
+	.venv/bin/python -m unittest -q tests.test_pytorch
+
 serve: ## Serve the page at http://localhost:8000 (the lessons, runnable in the browser)
 	python3 tools/serve.py 8000
 
 expected: ## Paste the real output of every command into the boxes of the lesson pages
 	python3 tools/fill-expected.py
+
+expected-pytorch: ## The same for the PyTorch chapter (trains the models again, needs .venv)
+	python3 tools/fill-expected.py --pytorch
 
 figures: ## Redraw the pictures of the lessons
 	python3 tools/figures.py

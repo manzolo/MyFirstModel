@@ -114,6 +114,9 @@ python3 lessons/06-learning-rate/lesson.py --lr 0.04 --moves 8
 **Esplode.** Guarda il peso: 1,8, poi −0,7, poi 2,8, poi −2,1. Salta da un versante all'altro, ogni volta
 più lontano. La loss raddoppia a ogni mossa. Un learning rate troppo alto non è «più veloce»: non
 funziona proprio.
+
+(Se provi con 2000 mosse, a un certo punto il peso si blocca su un numero assurdo, di quattordici cifre. Non è
+guarito: è talmente grande che spostarlo «di un pelo» non cambia più niente, e la pendenza non si riesce a misurare.)
 </details>
 
 **Passo 4.** Cerca il confine: 0,03.

@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:06.957
+Il computer non può guardare le strisce a occhio. Gli serve un numero solo, che dica quanto sbaglia un peso
+
+00:00:08.545 --> 00:00:18.089
+Lo costruiamo in tre mosse. La prima: lo sbaglio di ogni camminata, cioè quello che dice il modello, meno la verità
+
+00:00:18.544 --> 00:00:27.480
+La seconda: moltiplichiamo ogni sbaglio per sé stesso. Così diventa sempre positivo, e gli sbagli grandi pesano molto di più
+
+00:00:28.201 --> 00:00:35.128
+La terza: facciamo la media. Quel numero si chiama loss. Più è basso, meglio è
+
+00:00:35.580 --> 00:00:43.823
+Ecco i conti per il peso 0,5, una riga per camminata. Lo sbaglio, e accanto lo sbaglio al quadrato
+
+00:00:44.278 --> 00:00:52.443
+In fondo c'è il voto: circa 1,96. Da solo non dice molto. Serve per confrontare
+
+00:00:52.902 --> 00:01:03.427
+Con il peso 0,8 la loss scende a 0,07: quasi trenta volte più bassa. Adesso il confronto lo può fare anche un computer
+
+00:01:03.885 --> 00:01:14.261
+Con 0,7 viene un po' più alta, quasi 0,1. Quindi fra i due è meglio 0,8, e non serve più guardare a occhio
+
+00:01:14.719 --> 00:01:26.023
+Provo 0,75, e la loss scende ancora. Ma non arriva a zero: le camminate non sono perfette, e un peso solo non può accontentarle tutte
+
+00:01:26.479 --> 00:01:32.922
+Da qui in avanti addestrare vuol dire una cosa precisa: trovare il peso con la loss più bassa
