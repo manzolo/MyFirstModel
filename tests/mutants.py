@@ -12,6 +12,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,33 +60,33 @@ def tests_pass(lessons_dir, folder):
     return result.returncode == 0 and "Ran 0 tests" not in result.stderr
 
 
+def check(mutant):
+    """Return (ok, line to print) for one mutant."""
+    folder, old, new, what = mutant
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / "lessons"
+        shutil.copytree(ROOT / "lessons", copy)
+        target = copy / folder / "lesson.py"
+        source = target.read_text()
+        if source.count(old) != 1:
+            return False, f"BROKEN  {folder}: {old!r} found {source.count(old)} times, expected 1"
+        if not tests_pass(copy, folder):
+            return False, f"BROKEN  {folder}: the identical copy does not pass (control failed)"
+        target.write_text(source.replace(old, new))
+        if tests_pass(copy, folder):
+            return False, f"MISSED  {folder}: {what}"
+        return True, f"caught  {folder}: {what}"
+
+
 def main():
-    failures = 0
-    for folder, old, new, what in MUTANTS:
-        with tempfile.TemporaryDirectory() as tmp:
-            copy = Path(tmp) / "lessons"
-            shutil.copytree(ROOT / "lessons", copy)
-            target = copy / folder / "lesson.py"
-            source = target.read_text()
-
-            if source.count(old) != 1:
-                print(f"BROKEN  {folder}: {old!r} found {source.count(old)} times, expected 1")
-                failures += 1
-                continue
-            if not tests_pass(copy, folder):
-                print(f"BROKEN  {folder}: the identical copy does not pass (control failed)")
-                failures += 1
-                continue
-
-            target.write_text(source.replace(old, new))
-            if tests_pass(copy, folder):
-                print(f"MISSED  {folder}: {what}")
-                failures += 1
-            else:
-                print(f"caught  {folder}: {what}")
-
-    print(f"{len(MUTANTS) - failures}/{len(MUTANTS)} mutants caught")
-    return 1 if failures else 0
+    # every mutant works on its own copy, so they can run side by side
+    with ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 1)) as pool:
+        results = list(pool.map(check, MUTANTS))
+    for _, line in results:
+        print(line)
+    good = sum(ok for ok, _ in results)
+    print(f"{good}/{len(MUTANTS)} mutants caught")
+    return 0 if good == len(MUTANTS) else 1
 
 
 if __name__ == "__main__":

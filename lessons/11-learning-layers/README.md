@@ -113,7 +113,7 @@ rete con 2 neuroni nel primo strato: 9 pesi, partiti a caso (seme 2)
   0  1           1             0.50
   1  0           1             0.98
   1  1           0             0.50
-  non ha imparato: prova un altro --seed, più --moves o un neurone in più (--hidden 3)
+  non ha imparato (prova un altro --seed, oppure --hidden 3)
 ```
 
 Stavolta **non ce la fa**. Stesso metodo, stessi esempi, ma da questa partenza la discesa finisce in una
@@ -174,7 +174,7 @@ rete con 2 neuroni nel primo strato: 9 pesi, partiti a caso (seme 1)
   0  1           1             0.50
   1  0           1             0.50
   1  1           0             0.50
-  non ha imparato: prova un altro --seed, più --moves o un neurone in più (--hidden 3)
+  non ha imparato (prova un altro --seed, oppure --hidden 3)
 ```
 
 Torna il «boh»: 0,50 a tutto. Senza attivazione, mettere neuroni in strati **non serve a niente**: una

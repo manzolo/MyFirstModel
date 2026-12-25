@@ -139,7 +139,8 @@ def main(argv=None):
     weights = train(method, args.moves, args.lr, args.seed, args.hidden)
     used = calls
     name = "backpropagation" if args.method == "backprop" else "a tentativi"
-    print(f"rete con {args.hidden} neuroni nel primo strato ({len(weights)} pesi), pendenze: {name}, {args.moves} mosse")
+    print(f"{args.hidden} neuroni nel primo strato, {len(weights)} pesi, {args.moves} mosse")
+    print(f"pendenze: {name}")
     print("  interruttori   lampadina   la rete dice")
     for inputs, truth in STAIRS:
         answer, _ = network(weights, inputs, args.hidden)

@@ -115,7 +115,7 @@ def main(argv=None):
     for inputs, truth in STAIRS:
         print(f"  {inputs[0]}  {inputs[1]}           {truth}           {network(weights, inputs, args.hidden, activation):6.2f}")
     final = history[-1][1]
-    print("  ha imparato" if final < 0.01 else "  non ha imparato: prova un altro --seed, più --moves o un neurone in più (--hidden 3)")
+    print("  ha imparato" if final < 0.01 else "  non ha imparato (prova un altro --seed, oppure --hidden 3)")
 
 
 if __name__ == "__main__":

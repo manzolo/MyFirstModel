@@ -101,7 +101,8 @@ python3 lessons/13-backprop/lesson.py --method backprop
 
 <!-- expected -->
 ```
-rete con 2 neuroni nel primo strato (9 pesi), pendenze: backpropagation, 3000 mosse
+2 neuroni nel primo strato, 9 pesi, 3000 mosse
+pendenze: backpropagation
   interruttori   lampadina   la rete dice
   0  0           0             0.02
   0  1           1             0.98
@@ -124,7 +125,8 @@ python3 lessons/13-backprop/lesson.py --method nudge
 
 <!-- expected -->
 ```
-rete con 2 neuroni nel primo strato (9 pesi), pendenze: a tentativi, 3000 mosse
+2 neuroni nel primo strato, 9 pesi, 3000 mosse
+pendenze: a tentativi
   interruttori   lampadina   la rete dice
   0  0           0             0.02
   0  1           1             0.98
@@ -148,7 +150,8 @@ python3 lessons/13-backprop/lesson.py --hidden 8 --method backprop
 
 <!-- expected -->
 ```
-rete con 8 neuroni nel primo strato (33 pesi), pendenze: backpropagation, 3000 mosse
+8 neuroni nel primo strato, 33 pesi, 3000 mosse
+pendenze: backpropagation
   interruttori   lampadina   la rete dice
   0  0           0             0.02
   0  1           1             0.98
@@ -171,7 +174,8 @@ python3 lessons/13-backprop/lesson.py --hidden 8 --method nudge
 
 <!-- expected -->
 ```
-rete con 8 neuroni nel primo strato (33 pesi), pendenze: a tentativi, 3000 mosse
+8 neuroni nel primo strato, 33 pesi, 3000 mosse
+pendenze: a tentativi
   interruttori   lampadina   la rete dice
   0  0           0             0.02
   0  1           1             0.98
