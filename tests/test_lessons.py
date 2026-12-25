@@ -8,6 +8,7 @@ import contextlib
 import importlib.util
 import io
 import os
+import re
 import unittest
 from pathlib import Path
 
@@ -119,6 +120,12 @@ class Lesson03(unittest.TestCase):
         values = [value for _, _, value in self.m.train(0.0, 0.04, 10)]
         self.assertGreater(values[-1], values[0])
 
+    def test_exploding_training_does_not_crash(self):
+        # 2000 steps at lr 0.04 reach absurd numbers: the run must end, not raise
+        history = self.m.train(0.0, 0.04, 2000)
+        self.assertEqual(len(history), 2001)
+        self.assertGreater(history[-1][2], 1e20)
+
     def test_rejects_bad_arguments(self):
         for argv, message in (
             (["--lr", "0"], "must be greater than 0"),
@@ -130,6 +137,31 @@ class Lesson03(unittest.TestCase):
                 with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()) as err:
                     self.m.main(argv)
                 self.assertIn(message, err.getvalue())
+
+
+class Pages(unittest.TestCase):
+    """The "Atteso" box under a command must show what that command really prints."""
+
+    STEP = re.compile(
+        r"```\npython3 lessons/(?P<folder>[\w-]+)/lesson\.py(?P<args>[^\n]*)\n```\n+"
+        r"<details><summary>[^\n]*</summary>\n+```\n(?P<expected>.*?)\n```", re.S)
+
+    def test_expected_boxes_match_real_output(self):
+        checked = 0
+        for page in sorted(LESSONS.glob("*/README.md")):
+            for step in self.STEP.finditer(page.read_text()):
+                self.assertEqual(step["folder"], page.parent.name)
+                real = run_main(load(step["folder"]), step["args"].split()).rstrip("\n").split("\n")
+                shown = step["expected"].split("\n")
+                if "  ..." in shown:  # a long output shown as its first and last lines
+                    cut = shown.index("  ...")
+                    head, tail = shown[:cut], shown[cut + 1:]
+                    real = real[:len(head)] + real[len(real) - len(tail):]
+                    shown = head + tail
+                with self.subTest(page=page.parent.name, args=step["args"].strip()):
+                    self.assertEqual([line.rstrip() for line in shown], [line.rstrip() for line in real])
+                checked += 1
+        self.assertGreaterEqual(checked, 13)
 
 
 if __name__ == "__main__":

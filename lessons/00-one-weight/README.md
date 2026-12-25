@@ -83,6 +83,11 @@ Molto meglio, ma ora sbaglia per eccesso: un po' troppo grande.
 </details>
 
 **Passo 3.** Prova ancora due o tre pesi fra 0,5 e 0,8 e tieni quello che ti sembra il migliore.
+
+```
+python3 lessons/00-one-weight/lesson.py --w 0.7
+```
+
 Ti accorgerai che decidere «a occhio» quale sia il migliore, guardando quattro righe, non è comodo.
 
 ## La parola nuova

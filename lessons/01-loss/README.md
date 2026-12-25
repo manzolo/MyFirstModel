@@ -28,11 +28,11 @@ def loss(w, data=WALKS):
     total = 0.0
     for x, y in data:
         error = predict(w, x) - y
-        total += error ** 2
+        total += error * error
     return total / len(data)
 ```
 
-Riga per riga: per ogni camminata calcolo lo sbaglio, lo elevo al quadrato (`** 2`), sommo; alla fine divido
+Riga per riga: per ogni camminata calcolo lo sbaglio, lo moltiplico per sé stesso (cioè lo elevo al quadrato), sommo; alla fine divido
 per quante sono.
 
 ## Lo proviamo
@@ -99,6 +99,10 @@ Gira la testa a sinistra: è una valle. Il fondo sta fra 0,7 e 0,8.
 </details>
 
 **Passo 4.** Cerca il fondo a mano: prova pesi fra 0,7 e 0,8 finché la loss non smette di scendere.
+
+```
+python3 lessons/01-loss/lesson.py --w 0.75
+```
 
 <details><summary>Atteso</summary>
 

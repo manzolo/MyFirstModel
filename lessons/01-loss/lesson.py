@@ -18,7 +18,7 @@ def loss(w, data=WALKS):
     total = 0.0
     for x, y in data:
         error = predict(w, x) - y
-        total += error ** 2
+        total += error * error
     return total / len(data)
 
 

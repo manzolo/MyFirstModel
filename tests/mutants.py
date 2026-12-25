@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # (lesson folder, text to find exactly once, replacement, what it breaks)
 MUTANTS = [
     ("00-one-weight", "return w * x", "return w + x", "model adds instead of multiplying"),
-    ("01-loss", "total += error ** 2", "total += error", "errors are not squared"),
+    ("01-loss", "total += error * error", "total += error", "errors are not squared"),
     ("01-loss", "return total / len(data)", "return total", "sum instead of mean"),
     ("02-slope", "/ (2 * eps)", "/ eps", "slope twice too steep"),
     ("02-slope", "elif s < 0:", "elif s > 0:", "advice points uphill"),
