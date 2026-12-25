@@ -26,6 +26,9 @@ const STYLE = `
     .run-out { max-height: none !important; }
     .run-out .hit { background: #7a4a10; display: inline-block; min-width: 100%; }`;
 
+// Short form for a scene: s("id", "chapter or empty", "italiano", "english", a => a.step(1))
+export const s = (id, label, it, en, act) => ({ id, it, en, ...(label && { label }), ...(act && { do: act }) });
+
 export function makeClip(name, title, scenes) {
     const seconds = voiceSeconds(name);
     const cues = scenes.map(({ id, it, en }) => ({ id, it, en }));
