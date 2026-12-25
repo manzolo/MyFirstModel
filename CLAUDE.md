@@ -15,38 +15,33 @@ repo della collana EDU per capire una cosa.
 
 ## Come si lavora
 
-- **Una lezione alla volta.** Claude la scrive, Andrea la fa, dice dove non torna, Claude riscrive *quella*.
-  Non si scrive il capitolo dopo finché quello prima non è chiaro a lui.
-- **In chat un passo per messaggio**: il comando, la scommessa, poi si aspetta cosa vede. L'atteso e il
-  perché dopo.
-- **Dove Andrea inciampa è materiale**: il punto va nella pagina (spiegato meglio) e nel copione del video.
+- **Chi legge non sa niente.** La prima stesura (2026-12-25, quattro lezioni) partiva da «peso» e «loss» senza dire cos'è
+  un modello: Andrea si è fermato alla prima lezione («non ci capisco già niente»). Si prende per mano: ogni lezione comincia
+  da dove si è arrivati, spiega perché serve il pezzo nuovo, e solo dopo lo nomina.
+- Una lezione scritta non è una lezione fatta: è fatta quando l'ha provata Andrea. Dove inciampa è materiale: si
+  riscrive *quella* pagina, e se serve si rigira il video.
+- In chat, facendo una lezione insieme: un passo per messaggio, poi si aspetta cosa vede.
 - Se Andrea è fuori e ascolta soltanto: frasi brevi, un'immagine, niente simboli né tabelle.
 
 ## Com'è fatta una lezione
 
-Cartella `lessons/NN-name/` con `README.md` (italiano) e `lesson.py`. Ordine fisso della pagina: Perché ci
-serve · L'idea · Lo scriviamo · Lo proviamo · La parola nuova · Fatto quando…
+Cartella `lessons/NN-name/` con `README.md` (italiano), `lesson.py` e le figure SVG (`tools/figures.py`, dagli stessi
+numeri delle lezioni). Ordine fisso: Dove siamo · L'idea · Il codice · Proviamo · Cosa hai visto · Le parole nuove · Fatto
+quando…
 
-- **Un concetto solo.** Se ne servono due, sono due lezioni.
-- **Il codice nuovo sta in 5–15 righe**, sotto il segno `# --- new in this lesson`; il file intero resta
-  leggibile in una schermata o due. Ogni `lesson.py` è autosufficiente: ricopia quello che serve dalle
-  lezioni prima, non importa da loro.
-- **Python puro, zero dipendenze**, finché si può. NumPy entra quando i cicli diventano lenti, e lo si dice.
-  **Tutto il percorso fino alla Consegna è Python puro + NumPy** (deciso da Andrea il 2026-12-25), con la
-  backpropagation scritta a mano fino al piccolo GPT: così ogni lezione gira anche nella pagina. PyTorch nel
-  browser non gira: ha il suo capitolo finale «In casa, con PyTorch» (chiesto lo stesso giorno), da terminale,
-  col venv del progetto.
-- **Si prova senza editor**: ogni valore da cambiare è un argomento (`--w`, `--lr`). Un comando per passo.
-  È una regola di accessibilità, non una comodità: il percorso deve poterlo fare chi usa solo la tastiera, o
-  poco anche quella.
-- **I passi sono numerati** e ognuno ha l'uscita vera in un `<details>` «Atteso». L'uscita si incolla da
-  un'esecuzione vera, non si scrive a memoria; se il codice cambia, si rilancia e si riincolla.
-- **Una parola nuova entra solo nella lezione che la costruisce**, e da lì in `glossary.md`. Non si usa un
-  termine che non è ancora nato; se serve, si dice in parole.
-- **Un'immagine concreta per lezione**, presa dalla vita (i passi e i chilometri, la valle nella nebbia).
-- Seme fisso ovunque ci sia del caso: stesso comando, stessa uscita, sempre.
-- Codice, nomi di file e uscita dei programmi in inglese; lezioni in italiano. La versione inglese delle
-  pagine si fa a capitolo chiuso.
+- **Un'idea sola per lezione.** Se ne servono due, sono due lezioni.
+- **Una parola tecnica non si usa prima di averla costruita**; nasce in una lezione e da lì entra in `glossary.md`.
+- **Un esempio concreto dalla vita** (passi e chilometri, scontrini della pizzeria, interruttori e lampadina), tenuto per
+  più lezioni di fila: cambiare esempio costa fatica a chi impara.
+- **Il codice nuovo sta in poche righe**, sotto `# --- new in this lesson`, ed è spiegato nella pagina; si può saltare.
+  Ogni `lesson.py` è autosufficiente: ricopia quello che serve, non importa dalle altre lezioni.
+- **Python puro**, NumPy quando i cicli diventano lenti (e lo si dice). Fino alla Consegna niente altro, così tutto gira nella
+  pagina. PyTorch nel browser non gira: ha un capitolo suo, da terminale, col venv del progetto.
+- **Si prova senza editor**: ogni valore è un argomento (`--weight`, `--lr`), un comando per passo. È accessibilità.
+- **L'uscita vera nei riquadri**: sotto `<!-- expected -->` la incolla `make expected`; mai a mano. I numeri citati nel testo
+  intorno vanno riletti contro il riquadro.
+- Righe stampate entro 74 caratteri: oltre, nella pagina escono dal riquadro.
+- Seme fisso ovunque ci sia del caso. Codice e nomi di file in inglese; **quello che il programma stampa è in italiano**.
 
 ## La pagina
 

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" role="img" font-family="system-ui, sans-serif" font-size="15">
+<title>A sinistra un programma: regola e dati entrano, escono le risposte. A destra un modello: dati e risposte entrano, esce la regola.</title>
+<rect width="840" height="240" rx="12" fill="#faf5ee"/>
+<text x="170.0" y="36.0" fill="#2b211b" text-anchor="middle" font-size="17" font-weight="bold">Un programma normale</text>
+<rect x="30" y="60" width="120" height="50" rx="10" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<text x="90.0" y="91.0" fill="#2b211b" text-anchor="middle" font-size="15" font-weight="normal">la regola</text>
+<rect x="30" y="130" width="120" height="50" rx="10" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<text x="90.0" y="161.0" fill="#2b211b" text-anchor="middle" font-size="15" font-weight="normal">i dati</text>
+<line x1="150.0" y1="85.0" x2="190.8" y2="109.0" stroke="#2b211b" stroke-width="2.5" stroke-linecap="round"/><polygon points="196.0,112.0 185.1,110.6 189.4,103.2" fill="#2b211b"/>
+<line x1="150.0" y1="155.0" x2="190.8" y2="131.0" stroke="#2b211b" stroke-width="2.5" stroke-linecap="round"/><polygon points="196.0,128.0 189.4,136.8 185.1,129.4" fill="#2b211b"/>
+<rect x="200" y="95" width="70" height="50" rx="10" fill="#a4481f" stroke="#a4481f" stroke-width="2"/>
+<text x="235.0" y="126.0" fill="#fff" text-anchor="middle" font-size="15" font-weight="bold">PC</text>
+<line x1="270.0" y1="120.0" x2="300.0" y2="120.0" stroke="#2b211b" stroke-width="2.5" stroke-linecap="round"/><polygon points="306.0,120.0 295.9,124.3 295.9,115.7" fill="#2b211b"/>
+<text x="322.0" y="125.0" fill="#2b211b" text-anchor="start" font-size="15" font-weight="normal">le risposte</text>
+<text x="170.0" y="215.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">la regola la scrive una persona</text>
+<line x1="425.0" y1="20.0" x2="425.0" y2="230.0" stroke="#dccbb8" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 6"/>
+<text x="620.0" y="36.0" fill="#2b211b" text-anchor="middle" font-size="17" font-weight="bold">Un modello che impara</text>
+<rect x="450" y="60" width="120" height="50" rx="10" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<text x="510.0" y="91.0" fill="#2b211b" text-anchor="middle" font-size="15" font-weight="normal">i dati</text>
+<rect x="450" y="130" width="120" height="50" rx="10" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<text x="510.0" y="161.0" fill="#2b211b" text-anchor="middle" font-size="15" font-weight="normal">le risposte</text>
+<line x1="570.0" y1="85.0" x2="610.8" y2="109.0" stroke="#2b211b" stroke-width="2.5" stroke-linecap="round"/><polygon points="616.0,112.0 605.1,110.6 609.4,103.2" fill="#2b211b"/>
+<line x1="570.0" y1="155.0" x2="610.8" y2="131.0" stroke="#2b211b" stroke-width="2.5" stroke-linecap="round"/><polygon points="616.0,128.0 609.4,136.8 605.1,129.4" fill="#2b211b"/>
+<rect x="620" y="95" width="70" height="50" rx="10" fill="#a4481f" stroke="#a4481f" stroke-width="2"/>
+<text x="655.0" y="126.0" fill="#fff" text-anchor="middle" font-size="15" font-weight="bold">PC</text>
+<line x1="690.0" y1="120.0" x2="720.0" y2="120.0" stroke="#2b211b" stroke-width="2.5" stroke-linecap="round"/><polygon points="726.0,120.0 715.9,124.3 715.9,115.7" fill="#2b211b"/>
+<text x="742.0" y="125.0" fill="#2b211b" text-anchor="start" font-size="15" font-weight="normal">la regola</text>
+<text x="620.0" y="215.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">la regola la trova il computer, dagli esempi</text>
+</svg>

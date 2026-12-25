@@ -22,7 +22,7 @@ const SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const profile = mkdtempSync(join(tmpdir(), "mfm-chrome-"));
-const server = spawn("python3", ["-m", "http.server", String(WEB_PORT), "--bind", "127.0.0.1"], { cwd: ROOT, stdio: "ignore" });
+const server = spawn("python3", ["tools/serve.py", String(WEB_PORT)], { cwd: ROOT, stdio: "ignore" });
 const chrome = spawn(process.env.CHROME || "google-chrome", [
     "--headless=new", "--disable-gpu", "--no-sandbox",
     `--user-data-dir=${profile}`, `--remote-debugging-port=${CHROME_PORT}`,
@@ -95,7 +95,7 @@ async function run(n, args = null) {
         form.querySelector('.run-out').textContent = '';
         form.requestSubmit();
     })()`);
-    await waitFor("run finished", () => js(`document.querySelectorAll('form.run')[${n}].querySelector('.run-stop').hidden`), 30);
+    await waitFor("run finished", () => js(`document.querySelectorAll('form.run')[${n}].querySelector('.run-stop').hidden`), 120);
     return js(`document.querySelectorAll('form.run')[${n}].querySelector('.run-out').textContent`);
 }
 
@@ -109,7 +109,7 @@ function terminal(script, args) {
 
 // 1. the home page, and a link from it to a lesson
 check(await open("README.md"), "home page opens and Python loads");
-check((await js("document.querySelector('#page table a').getAttribute('href')")) === "#lessons/00-one-weight/README.md",
+check((await js("document.querySelector('#page table a').getAttribute('href')")) === "#lessons/00-rule-by-hand/README.md",
     "a link to a lesson stays inside the page");
 await shot("home.png");
 
@@ -125,21 +125,26 @@ for (const lesson of readdirSync(join(ROOT, "lessons")).sort()) {
         const expected = terminal(script, argText ? argText.split(/\s+/) : []);
         check(shown === expected && shown.length > 0, `${lesson} step ${n + 1} (${argText || "no values"}): page = terminal`);
     }
-    if (lesson.startsWith("03")) {
+    const pictures = await js("[...document.querySelectorAll('#page img')].map(i => i.complete && i.naturalWidth > 0)");
+    check(pictures.every(Boolean), `${lesson}: ${pictures.length} picture(s) shown`);
+    if (lesson.startsWith("06")) {
         await js("document.querySelectorAll('form.run')[2].scrollIntoView({block: 'start'}); window.scrollBy(0, -70)");
-        await shot("lesson-03-step-3.png");
+        await shot("lesson-06-step-3.png");
     }
+    if (lesson.startsWith("01")) { await js("window.scrollTo(0, 0)"); await shot("lesson-01-top.png"); }
+    if (lesson.startsWith("10")) { await js("document.querySelector('#page img').scrollIntoView({block: 'start'}); window.scrollBy(0, -70)"); await shot("lesson-10-figure.png"); }
 }
+await open("lessons/06-learning-rate/README.md");
 
 // 3. a wrong value is refused in the page with the same words as in the terminal
 const refused = await run(0, "--lr 0");
-check(refused === terminal("lessons/03-training/lesson.py", ["--lr", "0"]) && refused.includes("must be greater than 0"),
+check(refused === terminal("lessons/06-learning-rate/lesson.py", ["--lr", "0"]) && refused.includes("deve essere maggiore di 0"),
     "a wrong value is refused with the terminal's own message");
 
 // 4. a run that would take minutes can be stopped, and Python comes back
 await js(`(() => {
     const form = document.querySelectorAll('form.run')[0];
-    form.querySelector('.run-args').value = '--steps 30000000';
+    form.querySelector('.run-args').value = '--moves 30000000';
     form.requestSubmit();
 })()`);
 await waitFor("stop button shown", () => js("!document.querySelectorAll('form.run')[0].querySelector('.run-stop').hidden"), 10);
@@ -148,13 +153,13 @@ await js("document.querySelectorAll('form.run')[0].querySelector('.run-stop').cl
 check((await js("document.querySelectorAll('form.run')[0].querySelector('.run-out').textContent")).endsWith("(fermato)\n"),
     "a long run can be stopped");
 await waitFor("Python back after a stop", () => js("document.getElementById('python-status').dataset.state === 'ready'"));
-check((await run(1, "--lr 0.001 --steps 5")) === terminal("lessons/03-training/lesson.py", ["--lr", "0.001", "--steps", "5"]),
+check((await run(1, "--lr 0.001 --moves 5")) === terminal("lessons/06-learning-rate/lesson.py", ["--lr", "0.001", "--moves", "5"]),
     "after a stop the next run works");
 
 // 5. a narrow screen, and no errors in the page
-await open("lessons/01-loss/README.md", 400);
+await open("lessons/02-loss/README.md", 400);
 check(await js("document.documentElement.scrollWidth <= window.innerWidth"), "no sideways scrolling on a 400 px screen");
-await shot("lesson-01-narrow.png");
+await shot("lesson-02-narrow.png");
 check(pageErrors.length === 0, `no JavaScript errors in the page${pageErrors.length ? ": " + pageErrors.join(" | ") : ""}`);
 
 console.log(failures ? `${failures} check(s) failed` : "all checks passed");

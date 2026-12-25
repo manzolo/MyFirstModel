@@ -4,7 +4,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render, inline } from "../site/markdown.js";
@@ -26,6 +26,13 @@ test("blocks: known input, expected output", () => {
     assert.equal(render("| a | b |\n|---|---|\n| 1 | 2 |"),
         "<table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table>");
     assert.equal(render("```\nif a < b:\n    pass\n```"), "<pre><code>if a &lt; b:\n    pass</code></pre>");
+});
+
+test("pictures, and comments left for whoever edits the lesson", () => {
+    assert.equal(render("![una valle](valley.svg)"), '<figure><img src="valley.svg" alt="una valle"></figure>');
+    assert.equal(render("prima\n\n<!-- expected head=6 -->\ndopo"), "<p>prima</p>\n<p>dopo</p>");
+    assert.equal(render("<details><summary>Atteso</summary>\n\n<!-- expected -->\n```\n42\n```\n</details>"),
+        "<details><summary>Atteso</summary><pre><code>42</code></pre></details>");
 });
 
 test("a command block becomes runnable, with its arguments", () => {
@@ -53,7 +60,13 @@ for (const lesson of lessons) {
         assert.ok(html.includes(`data-script="lessons/${lesson}/lesson.py"`), "commands run this lesson's file");
         assert.equal(count(html, /<details>/g), count(html, /<\/details>/g));
         const outsideCode = html.replace(/<pre>[\s\S]*?<\/pre>/g, "").replace(/<code>[\s\S]*?<\/code>/g, "");
-        assert.ok(!/\*\*|```|\]\(/.test(outsideCode), "leftover Markdown in the page");
+        assert.ok(!/\*\*|```|\]\(|<!--/.test(outsideCode), "leftover Markdown in the page");
+        assert.ok(!/<pre><code><\/code><\/pre>/.test(html), "an expected box is empty: run tools/fill-expected.py");
+        assert.equal(count(markdown, /^## Dove siamo$/gm) + count(markdown, /^## Proviamo$/gm) + count(markdown, /^## Le parole nuove$/gm), 3,
+            "a lesson has its fixed sections");
+        for (const [, picture] of markdown.matchAll(/^!\[[^\]]*\]\(([^)]+)\)/gm)) {
+            assert.ok(existsSync(join(ROOT, "lessons", lesson, picture)), `missing picture ${picture}`);
+        }
     });
 }
 

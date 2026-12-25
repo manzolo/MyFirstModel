@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 275" role="img" font-family="system-ui, sans-serif" font-size="15">
+<title>Un neurone: ogni ingresso è moltiplicato per il suo peso, tutto viene sommato, si aggiunge il bias ed esce un numero.</title>
+<rect width="700" height="275" rx="12" fill="#faf5ee"/>
+<text x="360.0" y="34.0" fill="#2b211b" text-anchor="middle" font-size="17" font-weight="bold">Un neurone</text>
+<rect x="40" y="70" width="110" height="50" rx="10" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<text x="95.0" y="100.0" fill="#2b211b" text-anchor="middle" font-size="15" font-weight="normal">pizze</text>
+<line x1="150.0" y1="95.0" x2="316.1" y2="126.9" stroke="#2b211b" stroke-width="2.5" stroke-linecap="round"/><polygon points="322.0,128.0 311.2,130.3 312.9,121.9" fill="#2b211b"/>
+<text x="236.0" y="87.0" fill="#2f5d8a" text-anchor="middle" font-size="15" font-weight="normal">× peso 1</text>
+<rect x="40" y="150" width="110" height="50" rx="10" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<text x="95.0" y="180.0" fill="#2b211b" text-anchor="middle" font-size="15" font-weight="normal">bibite</text>
+<line x1="150.0" y1="175.0" x2="316.1" y2="148.9" stroke="#2b211b" stroke-width="2.5" stroke-linecap="round"/><polygon points="322.0,148.0 312.7,153.8 311.3,145.3" fill="#2b211b"/>
+<text x="236.0" y="197.0" fill="#2f5d8a" text-anchor="middle" font-size="15" font-weight="normal">× peso 2</text>
+<circle cx="360.0" cy="135.0" r="40" fill="#a4481f" stroke="#a4481f" stroke-width="2"/>
+<text x="360.0" y="141.0" fill="#fff" text-anchor="middle" font-size="15" font-weight="bold">somma</text>
+<rect x="305" y="215" width="110" height="40" rx="10" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<text x="360.0" y="241.0" fill="#2b211b" text-anchor="middle" font-size="15" font-weight="normal">+ bias</text>
+<line x1="360.0" y1="215.0" x2="360.0" y2="183.0" stroke="#2b211b" stroke-width="2.5" stroke-linecap="round"/><polygon points="360.0,177.0 364.3,187.1 355.7,187.1" fill="#2b211b"/>
+<line x1="400.0" y1="135.0" x2="514.0" y2="135.0" stroke="#2b211b" stroke-width="2.5" stroke-linecap="round"/><polygon points="520.0,135.0 509.9,139.3 509.9,130.7" fill="#2b211b"/>
+<rect x="524" y="110" width="130" height="50" rx="10" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<text x="589.0" y="141.0" fill="#2b211b" text-anchor="middle" font-size="15" font-weight="normal">il conto</text>
+</svg>

@@ -1,4 +1,4 @@
-.PHONY: help test serve check-page
+.PHONY: help test serve check-page expected figures
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/'
@@ -9,7 +9,13 @@ test: ## Known results for every lesson and for the page renderer, then prove th
 	node --test --test-reporter=dot tests/site.test.mjs
 
 serve: ## Serve the page at http://localhost:8000 (the lessons, runnable in the browser)
-	python3 -m http.server 8000 --bind 127.0.0.1
+	python3 tools/serve.py 8000
+
+expected: ## Paste the real output of every command into the boxes of the lesson pages
+	python3 tools/fill-expected.py
+
+figures: ## Redraw the pictures of the lessons
+	python3 tools/figures.py
 
 check-page: ## Open the page in headless Chrome, run every step, compare with the terminal (needs the network)
 	node tools/check-page.mjs

@@ -139,6 +139,78 @@ function fixLinks(path) {
         const target = new URL(href, base).pathname.slice(1);
         link.setAttribute("href", target.endsWith(".md") ? "#" + target : target);
     }
+    for (const image of main.querySelectorAll("img[src]")) {
+        image.setAttribute("src", new URL(image.getAttribute("src"), base).pathname.slice(1));
+    }
+}
+
+// --- the video of a lesson ------------------------------------------------------
+// A link to an .mp4 becomes a player, with one button per step (from the
+// .chapters.json next to it) and the transcript (from the Italian subtitles).
+
+const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+
+function cueTexts(vtt) {
+    return vtt.replace(/\r/g, "").split("\n\n")
+        .map(block => block.split("\n"))
+        .filter(lines => lines.some(line => line.includes("-->")))
+        .map(lines => lines.slice(lines.findIndex(line => line.includes("-->")) + 1).join(" ").trim())
+        .filter(Boolean);
+}
+
+async function hydrateVideo(link, path) {
+    const source = link.getAttribute("href");
+    const base = source.replace(/\.mp4$/, "");
+    const stillHere = () => main.dataset.path === path && link.isConnected;
+    let there = false;
+    try { there = (await fetch(source, { method: "HEAD" })).ok; } catch {}
+    if (!stillHere()) return;
+    if (!there) {
+        link.replaceWith("🎬 video non ancora girato");
+        return;
+    }
+    link.replaceWith("🎬 il video è qui sotto");
+
+    const box = document.createElement("section");
+    box.className = "video";
+    box.setAttribute("aria-label", "Video della lezione");
+    box.innerHTML = `
+        <video controls preload="metadata" playsinline>
+            <source src="${source}" type="video/mp4">
+            <track kind="subtitles" srclang="it" label="Italiano" src="${base}.it.vtt" default>
+            <track kind="subtitles" srclang="en" label="English" src="${base}.en.vtt">
+        </video>
+        <div class="video-steps" role="group" aria-label="Vai a un punto del video"></div>`;
+    const video = box.querySelector("video");
+    main.querySelector("h1").after(box);
+
+    try {
+        const chapters = await (await fetch(`${base}.chapters.json`)).json();
+        if (!stillHere()) return;
+        for (const chapter of chapters) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = `${chapter.label} · ${clock(chapter.t)}`;
+            button.addEventListener("click", () => { video.currentTime = chapter.t; video.play(); });
+            box.querySelector(".video-steps").append(button);
+        }
+    } catch {}
+
+    try {
+        const texts = cueTexts(await (await fetch(`${base}.it.vtt`)).text());
+        if (!stillHere() || !texts.length) return;
+        const transcript = document.createElement("details");
+        transcript.className = "transcript";
+        const summary = document.createElement("summary");
+        summary.textContent = "Trascrizione del video";
+        transcript.append(summary);
+        for (const text of texts) {
+            const line = document.createElement("p");
+            line.textContent = text;
+            transcript.append(line);
+        }
+        main.append(transcript);
+    } catch {}
 }
 
 async function show() {
@@ -151,10 +223,11 @@ async function show() {
     } catch {
         markdown = `# Pagina non trovata\n\nNon trovo \`${path}\`. [Torna all'inizio](${HOME}).`;
     }
-    main.innerHTML = render(markdown);
     main.dataset.path = path;
+    main.innerHTML = render(markdown);
     fixLinks(path);
     main.querySelectorAll("div.run").forEach(hydrate);
+    main.querySelectorAll('a[href$=".mp4"]').forEach(link => hydrateVideo(link, path));
     refreshButtons();
     const title = main.querySelector("h1");
     document.title = title ? `${title.textContent} · Il mio primo modello` : "Il mio primo modello";

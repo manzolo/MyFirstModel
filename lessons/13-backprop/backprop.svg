@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 335" role="img" font-family="system-ui, sans-serif" font-size="15">
+<title>Due interruttori entrano in due neuroni del primo strato, che entrano in un neurone finale. Una freccia va avanti per calcolare la risposta, una torna indietro per distribuire la colpa.</title>
+<rect width="700" height="335" rx="12" fill="#faf5ee"/>
+<text x="350.0" y="32.0" fill="#2b211b" text-anchor="middle" font-size="17" font-weight="bold">La colpa torna indietro</text>
+<line x1="115.0" y1="100.0" x2="252.0" y2="100.0" stroke="#6b5a4e" stroke-width="2" stroke-linecap="round"/>
+<line x1="115.0" y1="100.0" x2="252.0" y2="200.0" stroke="#6b5a4e" stroke-width="2" stroke-linecap="round"/>
+<line x1="115.0" y1="200.0" x2="252.0" y2="100.0" stroke="#6b5a4e" stroke-width="2" stroke-linecap="round"/>
+<line x1="115.0" y1="200.0" x2="252.0" y2="200.0" stroke="#6b5a4e" stroke-width="2" stroke-linecap="round"/>
+<line x1="348.0" y1="100.0" x2="482.0" y2="150.0" stroke="#6b5a4e" stroke-width="2" stroke-linecap="round"/>
+<line x1="348.0" y1="200.0" x2="482.0" y2="150.0" stroke="#6b5a4e" stroke-width="2" stroke-linecap="round"/>
+<rect x="25" y="78" width="90" height="44" rx="10" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<text x="70.0" y="105.0" fill="#2b211b" text-anchor="middle" font-size="15" font-weight="normal">int. 1</text>
+<rect x="25" y="178" width="90" height="44" rx="10" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<text x="70.0" y="205.0" fill="#2b211b" text-anchor="middle" font-size="15" font-weight="normal">int. 2</text>
+<circle cx="300.0" cy="100.0" r="46" fill="#a4481f" stroke="#a4481f" stroke-width="2"/>
+<text x="300.0" y="105.0" fill="#fff" text-anchor="middle" font-size="13" font-weight="bold">neurone A</text>
+<circle cx="300.0" cy="200.0" r="46" fill="#a4481f" stroke="#a4481f" stroke-width="2"/>
+<text x="300.0" y="205.0" fill="#fff" text-anchor="middle" font-size="13" font-weight="bold">neurone B</text>
+<circle cx="530.0" cy="150.0" r="46" fill="#a4481f" stroke="#a4481f" stroke-width="2"/>
+<text x="530.0" y="155.0" fill="#fff" text-anchor="middle" font-size="13" font-weight="bold">finale</text>
+<text x="70.0" y="262.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">ingressi</text>
+<text x="300.0" y="276.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">primo strato</text>
+<text x="530.0" y="226.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">secondo strato</text>
+<line x1="110.0" y1="60.0" x2="584.0" y2="60.0" stroke="#2f6b3a" stroke-width="3" stroke-linecap="round"/><polygon points="590.0,60.0 579.9,64.3 579.9,55.7" fill="#2f6b3a"/>
+<text x="350.0" y="52.0" fill="#2f6b3a" text-anchor="middle" font-size="13" font-weight="normal">avanti: si calcola la risposta</text>
+<line x1="590.0" y1="300.0" x2="116.0" y2="300.0" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round"/><polygon points="110.0,300.0 120.1,295.7 120.1,304.3" fill="#2f5d8a"/>
+<text x="350.0" y="320.0" fill="#2f5d8a" text-anchor="middle" font-size="13" font-weight="normal">indietro: si distribuisce la colpa dell'errore</text>
+<text x="640.0" y="155.0" fill="#2f5d8a" text-anchor="start" font-size="14" font-weight="bold">errore</text>
+</svg>

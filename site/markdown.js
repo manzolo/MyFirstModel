@@ -1,7 +1,7 @@
 // A small Markdown renderer for the lesson pages. No dependencies.
 // It understands only what the lessons use: headings, paragraphs, "- " lists,
-// tables, fenced code, <details><summary> blocks, **bold**, *italic*, `code`
-// and [links](url). A fenced block holding one "python3 lessons/.../lesson.py"
+// tables, fenced code, <details><summary> blocks, a picture alone on its line,
+// **bold**, *italic*, `code` and [links](url). Lines starting with <!-- are skipped. A fenced block holding one "python3 lessons/.../lesson.py"
 // line becomes a runnable command (a <div class="run"> the page fills in).
 
 const RUN = /^python3 (lessons\/[\w-]+\/lesson\.py)(?: (.*))?$/;
@@ -40,7 +40,7 @@ function tableBlock(rows) {
         + "</tbody></table>";
 }
 
-const startsBlock = line => /^(```|#{1,4} |\||- |<details>)/.test(line);
+const startsBlock = line => /^(```|#{1,4} |\||- |<details>|<!--|!\[)/.test(line);
 
 function blocks(lines, runnable) {
     const out = [];
@@ -48,7 +48,10 @@ function blocks(lines, runnable) {
     while (i < lines.length) {
         const line = lines[i];
         let m;
-        if (!line.trim()) {
+        if (!line.trim() || line.startsWith("<!--")) {
+            i++;  // blank lines, and comments meant for whoever edits the lesson
+        } else if ((m = /^!\[([^\]]*)\]\(([^)\s]+)\)\s*$/.exec(line))) {
+            out.push(`<figure><img src="${escapeHtml(m[2])}" alt="${escapeHtml(m[1])}"></figure>`);
             i++;
         } else if (line.startsWith("```")) {
             const body = [];

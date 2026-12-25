@@ -1,61 +1,60 @@
 # Il mio primo modello
 
 **Costruiamo insieme, da zero, un piccolo modello di intelligenza artificiale. E mentre lo costruiamo,
-capiamo cosa sono i pesi, la loss, il gradiente, i token e tutte le parole che si sentono dire.**
+capiamo cosa sono i pesi, la loss, il gradiente, i neuroni e tutte le parole che si sentono dire.**
 
 Con argilla, acqua e sole si fa un mattone. Con tanti mattoni un muro, poi una casa, poi un palazzo. Qui si
 parte dall'argilla: un numero solo. Si arriva a un modello che scrive, con i suoi pesi pubblicati e la
 ricetta per rifarlo uguale.
 
-Non serve sapere niente prima, e non serve installare niente: le lezioni si fanno **dentro la pagina**, con
-un Python vero che gira nel browser. Nessuna scheda grafica: il modello si addestra su un PC qualunque.
+**Non serve sapere niente prima**: né matematica, né programmazione, né che cosa sia un modello. Ogni
+parola viene spiegata nel momento in cui serve, e ogni idea si prova subito con le mani. Non serve nemmeno
+installare niente: le lezioni si fanno **dentro la pagina**, con un Python vero che gira nel browser.
+
+## Si parte da qui
+
+→ [Lezione 00 · Cosa stiamo per costruire](lessons/00-rule-by-hand/README.md)
 
 ## Tre strade, lo stesso percorso
 
 - **Nella pagina**: ogni passo ha il suo pulsante «Esegui» e una casella coi valori da cambiare. Si fa tutto
   con la tastiera (Tab, Invio) o con pochi tocchi.
+- **Guardando**: ogni lezione ha il suo video, con gli stessi passi numerati della pagina, un pulsante per
+  saltare a ogni passo, sottotitoli e trascrizione. Chi non può o non vuole scrivere segue tutto da lì.
 - **Nel terminale**: gli stessi comandi, sugli stessi file. Serve solo Python 3.
-- **Guardando**: ogni lezione ha il suo video, con gli stessi passi numerati della pagina, sottotitoli e
-  trascrizione. Chi non può o non vuole scrivere segue tutto da lì e non perde niente.
 
 La pagina non ha una sua copia delle lezioni: mostra questi stessi file e lancia questi stessi `lesson.py`.
 Quello che stampa la pagina è quello che stampa il terminale.
 
 ## Com'è fatta una lezione
 
-Sempre uguale: **perché ci serve** · **l'idea** · **lo scriviamo** · **lo proviamo** (passi numerati, ognuno
-con l'uscita attesa chiusa in un riquadro da aprire *dopo* aver provato) · **la parola nuova** · **fatto quando…**
+Sempre uguale: **dove siamo** · **l'idea**, con un'immagine · **il codice**, poche righe spiegate (si può
+saltare) · **proviamo**, a passi numerati, ognuno col riquadro «cosa dovresti vedere» da aprire *dopo* aver
+provato · **cosa hai visto** · **le parole nuove** · **fatto quando…**
 
-Ogni lezione riparte dal file della precedente e aggiunge un pezzo, segnato con `# --- new in this lesson`.
+Una lezione, un'idea sola. Ogni lezione riparte dal codice della precedente e aggiunge un pezzo.
 
 ## Il percorso
 
 | | Capitolo | Lezioni |
 |---|---|---|
-| ✅ | **Argilla** | [00 un numero, un peso](lessons/00-one-weight/README.md) · [01 l'errore](lessons/01-loss/README.md) · [02 la pendenza](lessons/02-slope/README.md) · [03 l'addestramento](lessons/03-training/README.md) |
-| ⏳ | **Mattone** | 04 il neurone · 05 perché serve l'attivazione |
-| ⏳ | **Muro** | 06 uno strato, poi due · 07 la backpropagation |
-| ⏳ | **Casa** | 08 dati veri: cifre scritte a mano · 09 validazione e overfitting · 10 il file dei pesi |
-| ⏳ | **Palazzo** | 11 token · 12 indovinare la lettera dopo · 13 embedding · 14 attention · 15 il nostro piccolo GPT |
-| ⏳ | **Consegna** | 16 addestrarlo su un testo vero · 17 farlo scrivere · 18 pesi e pubblicazione |
-| ⏳ | **In casa, con PyTorch** | 19 lo stesso modello riscritto in PyTorch · 20 la scheda grafica · 21 un modello più grande · 22 quantizzarlo e usarlo |
+| ✅ | **Prima di cominciare** | [00 cosa stiamo per costruire](lessons/00-rule-by-hand/README.md) |
+| ✅ | **Argilla**: un numero che impara | [01 una regola con un buco](lessons/01-one-weight/README.md) · [02 quanto sbaglia?](lessons/02-loss/README.md) · [03 la valle](lessons/03-valley/README.md) · [04 la pendenza](lessons/04-slope/README.md) · [05 l'addestramento](lessons/05-training/README.md) · [06 la lunghezza della mossa](lessons/06-learning-rate/README.md) |
+| ✅ | **Mattone**: il neurone | [07 due manopole](lessons/07-bias/README.md) · [08 il neurone](lessons/08-neuron/README.md) · [09 sì o no](lessons/09-activation/README.md) |
+| ✅ | **Muro**: la rete | [10 un neurone non basta](lessons/10-layers/README.md) · [11 la rete impara da sola](lessons/11-learning-layers/README.md) · [12 la colpa torna indietro](lessons/12-blame/README.md) · [13 la backpropagation](lessons/13-backprop/README.md) |
+| ⏳ | **Casa**: dati veri | cifre scritte a mano · capire se ha imparato davvero · il file dei pesi |
+| ⏳ | **Palazzo**: un modello che scrive | dal testo ai numeri · indovinare la lettera dopo · embedding · attention · il nostro piccolo GPT |
+| ⏳ | **Consegna** | addestrarlo su un testo vero · farlo scrivere · pubblicare i pesi |
 
-Fino alla Consegna tutto è Python puro e poi NumPy, con i conti scritti a mano: per questo gira anche nella
-pagina. L'ultimo capitolo si fa sul proprio PC, da terminale: è l'attrezzo che si usa davvero, e a quel punto
-si sa cosa fa sotto.
+Fino alla Consegna tutto è Python puro, poi NumPy, con i conti scritti a mano: per questo gira anche nella
+pagina. Le parole incontrate fin qui stanno nel [glossario](glossary.md).
 
-Le parole incontrate fin qui: [glossario](glossary.md).
-
-## Si parte
-
-Apri [la lezione 00](lessons/00-one-weight/README.md).
-
-Oppure dal terminale:
+## Dal terminale
 
 ```
 git clone <questo repo>
 cd MyFirstModel
-python3 lessons/00-one-weight/lesson.py
+python3 lessons/00-rule-by-hand/lesson.py
 ```
 
 Per avere la pagina sul proprio PC: `make serve`, poi `http://localhost:8000`.
@@ -66,12 +65,12 @@ Per avere la pagina sul proprio PC: `make serve`, poi `http://localhost:8000`.
 make test
 ```
 
-Ogni lezione ha i suoi risultati attesi, calcolati a mano, e ogni riquadro «Atteso» viene confrontato con
-quello che il comando stampa davvero. Poi i test vengono messi alla prova: si rompe apposta una riga per
-volta in una copia delle lezioni e si controlla che se ne accorgano. `make check-page` apre la pagina in un
-Chrome senza finestra, preme «Esegui» su ogni passo e confronta con il terminale.
+Ogni lezione ha i suoi risultati attesi, calcolati a mano, e ogni riquadro «cosa dovresti vedere» è
+confrontato con quello che il comando stampa davvero. Poi i test vengono messi alla prova: si rompe apposta
+una riga per volta in una copia delle lezioni e si controlla che se ne accorgano. `make check-page` apre la
+pagina in un Chrome senza finestra, preme «Esegui» su ogni passo e confronta con il terminale.
 
 ## Licenze
 
-Tutto aperto. Codice: MIT. Testi delle lezioni: CC BY-SA 4.0. Dati: solo di pubblico dominio o con licenza
-libera, dichiarata nella lezione che li usa. Vedi [`LICENSE`](LICENSE).
+Tutto aperto. Codice: MIT. Testi delle lezioni e figure: CC BY-SA 4.0. Dati: solo di pubblico dominio o con
+licenza libera, dichiarata nella lezione che li usa. Vedi [`LICENSE`](LICENSE).
