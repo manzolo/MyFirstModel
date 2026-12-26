@@ -1,9 +1,13 @@
-.PHONY: help test test-pytorch serve check-page expected figures
+.PHONY: help english test test-pytorch serve check-page expected figures
 
 help: ## Show this help
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | sed -E 's/:.*## /\t/'
 
+english: ## Make the English programs and pictures (en/) from the Italian ones
+	python3 tools/english.py
+
 test: ## Known results for every lesson and for the page renderer, then prove the tests catch broken lessons
+	python3 tools/english.py --check
 	python3 -m unittest -q tests.test_lessons
 	python3 tests/mutants.py
 	node --test --test-reporter=dot tests/site.test.mjs
@@ -24,4 +28,5 @@ figures: ## Redraw the pictures of the lessons
 	python3 tools/figures.py
 
 check-page: ## Open the page in headless Chrome, run every step, compare with the terminal (needs the network)
-	node tools/check-page.mjs
+	@for part in it en rest; do node tools/check-page.mjs --only $$part > /tmp/mfm-check-$$part.log 2>&1 & done; wait; \
+	 grep -hv '^ok' /tmp/mfm-check-*.log; test "$$(grep -l '^all checks passed' /tmp/mfm-check-*.log | wc -l)" = 3

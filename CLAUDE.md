@@ -59,6 +59,18 @@ chiama `main(argv)` dello stesso `lesson.py`. In locale: `make serve`.
   pulsante «Ferma».
 - **Da misurare prima di prometterlo**: quanto ci mette il browser ad addestrare il modello finale.
 
+## L'inglese
+
+Sta tutto in `en/`, con gli stessi percorsi dell'italiano (`en/lessons/NN-name/README.md`); la pagina cambia lingua da sola e
+ha il link all'altra versione. **L'italiano è l'originale**: si scrive e si corregge prima lì.
+
+- Le pagine (`en/**/README.md`) sono tradotte a mano. Cambia una pagina italiana → si riporta la modifica in quella inglese.
+- I programmi e le figure in `en/` **non si toccano mai a mano**: li genera `make english` dalla tabella di frasi in
+  `tools/english.py`. Frase nuova in un `lesson.py` → riga nuova nella tabella (se una frase tradotta sparisce, il comando si
+  ferma e lo dice; una frase nuova non tradotta resta in italiano: rileggere l'uscita).
+- `make expected` riempie i riquadri nelle due lingue; `make test` controlla che comandi e numeri siano gli stessi.
+- I video sono uno solo: voce e pagina italiane, sottotitoli e trascrizione inglesi. *Pinocchio* resta in italiano.
+
 ## Il capitolo PyTorch
 
 `pytorch/NN-name/`: si lancia dal terminale con `.venv/bin/python` (venv del progetto: `torch`, `numpy`), mai nella pagina, che
@@ -75,7 +87,7 @@ lo mostra soltanto. I dati stanno in `pytorch/data/`, i pesi prodotti in `pytorc
 - `tests/mutants.py`: per ogni lezione almeno un difetto introdotto. Prima la controprova (la copia identica
   deve passare), poi il difetto (deve fallire). Lezione nuova → almeno un mutante nuovo sulla riga che conta.
 - `tests/site.test.mjs` (Node, senza dipendenze): il renderer, e che ogni lezione resti dentro quello che sa.
-- `make check-page`, dopo ogni modifica a `site/` o a una lezione: Chrome senza finestra, «Esegui» su ogni
+- `make check-page` (tre parti insieme, un paio di minuti), dopo ogni modifica a `site/` o a una lezione: Chrome senza finestra, «Esegui» su ogni
   passo, confronto col terminale, valore sbagliato, «Ferma», schermo stretto, ogni video col suo salto ai passi. Non sta in `make test` perché
   vuole Chrome e la rete.
 

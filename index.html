@@ -9,13 +9,16 @@
 </head>
 <body>
     <nav class="bar" aria-label="Navigazione">
-        <a class="home" href="#README.md">Il mio primo modello</a>
-        <a href="#glossary.md">Glossario</a>
+        <a class="home" id="nav-home" href="#README.md">Il mio primo modello</a>
+        <a id="nav-glossary" href="#glossary.md">Glossario</a>
+        <a id="nav-language" href="#en/README.md" lang="en" hreflang="en">English</a>
         <span id="python-status" role="status" data-state="loading">Python: lo sto caricando…</span>
     </nav>
     <main id="page" tabindex="-1">
         <noscript><p>Questa pagina ha bisogno di JavaScript per eseguire le lezioni. Senza, le lezioni si leggono
-        nella cartella <code>lessons/</code> del repo e si fanno dal terminale.</p></noscript>
+        nella cartella <code>lessons/</code> del repo e si fanno dal terminale.</p>
+        <p lang="en">This page needs JavaScript to run the lessons. Without it, read them in the <code>en/lessons/</code> folder
+        of the repo and do them from the terminal.</p></noscript>
     </main>
     <script type="module" src="site/app.js"></script>
 </body>

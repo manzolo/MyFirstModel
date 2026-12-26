@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" role="img" font-family="system-ui, sans-serif" font-size="15">
+<title>The sigmoid: it squashes any sum between 0 and 1. Very negative sums give almost 0, very positive ones almost 1, zero gives 0.5.</title>
+<rect width="700" height="330" rx="12" fill="#faf5ee"/>
+<line x1="70.0" y1="270.0" x2="590.0" y2="270.0" stroke="#6b5a4e" stroke-width="2" stroke-linecap="round"/>
+<line x1="70.0" y1="30.0" x2="70.0" y2="270.0" stroke="#6b5a4e" stroke-width="2" stroke-linecap="round"/>
+<text x="70.0" y="292.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">-8</text>
+<text x="200.0" y="292.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">-4</text>
+<text x="330.0" y="292.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">0</text>
+<text x="460.0" y="292.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">4</text>
+<text x="590.0" y="292.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">8</text>
+<text x="60.0" y="275.0" fill="#6b5a4e" text-anchor="end" font-size="15" font-weight="normal">0</text>
+<text x="60.0" y="155.0" fill="#6b5a4e" text-anchor="end" font-size="15" font-weight="normal">0.5</text>
+<text x="60.0" y="35.0" fill="#6b5a4e" text-anchor="end" font-size="15" font-weight="normal">1</text>
+<text x="330.0" y="318.0" fill="#2b211b" text-anchor="middle" font-size="15" font-weight="normal">the neuron's sum</text>
+<text transform="translate(22 150.0) rotate(-90)" fill="#2b211b" text-anchor="middle">what comes out</text>
+<line x1="70.0" y1="150.0" x2="590.0" y2="150.0" stroke="#dccbb8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M 70.0 269.9 L 73.2 269.9 L 76.5 269.9 L 79.8 269.9 L 83.0 269.9 L 86.2 269.9 L 89.5 269.9 L 92.8 269.8 L 96.0 269.8 L 99.3 269.8 L 102.5 269.8 L 105.7 269.8 L 109.0 269.7 L 112.2 269.7 L 115.5 269.7 L 118.8 269.6 L 122.0 269.6 L 125.2 269.6 L 128.5 269.5 L 131.8 269.5 L 135.0 269.4 L 138.2 269.3 L 141.5 269.3 L 144.8 269.2 L 148.0 269.1 L 151.2 269.0 L 154.5 268.9 L 157.8 268.8 L 161.0 268.7 L 164.2 268.5 L 167.5 268.4 L 170.8 268.2 L 174.0 268.0 L 177.2 267.8 L 180.5 267.6 L 183.8 267.4 L 187.0 267.1 L 190.2 266.8 L 193.5 266.5 L 196.8 266.1 L 200.0 265.7 L 203.2 265.2 L 206.5 264.7 L 209.8 264.2 L 213.0 263.6 L 216.2 263.0 L 219.5 262.2 L 222.8 261.5 L 226.0 260.6 L 229.2 259.7 L 232.5 258.6 L 235.8 257.5 L 239.0 256.2 L 242.2 254.9 L 245.5 253.4 L 248.8 251.8 L 252.0 250.0 L 255.2 248.1 L 258.5 246.1 L 261.8 243.8 L 265.0 241.4 L 268.2 238.8 L 271.5 236.0 L 274.8 232.9 L 278.0 229.7 L 281.2 226.2 L 284.5 222.5 L 287.8 218.6 L 291.0 214.4 L 294.2 210.1 L 297.5 205.5 L 300.8 200.6 L 304.0 195.6 L 307.2 190.4 L 310.5 185.0 L 313.8 179.4 L 317.0 173.7 L 320.2 167.9 L 323.5 162.0 L 326.8 156.0 L 330.0 150.0 L 333.2 144.0 L 336.5 138.0 L 339.8 132.1 L 343.0 126.3 L 346.2 120.6 L 349.5 115.0 L 352.8 109.6 L 356.0 104.4 L 359.2 99.4 L 362.5 94.5 L 365.8 89.9 L 369.0 85.6 L 372.2 81.4 L 375.5 77.5 L 378.8 73.8 L 382.0 70.3 L 385.2 67.1 L 388.5 64.0 L 391.8 61.2 L 395.0 58.6 L 398.2 56.2 L 401.5 53.9 L 404.8 51.9 L 408.0 50.0 L 411.2 48.2 L 414.5 46.6 L 417.8 45.1 L 421.0 43.8 L 424.2 42.5 L 427.5 41.4 L 430.8 40.3 L 434.0 39.4 L 437.2 38.5 L 440.5 37.8 L 443.8 37.0 L 447.0 36.4 L 450.2 35.8 L 453.5 35.3 L 456.8 34.8 L 460.0 34.3 L 463.2 33.9 L 466.5 33.5 L 469.8 33.2 L 473.0 32.9 L 476.2 32.6 L 479.5 32.4 L 482.8 32.2 L 486.0 32.0 L 489.2 31.8 L 492.5 31.6 L 495.8 31.5 L 499.0 31.3 L 502.2 31.2 L 505.5 31.1 L 508.8 31.0 L 512.0 30.9 L 515.2 30.8 L 518.5 30.7 L 521.8 30.7 L 525.0 30.6 L 528.2 30.5 L 531.5 30.5 L 534.8 30.4 L 538.0 30.4 L 541.2 30.4 L 544.5 30.3 L 547.8 30.3 L 551.0 30.3 L 554.2 30.2 L 557.5 30.2 L 560.8 30.2 L 564.0 30.2 L 567.2 30.2 L 570.5 30.1 L 573.8 30.1 L 577.0 30.1 L 580.2 30.1 L 583.5 30.1 L 586.8 30.1 L 590.0 30.1" fill="none" stroke="#a4481f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="79.8" y="202.8" fill="#6b5a4e" text-anchor="start" font-size="15" font-weight="normal">very negative: almost 0</text>
+<text x="586.8" y="87.6" fill="#6b5a4e" text-anchor="end" font-size="15" font-weight="normal">very positive: almost 1</text>
+<circle cx="330.0" cy="150.0" r="6" fill="#2f5d8a" stroke="#2b211b" stroke-width="2"/>
+<text x="342.0" y="170.0" fill="#2f5d8a" text-anchor="start" font-size="15" font-weight="normal">sum 0: 0.5 (no idea)</text>
+</svg>

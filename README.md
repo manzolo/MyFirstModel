@@ -1,5 +1,7 @@
 # Il mio primo modello
 
+[English version](en/README.md)
+
 **Costruiamo insieme, da zero, un piccolo modello di intelligenza artificiale. E mentre lo costruiamo,
 capiamo cosa sono i pesi, la loss, il gradiente, i neuroni e tutte le parole che si sentono dire.**
 
@@ -10,6 +12,14 @@ ricetta per rifarlo uguale.
 **Non serve sapere niente prima**: né matematica, né programmazione, né che cosa sia un modello. Ogni
 parola viene spiegata nel momento in cui serve, e ogni idea si prova subito con le mani. Non serve nemmeno
 installare niente: le lezioni si fanno **dentro la pagina**, con un Python vero che gira nel browser.
+
+## Prima di fidarti
+
+**Questo progetto è fatto per imparare, prima di tutto da chi l'ha voluto**, che è partito da zero e lo costruisce mentre
+studia, con l'aiuto di un'intelligenza artificiale (Claude, di Anthropic). Non l'ha scritto un esperto e **può contenere
+errori**: nelle spiegazioni, nel codice, nella traduzione inglese. I programmi sono provati, ma i test trovano solo quello
+che qualcuno ha pensato di controllare. Se una cosa non ti torna, potresti avere ragione tu: controllala anche altrove, e se
+puoi segnalala.
 
 ## Si parte da qui
 

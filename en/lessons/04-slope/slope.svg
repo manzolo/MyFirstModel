@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 390" role="img" font-family="system-ui, sans-serif" font-size="15">
+<title>The loss of every weight draws a valley: high at the sides, with its bottom at 0.755. Two arrows show which way the ground goes down.</title>
+<rect width="700" height="390" rx="12" fill="#faf5ee"/>
+<line x1="70.0" y1="330.0" x2="590.0" y2="330.0" stroke="#6b5a4e" stroke-width="2" stroke-linecap="round"/>
+<line x1="70.0" y1="30.0" x2="70.0" y2="330.0" stroke="#6b5a4e" stroke-width="2" stroke-linecap="round"/>
+<text x="70.0" y="352.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">0</text>
+<text x="156.7" y="352.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">0.25</text>
+<text x="243.3" y="352.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">0.5</text>
+<text x="330.0" y="352.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">0.75</text>
+<text x="416.7" y="352.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">1</text>
+<text x="503.3" y="352.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">1.25</text>
+<text x="590.0" y="352.0" fill="#6b5a4e" text-anchor="middle" font-size="15" font-weight="normal">1.5</text>
+<text x="60.0" y="335.0" fill="#6b5a4e" text-anchor="end" font-size="15" font-weight="normal">0</text>
+<text x="60.0" y="251.7" fill="#6b5a4e" text-anchor="end" font-size="15" font-weight="normal">5</text>
+<text x="60.0" y="168.3" fill="#6b5a4e" text-anchor="end" font-size="15" font-weight="normal">10</text>
+<text x="60.0" y="85.0" fill="#6b5a4e" text-anchor="end" font-size="15" font-weight="normal">15</text>
+<text x="330.0" y="378.0" fill="#2b211b" text-anchor="middle" font-size="15" font-weight="normal">weight</text>
+<text transform="translate(22 180.0) rotate(-90)" fill="#2b211b" text-anchor="middle">loss (how wrong it is)</text>
+<path d="M 70.0 44.9 L 73.5 52.4 L 76.9 59.8 L 80.4 67.1 L 83.9 74.3 L 87.3 81.4 L 90.8 88.4 L 94.3 95.3 L 97.7 102.1 L 101.2 108.8 L 104.7 115.4 L 108.1 121.9 L 111.6 128.3 L 115.1 134.6 L 118.5 140.8 L 122.0 146.9 L 125.5 152.9 L 128.9 158.8 L 132.4 164.6 L 135.9 170.3 L 139.3 175.9 L 142.8 181.4 L 146.3 186.8 L 149.7 192.1 L 153.2 197.3 L 156.7 202.4 L 160.1 207.4 L 163.6 212.3 L 167.1 217.1 L 170.5 221.8 L 174.0 226.4 L 177.5 230.9 L 180.9 235.3 L 184.4 239.6 L 187.9 243.8 L 191.3 247.9 L 194.8 251.9 L 198.3 255.8 L 201.7 259.6 L 205.2 263.3 L 208.7 266.9 L 212.1 270.4 L 215.6 273.8 L 219.1 277.1 L 222.5 280.3 L 226.0 283.4 L 229.5 286.4 L 232.9 289.3 L 236.4 292.1 L 239.9 294.8 L 243.3 297.4 L 246.8 299.9 L 250.3 302.3 L 253.7 304.6 L 257.2 306.8 L 260.7 308.9 L 264.1 310.9 L 267.6 312.8 L 271.1 314.6 L 274.5 316.3 L 278.0 317.9 L 281.5 319.4 L 284.9 320.8 L 288.4 322.1 L 291.9 323.3 L 295.3 324.4 L 298.8 325.4 L 302.3 326.3 L 305.7 327.1 L 309.2 327.8 L 312.7 328.4 L 316.1 328.9 L 319.6 329.3 L 323.1 329.6 L 326.5 329.8 L 330.0 329.9 L 333.5 329.9 L 336.9 329.8 L 340.4 329.6 L 343.9 329.3 L 347.3 328.9 L 350.8 328.4 L 354.3 327.8 L 357.7 327.1 L 361.2 326.3 L 364.7 325.4 L 368.1 324.4 L 371.6 323.3 L 375.1 322.1 L 378.5 320.8 L 382.0 319.4 L 385.5 317.9 L 388.9 316.3 L 392.4 314.6 L 395.9 312.8 L 399.3 310.9 L 402.8 308.9 L 406.3 306.8 L 409.7 304.6 L 413.2 302.3 L 416.7 299.9 L 420.1 297.4 L 423.6 294.8 L 427.1 292.1 L 430.5 289.3 L 434.0 286.4 L 437.5 283.4 L 440.9 280.3 L 444.4 277.1 L 447.9 273.8 L 451.3 270.4 L 454.8 266.9 L 458.3 263.3 L 461.7 259.6 L 465.2 255.8 L 468.7 251.9 L 472.1 247.9 L 475.6 243.8 L 479.1 239.6 L 482.5 235.3 L 486.0 230.9 L 489.5 226.4 L 492.9 221.8 L 496.4 217.1 L 499.9 212.3 L 503.3 207.4 L 506.8 202.4 L 510.3 197.3 L 513.7 192.1 L 517.2 186.8 L 520.7 181.4 L 524.1 175.9 L 527.6 170.3 L 531.1 164.6 L 534.5 158.8 L 538.0 152.9 L 541.5 146.9 L 544.9 140.8 L 548.4 134.6 L 551.9 128.3 L 555.3 121.9 L 558.8 115.4 L 562.3 108.8 L 565.7 102.1 L 569.2 95.3 L 572.7 88.4 L 576.1 81.4 L 579.6 74.3 L 583.1 67.1 L 586.5 59.8 L 590.0 52.4" fill="none" stroke="#a4481f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="331.7" cy="329.9" r="7" fill="#2f6b3a" stroke="#2b211b" stroke-width="2"/>
+<text x="331.7" y="313.9" fill="#2f6b3a" text-anchor="middle" font-size="15" font-weight="normal">the bottom: 0.755</text>
+<circle cx="174.0" cy="226.4" r="6" fill="#2f5d8a" stroke="#2b211b" stroke-width="2"/>
+<line x1="174.0" y1="226.4" x2="212.0" y2="276.2" stroke="#2f5d8a" stroke-width="2.5" stroke-linecap="round"/><polygon points="215.6,281.0 206.1,275.5 212.9,270.3" fill="#2f5d8a"/>
+<text x="188.0" y="212.4" fill="#2f5d8a" text-anchor="start" font-size="15" font-weight="normal">downhill is to the right</text>
+<circle cx="486.0" cy="230.9" r="6" fill="#2f5d8a" stroke="#2b211b" stroke-width="2"/>
+<line x1="486.0" y1="230.9" x2="448.1" y2="279.5" stroke="#2f5d8a" stroke-width="2.5" stroke-linecap="round"/><polygon points="444.4,284.3 447.2,273.6 454.0,278.9" fill="#2f5d8a"/>
+<text x="472.0" y="186.9" fill="#2f5d8a" text-anchor="end" font-size="15" font-weight="normal">downhill is to the left</text>
+</svg>

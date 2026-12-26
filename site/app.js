@@ -3,7 +3,32 @@
 
 import { render } from "./markdown.js";
 
-const HOME = "README.md";
+// The Italian pages are at the root of the repo; the English ones have the same path under en/.
+const WORDS = {
+    it: {
+        title: "Il mio primo modello", glossary: "Glossario", nav: "Navigazione",
+        loading: "Python: lo sto caricando…", ready: "Python: pronto",
+        failed: "Python non si è caricato (serve la rete). Ricarica la pagina.",
+        missing: "non trovo", values: "Valori da passare al comando", run: "Esegui", stop: "Ferma", stopped: "(fermato)",
+        noVideo: "video non ancora girato", videoAbove: "il video è qui sopra", video: "Video della lezione",
+        jump: "Vai a un punto del video", transcript: "Trascrizione del video",
+        notFound: (path, home) => `# Pagina non trovata\n\nNon trovo \`${path}\`. [Torna all'inizio](${home}).`,
+        chapter: label => label,
+    },
+    en: {
+        title: "My first model", glossary: "Glossary", nav: "Navigation",
+        loading: "Python: loading…", ready: "Python: ready",
+        failed: "Python did not load (it needs the network). Reload the page.",
+        missing: "cannot find", values: "Values to pass to the command", run: "Run", stop: "Stop", stopped: "(stopped)",
+        noVideo: "video not filmed yet", videoAbove: "the video is above (Italian voice, English subtitles)", video: "Video of the lesson",
+        jump: "Go to a point in the video", transcript: "Transcript of the video",
+        notFound: (path, home) => `# Page not found\n\nI cannot find \`${path}\`. [Back to the start](${home}).`,
+        chapter: label => ({ "Inizio": "Start", "L'idea": "The idea", "In breve": "In short", "Cosa manca": "What it lacks",
+            "Si prepara": "Setting up" })[label] || label.replace("Passo", "Step"),
+    },
+};
+let lang = "it";
+let words = WORDS.it;
 const main = document.getElementById("page");
 const status = document.getElementById("python-status");
 
@@ -14,9 +39,9 @@ let pythonReady = false;
 let current = null; // the run in progress: { id, finish }
 let nextId = 1;
 
-function setStatus(state, text) {
+function setStatus(state) {
     status.dataset.state = state;
-    status.textContent = text;
+    status.textContent = words[state];
 }
 
 function refreshButtons() {
@@ -27,22 +52,22 @@ function refreshButtons() {
 
 function startPython() {
     pythonReady = false;
-    setStatus("loading", "Python: lo sto caricando…");
+    setStatus("loading");
     worker = new Worker("site/py-worker.js", { type: "module" });
     worker.onmessage = event => {
         const message = event.data;
         if (message.type === "ready") {
             pythonReady = true;
-            setStatus("ready", "Python: pronto");
+            setStatus("ready");
         } else if (message.type === "failed") {
-            setStatus("failed", "Python non si è caricato (serve la rete). Ricarica la pagina.");
+            setStatus("failed");
         } else if (current && message.id === current.id) {
             if (message.type === "out") current.write(message.text);
             if (message.type === "done") current.finish();
         }
         refreshButtons();
     };
-    worker.onerror = () => setStatus("failed", "Python non si è caricato (serve la rete). Ricarica la pagina.");
+    worker.onerror = () => setStatus("failed");
     refreshButtons();
 }
 
@@ -50,7 +75,7 @@ const sources = new Map();
 async function lessonSource(script) {
     if (!sources.has(script)) {
         const response = await fetch(script, { cache: "no-cache" });
-        if (!response.ok) throw new Error(`non trovo ${script}`);
+        if (!response.ok) throw new Error(`${words.missing} ${script}`);
         sources.set(script, await response.text());
     }
     return sources.get(script);
@@ -66,11 +91,11 @@ function hydrate(box) {
         <label class="run-line">
             <span class="run-cmd">python3 ${script}</span>
             <input class="run-args" type="text" spellcheck="false" autocapitalize="off" autocomplete="off"
-                   aria-label="Valori da passare al comando">
+                   aria-label="${words.values}">
         </label>
         <div class="run-buttons">
-            <button type="submit">▶ Esegui</button>
-            <button type="button" class="run-stop" hidden>■ Ferma</button>
+            <button type="submit">▶ ${words.run}</button>
+            <button type="button" class="run-stop" hidden>■ ${words.stop}</button>
         </div>
         <pre class="run-out" aria-live="polite" hidden></pre>`;
     const input = form.querySelector(".run-args");
@@ -113,7 +138,7 @@ function hydrate(box) {
     stop.addEventListener("click", () => {
         if (!current) return;
         worker.terminate();
-        current.finish("(fermato)\n");
+        current.finish(`${words.stopped}\n`);
         startPython();
     });
 
@@ -124,7 +149,7 @@ function hydrate(box) {
 
 function currentPath() {
     const path = decodeURIComponent(location.hash.slice(1));
-    return /^[\w./-]+\.md$/.test(path) && !path.includes("..") ? path : HOME;
+    return /^[\w./-]+\.md$/.test(path) && !path.includes("..") ? path : "README.md";
 }
 
 function fixLinks(path) {
@@ -146,7 +171,7 @@ function fixLinks(path) {
 
 // --- the video of a lesson ------------------------------------------------------
 // A link to an .mp4 becomes a player, with one button per step (from the
-// .chapters.json next to it) and the transcript (from the Italian subtitles).
+// .chapters.json next to it) and the transcript (from the subtitles in the language of the page).
 
 const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
@@ -166,21 +191,21 @@ async function hydrateVideo(link, path) {
     try { there = (await fetch(source, { method: "HEAD" })).ok; } catch {}
     if (!stillHere()) return;
     if (!there) {
-        link.replaceWith("🎬 video non ancora girato");
+        link.replaceWith(`🎬 ${words.noVideo}`);
         return;
     }
-    link.replaceWith("🎬 il video è qui sopra");
+    link.replaceWith(`🎬 ${words.videoAbove}`);
 
     const box = document.createElement("section");
     box.className = "video";
-    box.setAttribute("aria-label", "Video della lezione");
+    box.setAttribute("aria-label", words.video);
     box.innerHTML = `
         <video controls preload="metadata" playsinline>
             <source src="${source}" type="video/mp4">
-            <track kind="subtitles" srclang="it" label="Italiano" src="${base}.it.vtt" default>
-            <track kind="subtitles" srclang="en" label="English" src="${base}.en.vtt">
+            <track kind="subtitles" srclang="it" label="Italiano" src="${base}.it.vtt"${lang === "it" ? " default" : ""}>
+            <track kind="subtitles" srclang="en" label="English" src="${base}.en.vtt"${lang === "en" ? " default" : ""}>
         </video>
-        <div class="video-steps" role="group" aria-label="Vai a un punto del video"></div>`;
+        <div class="video-steps" role="group" aria-label="${words.jump}"></div>`;
     const video = box.querySelector("video");
     main.querySelector("h1").after(box);
 
@@ -190,19 +215,19 @@ async function hydrateVideo(link, path) {
         for (const chapter of chapters) {
             const button = document.createElement("button");
             button.type = "button";
-            button.textContent = `${chapter.label} · ${clock(chapter.t)}`;
+            button.textContent = `${words.chapter(chapter.label)} · ${clock(chapter.t)}`;
             button.addEventListener("click", () => { video.currentTime = chapter.t; video.play().catch(() => {}); });
             box.querySelector(".video-steps").append(button);
         }
     } catch {}
 
     try {
-        const texts = cueTexts(await (await fetch(`${base}.it.vtt`)).text());
+        const texts = cueTexts(await (await fetch(`${base}.${lang}.vtt`)).text());
         if (!box.isConnected || !texts.length) return;
         const transcript = document.createElement("details");
         transcript.className = "transcript";
         const summary = document.createElement("summary");
-        summary.textContent = "Trascrizione del video";
+        summary.textContent = words.transcript;
         transcript.append(summary);
         for (const text of texts) {
             const line = document.createElement("p");
@@ -213,15 +238,34 @@ async function hydrateVideo(link, path) {
     } catch {}
 }
 
+// Everything around the lesson speaks the language of the page, and links to the same page in the other one.
+function setLanguage(path) {
+    lang = path.startsWith("en/") ? "en" : "it";
+    words = WORDS[lang];
+    const here = lang === "en" ? "en/" : "";
+    document.documentElement.lang = lang;
+    document.querySelector(".bar").setAttribute("aria-label", words.nav);
+    const [home, glossary, other] = ["nav-home", "nav-glossary", "nav-language"].map(id => document.getElementById(id));
+    home.textContent = words.title;
+    home.href = `#${here}README.md`;
+    glossary.textContent = words.glossary;
+    glossary.href = `#${here}glossary.md`;
+    other.textContent = lang === "en" ? "Italiano" : "English";
+    other.lang = other.hreflang = lang === "en" ? "it" : "en";
+    other.href = lang === "en" ? `#${path.slice(3)}` : `#en/${path}`;
+    status.textContent = words[status.dataset.state];
+}
+
 async function show() {
     const path = currentPath();
+    setLanguage(path);
     let markdown;
     try {
         const response = await fetch(path, { cache: "no-cache" });
         if (!response.ok) throw new Error(response.status);
         markdown = await response.text();
     } catch {
-        markdown = `# Pagina non trovata\n\nNon trovo \`${path}\`. [Torna all'inizio](${HOME}).`;
+        markdown = words.notFound(path, "/" + (lang === "en" ? "en/" : "") + "README.md");
     }
     main.dataset.path = path;
     main.innerHTML = render(markdown);
@@ -230,7 +274,7 @@ async function show() {
     main.querySelectorAll('a[href$=".mp4"]').forEach(link => hydrateVideo(link, path));
     refreshButtons();
     const title = main.querySelector("h1");
-    document.title = title ? `${title.textContent} · Il mio primo modello` : "Il mio primo modello";
+    document.title = title ? `${title.textContent} · ${words.title}` : words.title;
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
 }

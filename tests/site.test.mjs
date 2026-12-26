@@ -11,6 +11,11 @@ import { render, inline } from "../site/markdown.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lessons = readdirSync(join(ROOT, "lessons")).sort();
+const LANGUAGES = [
+    { root: "", step: "Passo", sections: ["Dove siamo", "Proviamo", "Le parole nuove"] },
+    { root: "en/", step: "Step", sections: ["Where we are", "Let's try", "The new words"] },
+];
+const pytorch = readdirSync(join(ROOT, "pytorch")).filter(name => /^\d\d-/.test(name)).sort();
 const count = (text, pattern) => (text.match(pattern) || []).length;
 
 test("inline: known input, expected output", () => {
@@ -50,43 +55,57 @@ test("what must not become runnable stays text", () => {
         .includes('class="run"'));
 });
 
-for (const lesson of lessons) {
-    test(`lesson ${lesson}: every step can be run, nothing is left unrendered`, () => {
-        const markdown = readFileSync(join(ROOT, "lessons", lesson, "README.md"), "utf8");
-        const html = render(markdown);
-        const steps = count(markdown, /^\*\*Passo \d+\.\*\*/gm);
-        assert.ok(steps >= 3, "a lesson has at least three steps");
-        assert.equal(count(html, /class="run"/g), steps, "one runnable command per step");
-        assert.ok(html.includes(`data-script="lessons/${lesson}/lesson.py"`), "commands run this lesson's file");
-        assert.equal(count(html, /<details>/g), count(html, /<\/details>/g));
-        const outsideCode = html.replace(/<pre>[\s\S]*?<\/pre>/g, "").replace(/<code>[\s\S]*?<\/code>/g, "");
-        assert.ok(!/\*\*|```|\]\(|<!--/.test(outsideCode), "leftover Markdown in the page");
-        assert.ok(!/<pre><code><\/code><\/pre>/.test(html), "an expected box is empty: run tools/fill-expected.py");
-        assert.equal(count(markdown, /^## Dove siamo$/gm) + count(markdown, /^## Proviamo$/gm) + count(markdown, /^## Le parole nuove$/gm), 3,
-            "a lesson has its fixed sections");
-        for (const [, picture] of markdown.matchAll(/^!\[[^\]]*\]\(([^)]+)\)/gm)) {
-            assert.ok(existsSync(join(ROOT, "lessons", lesson, picture)), `missing picture ${picture}`);
+const outsideCode = html => html.replace(/<pre>[\s\S]*?<\/pre>/g, "").replace(/<code>[\s\S]*?<\/code>/g, "");
+
+for (const { root, step, sections } of LANGUAGES) {
+    const steps = markdown => count(markdown, new RegExp(`^\\*\\*${step} \\d+\\.\\*\\*`, "gm"));
+
+    for (const lesson of lessons) {
+        test(`lesson ${root}${lesson}: every step can be run, nothing is left unrendered`, () => {
+            const markdown = readFileSync(join(ROOT, root, "lessons", lesson, "README.md"), "utf8");
+            const html = render(markdown);
+            assert.ok(steps(markdown) >= 3, "a lesson has at least three steps");
+            assert.equal(count(html, /class="run"/g), steps(markdown), "one runnable command per step");
+            assert.equal(count(html, new RegExp(`data-script="${root}lessons/${lesson}/lesson.py"`, "g")), steps(markdown),
+                "commands run this lesson's file, in this language");
+            assert.equal(count(html, /<details>/g), count(html, /<\/details>/g));
+            assert.ok(!/\*\*|```|\]\(|<!--/.test(outsideCode(html)), "leftover Markdown in the page");
+            assert.ok(!/<pre><code><\/code><\/pre>/.test(html), "an expected box is empty: run tools/fill-expected.py");
+            for (const section of sections) assert.equal(markdown.split("\n").filter(line => line === `## ${section}`).length, 1, section);
+        });
+    }
+
+    for (const lesson of pytorch) {
+        test(`${root}pytorch ${lesson}: readable on the page, never run by it`, () => {
+            const markdown = readFileSync(join(ROOT, root, "pytorch", lesson, "README.md"), "utf8");
+            const html = render(markdown);
+            assert.equal(count(html, /class="run"/g), 0, "PyTorch does not run in the browser");
+            assert.equal(steps(markdown), count(markdown, /<!-- expected/g), "one real output per step");
+            assert.ok(!/<!-- expected[^>]*-->\n```\n```/.test(markdown), "an expected box is empty: run make expected-pytorch");
+            assert.ok(!/\*\*|```|\]\(|<!--/.test(outsideCode(html)), "leftover Markdown in the page");
+        });
+    }
+}
+
+const pages = LANGUAGES.flatMap(({ root }) => [`${root}README.md`, `${root}glossary.md`,
+    ...lessons.map(name => `${root}lessons/${name}/README.md`), ...pytorch.map(name => `${root}pytorch/${name}/README.md`)]);
+
+test("home and glossary render with nothing left over", () => {
+    for (const page of pages.filter(page => /^(en\/)?(README|glossary)\.md$/.test(page))) {
+        assert.ok(!/\*\*|```|\]\(/.test(outsideCode(render(readFileSync(join(ROOT, page), "utf8")))), `leftover Markdown in ${page}`);
+    }
+});
+
+test("every link and picture of every page leads somewhere, in the same language", () => {
+    for (const page of pages) {
+        for (const [, target] of readFileSync(join(ROOT, page), "utf8").matchAll(/\]\(([^)\s]+)\)/g)) {
+            if (/^[a-z]+:/.test(target) || target.endsWith(".mp4")) continue;   // the videos are not in git
+            const path = join(dirname(page), target);
+            assert.ok(existsSync(join(ROOT, path)), `${page}: missing ${target}`);
+            const crosses = path.endsWith(".md") && path.startsWith("en/") !== page.startsWith("en/");
+            assert.ok(!crosses || /^(en\/)?README\.md$/.test(page), `${page}: ${target} goes to the other language`);
         }
-    });
-}
-
-for (const lesson of readdirSync(join(ROOT, "pytorch")).filter(name => /^\d\d-/.test(name))) {
-    test(`pytorch ${lesson}: readable on the page, never run by it`, () => {
-        const markdown = readFileSync(join(ROOT, "pytorch", lesson, "README.md"), "utf8");
-        const html = render(markdown);
-        assert.equal(count(html, /class="run"/g), 0, "PyTorch does not run in the browser");
-        assert.equal(count(markdown, /^\*\*Passo \d+\.\*\*/gm), count(markdown, /<!-- expected/g), "one real output per step");
-        assert.ok(!/<!-- expected[^>]*-->\n```\n```/.test(markdown), "an expected box is empty: run make expected-pytorch");
-        const outsideCode = html.replace(/<pre>[\s\S]*?<\/pre>/g, "").replace(/<code>[\s\S]*?<\/code>/g, "");
-        assert.ok(!/\*\*|```|\]\(|<!--/.test(outsideCode), "leftover Markdown in the page");
-    });
-}
-
-for (const page of ["README.md", "glossary.md"]) {
-    test(`${page} renders with nothing left over`, () => {
-        const html = render(readFileSync(join(ROOT, page), "utf8"));
-        const outsideCode = html.replace(/<pre>[\s\S]*?<\/pre>/g, "").replace(/<code>[\s\S]*?<\/code>/g, "");
-        assert.ok(!/\*\*|```|\]\(/.test(outsideCode), "leftover Markdown in the page");
-        assert.ok(!html.includes('class="run"') || page !== "glossary.md");
-    });
-}
+        const videos = [...readFileSync(join(ROOT, page), "utf8").matchAll(/\]\(([^)\s]+)\.mp4\)/g)];
+        for (const [, video] of videos) assert.ok(existsSync(join(ROOT, dirname(page), `${video}.en.vtt`)), `${page}: missing ${video}`);
+    }
+});

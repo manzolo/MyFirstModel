@@ -4,7 +4,7 @@
 // **bold**, *italic*, `code` and [links](url). Lines starting with <!-- are skipped. A fenced block holding one "python3 lessons/.../lesson.py"
 // line becomes a runnable command (a <div class="run"> the page fills in).
 
-const RUN = /^python3 (lessons\/[\w-]+\/lesson\.py)(?: (.*))?$/;
+const RUN = /^python3 ((?:en\/)?lessons\/[\w-]+\/lesson\.py)(?: (.*))?$/;
 
 export function escapeHtml(text) {
     return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

@@ -156,4 +156,4 @@ corregge i pesi, col suo **learning rate**. Sono parole che sentivi dire, e ades
 
 Un modello che scrive è fatto di questi stessi pezzi: molti di più, e disposti in un modo particolare.
 
-← [Lezione 13](../13-backprop/README.md)
+← [Lezione 13](../13-backprop/README.md) · → [In casa, con PyTorch 1 · L'officina](../../pytorch/01-setup/README.md)

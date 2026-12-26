@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" role="img" font-family="system-ui, sans-serif" font-size="15">
+<title>Three panels with the four positions of the two switches. In series and in parallel one straight line separates on from off; for the staircase light it cannot.</title>
+<rect width="860" height="320" rx="12" fill="#faf5ee"/>
+<text x="140.0" y="36.0" fill="#2b211b" text-anchor="middle" font-size="16" font-weight="bold">in series</text>
+<line x1="44.0" y1="210.0" x2="242.0" y2="210.0" stroke="#6b5a4e" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="80.0" y1="246.0" x2="80.0" y2="54.0" stroke="#6b5a4e" stroke-width="1.5" stroke-linecap="round"/>
+<text x="242.0" y="232.0" fill="#6b5a4e" text-anchor="end" font-size="12" font-weight="normal">switch 1 →</text>
+<text transform="translate(42 186) rotate(-90)" fill="#6b5a4e" font-size="12">switch 2 →</text>
+<line x1="116.0" y1="60.0" x2="230.0" y2="174.0" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="80.0" cy="210.0" r="11" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<circle cx="80.0" cy="90.0" r="11" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<circle cx="200.0" cy="210.0" r="11" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<circle cx="200.0" cy="90.0" r="11" fill="#f2c230" stroke="#2b211b" stroke-width="2"/>
+<text x="410.0" y="36.0" fill="#2b211b" text-anchor="middle" font-size="16" font-weight="bold">in parallel</text>
+<line x1="314.0" y1="210.0" x2="512.0" y2="210.0" stroke="#6b5a4e" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="350.0" y1="246.0" x2="350.0" y2="54.0" stroke="#6b5a4e" stroke-width="1.5" stroke-linecap="round"/>
+<text x="512.0" y="232.0" fill="#6b5a4e" text-anchor="end" font-size="12" font-weight="normal">switch 1 →</text>
+<text transform="translate(312 186) rotate(-90)" fill="#6b5a4e" font-size="12">switch 2 →</text>
+<line x1="320.0" y1="120.0" x2="440.0" y2="240.0" stroke="#2f5d8a" stroke-width="3" stroke-linecap="round"/>
+<circle cx="350.0" cy="210.0" r="11" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<circle cx="350.0" cy="90.0" r="11" fill="#f2c230" stroke="#2b211b" stroke-width="2"/>
+<circle cx="470.0" cy="210.0" r="11" fill="#f2c230" stroke="#2b211b" stroke-width="2"/>
+<circle cx="470.0" cy="90.0" r="11" fill="#f2c230" stroke="#2b211b" stroke-width="2"/>
+<text x="680.0" y="36.0" fill="#2b211b" text-anchor="middle" font-size="16" font-weight="bold">staircase light</text>
+<line x1="584.0" y1="210.0" x2="782.0" y2="210.0" stroke="#6b5a4e" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="620.0" y1="246.0" x2="620.0" y2="54.0" stroke="#6b5a4e" stroke-width="1.5" stroke-linecap="round"/>
+<text x="782.0" y="232.0" fill="#6b5a4e" text-anchor="end" font-size="12" font-weight="normal">switch 1 →</text>
+<text transform="translate(582 186) rotate(-90)" fill="#6b5a4e" font-size="12">switch 2 →</text>
+<text x="680.0" y="268.0" fill="#2f5d8a" text-anchor="middle" font-size="14" font-weight="normal">no straight line separates them</text>
+<circle cx="620.0" cy="210.0" r="11" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<circle cx="620.0" cy="90.0" r="11" fill="#f2c230" stroke="#2b211b" stroke-width="2"/>
+<circle cx="740.0" cy="210.0" r="11" fill="#f2c230" stroke="#2b211b" stroke-width="2"/>
+<circle cx="740.0" cy="90.0" r="11" fill="#fff" stroke="#2b211b" stroke-width="2"/>
+<text x="430.0" y="300.0" fill="#6b5a4e" text-anchor="middle" font-size="14" font-weight="normal">yellow = lamp on, white = off. A single neuron can draw only one straight line.</text>
+</svg>

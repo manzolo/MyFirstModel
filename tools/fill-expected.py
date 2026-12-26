@@ -24,13 +24,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BOX = re.compile(
-    r"(```\n(?:python3|\.venv/bin/python) (?P<script>(?:lessons|pytorch)/[\w-]+/lesson\.py)(?P<args>[^\n]*)\n```\n+"
+    r"(```\n(?:python3|\.venv/bin/python) (?P<script>(?:en/)?(?:lessons|pytorch)/[\w-]+/lesson\.py)(?P<args>[^\n]*)\n```\n+"
     r"<details><summary>[^\n]*</summary>\n+"
     r"<!-- expected(?P<options>[^>]*?) -->\n)```\n.*?```", re.S)
 
 
 def output(script, args, options):
-    python = str(ROOT / ".venv/bin/python") if script.startswith("pytorch") else sys.executable
+    python = str(ROOT / ".venv/bin/python") if "pytorch/" in script else sys.executable
     result = subprocess.run([python, script, *shlex.split(args)], cwd=ROOT, capture_output=True, text=True)
     lines = (result.stdout + result.stderr).rstrip("\n").split("\n")
     head = re.search(r"head=(\d+)", options)
@@ -45,7 +45,7 @@ def output(script, args, options):
 def main():
     filled = 0
     chapter = "pytorch" if "--pytorch" in sys.argv else "lessons"
-    for page in sorted(ROOT.glob(f"{chapter}/*/README.md")):
+    for page in sorted([*ROOT.glob(f"{chapter}/*/README.md"), *ROOT.glob(f"en/{chapter}/*/README.md")]):
         text = page.read_text()
 
         def replace(match):

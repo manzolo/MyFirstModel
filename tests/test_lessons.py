@@ -13,13 +13,14 @@ import unittest
 from pathlib import Path
 
 LESSONS = Path(os.environ.get("MFM_LESSONS_DIR", Path(__file__).resolve().parent.parent / "lessons"))
+ENGLISH = Path(__file__).resolve().parent.parent / "en" / "lessons"
 
 # Best weight for the walks, worked out by hand: sum(x*y) / sum(x*x) = 90.6 / 120.
 BEST_W = 0.755
 
 
-def load(folder):
-    path = LESSONS / folder / "lesson.py"
+def load(folder, where=LESSONS):
+    path = where / folder / "lesson.py"
     spec = importlib.util.spec_from_file_location(f"lesson_{folder[:2]}", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -446,25 +447,35 @@ class Pages(unittest.TestCase):
     """The box under a command must show what that command really prints."""
 
     STEP = re.compile(
-        r"```\npython3 lessons/(?P<folder>[\w-]+)/lesson\.py(?P<args>[^\n]*)\n```\n+"
+        r"```\npython3 (?:en/)?lessons/(?P<folder>[\w-]+)/lesson\.py(?P<args>[^\n]*)\n```\n+"
         r"<details><summary>[^\n]*</summary>\n+(?:<!--[^\n]*-->\n)?```\n(?P<expected>.*?)\n```", re.S)
 
     def test_expected_boxes_match_real_output(self):
         checked = 0
-        for page in sorted(LESSONS.glob("*/README.md")):
+        for page in [*sorted(LESSONS.glob("*/README.md")), *sorted(ENGLISH.glob("*/README.md"))]:
             for step in self.STEP.finditer(page.read_text()):
                 self.assertEqual(step["folder"], page.parent.name)
-                real = run_main(load(step["folder"]), step["args"].split()).rstrip("\n").split("\n")
+                real = run_main(load(step["folder"], page.parents[1]), step["args"].split()).rstrip("\n").split("\n")
                 shown = step["expected"].split("\n")
                 if "  ..." in shown and "  ..." not in real:  # a long output shown as its first and last lines
                     cut = shown.index("  ...")
                     head, tail = shown[:cut], shown[cut + 1:]
                     real = real[:len(head)] + real[len(real) - len(tail):]
                     shown = head + tail
-                with self.subTest(page=page.parent.name, args=step["args"].strip()):
+                with self.subTest(page=str(page.parent), args=step["args"].strip()):
                     self.assertEqual([line.rstrip() for line in shown], [line.rstrip() for line in real])
                 checked += 1
-        self.assertGreaterEqual(checked, 49)
+        self.assertGreaterEqual(checked, 98)
+
+    def test_same_commands_and_same_numbers_in_both_languages(self):
+        """The pages can only differ in the words: same steps, same values, same numbers in the boxes."""
+        for page in sorted(LESSONS.glob("*/README.md")):
+            english = ENGLISH / page.parent.name / "README.md"
+            here, there = [list(self.STEP.finditer(p.read_text())) for p in (page, english)]
+            with self.subTest(page=page.parent.name):
+                self.assertEqual([s["args"] for s in here], [s["args"] for s in there])
+                numbers = [re.findall(r"\d+(?:\.\d+)?", "\n".join(s["expected"] for s in steps)) for steps in (here, there)]
+                self.assertEqual(sorted(numbers[0]), sorted(numbers[1]))
 
 
 if __name__ == "__main__":

@@ -6,3 +6,4 @@ video/build/
 video/*.mkv
 video/*.wav
 pytorch/out/
+en/pytorch/out/

@@ -5,6 +5,8 @@
 // No dependencies: Chrome is driven through the DevTools Protocol.
 //
 // Usage: node tools/check-page.mjs            (starts its own local server)
+//        node tools/check-page.mjs --only it|en|rest   (one part: the steps of the lessons in one language,
+//                                                  or everything else; the parts can run at the same time)
 //        node tools/check-page.mjs --shots DIR   (also saves screenshots there)
 
 import { spawn, execFileSync } from "node:child_process";
@@ -14,8 +16,10 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const WEB_PORT = 8123;
-const CHROME_PORT = 9478;
+const onlyAt = process.argv.indexOf("--only");
+const ONLY = onlyAt > 0 ? process.argv[onlyAt + 1] : null;
+const WEB_PORT = 8123 + ["it", "en", "rest"].indexOf(ONLY) + 1;
+const CHROME_PORT = 9478 + ["it", "en", "rest"].indexOf(ONLY) + 1;
 const BASE = `http://127.0.0.1:${WEB_PORT}/`;
 const shotsAt = process.argv.indexOf("--shots");
 const SHOTS = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
@@ -37,6 +41,12 @@ process.on("exit", () => {
 
 let failures = 0;
 const check = (ok, what) => { console.log(`${ok ? "ok    " : "FAILED"}  ${what}`); if (!ok) failures++; };
+
+function finish() {
+    check(pageErrors.length === 0, `no JavaScript errors in the page${pageErrors.length ? ": " + pageErrors.join(" | ") : ""}`);
+    console.log(failures ? `${failures} check(s) failed` : "all checks passed");
+    process.exit(failures ? 1 : 0);
+}
 
 async function waitFor(what, test, seconds = 90) {
     for (let i = 0; i < seconds * 4; i++) {
@@ -114,8 +124,10 @@ check((await js("document.querySelector('#page table a').getAttribute('href')"))
 await shot("home.png");
 
 // 2. every step of every lesson prints what the terminal prints
-for (const lesson of process.argv.includes("--videos") ? [] : readdirSync(join(ROOT, "lessons")).sort()) {   // --videos: only the players
-    await open(`lessons/${lesson}/README.md`);
+const folders = ["lessons", "en/lessons"].flatMap(root => readdirSync(join(ROOT, root)).sort().map(name => [root, name]));
+for (const [root, name] of folders.filter(([root]) => !ONLY || ONLY === (root.startsWith("en") ? "en" : "it"))) {
+    const lesson = root.startsWith("en") ? `en ${name}` : name;
+    await open(`${root}/${name}/README.md`);
     const commands = await js(`[...document.querySelectorAll('form.run')].map(f =>
         [f.querySelector('.run-cmd').textContent.replace('python3 ', ''), f.querySelector('.run-args').value])`);
     check(commands.length >= 3, `${lesson}: ${commands.length} runnable steps on the page`);
@@ -134,11 +146,12 @@ for (const lesson of process.argv.includes("--videos") ? [] : readdirSync(join(R
     if (lesson.startsWith("01")) { await js("window.scrollTo(0, 0)"); await shot("lesson-01-top.png"); }
     if (lesson.startsWith("10")) { await js("document.querySelector('#page img').scrollIntoView({block: 'start'}); window.scrollBy(0, -70)"); await shot("lesson-10-figure.png"); }
 }
+if (ONLY === "it" || ONLY === "en") finish();
 await open("lessons/06-learning-rate/README.md");
 
 // 2b. every lesson that has a video shows it, with its steps, its subtitles and the transcript
-const pages = ["lessons", "pytorch"].flatMap(chapter => readdirSync(join(ROOT, chapter)).filter(n => /^\d\d-/.test(n)).sort()
-    .map(n => [`${chapter}/${n}/README.md`, (chapter === "pytorch" ? "pytorch-" : "") + n]));
+const pages = ["lessons", "pytorch", "en/lessons", "en/pytorch"].flatMap(chapter => readdirSync(join(ROOT, chapter)).filter(n => /^\d\d-/.test(n)).sort()
+    .map(n => [`${chapter}/${n}/README.md`, (chapter.endsWith("pytorch") ? "pytorch-" : "") + n]));
 for (const [page, video] of pages) {
     if (!existsSync(join(ROOT, "video", `${video}.mp4`))) { console.log(`--   ${video}: no video yet`); continue; }
     await open(page);
@@ -147,6 +160,8 @@ for (const [page, video] of pages) {
     await js("document.querySelectorAll('.video-steps button')[2].click()");
     await waitFor("jump", () => js("document.querySelector('.video video').currentTime > 5"));
     const seen = await js("(() => { const v = document.querySelector('.video video'); v.pause(); return [v.duration, v.textTracks.length, document.querySelectorAll('.video-steps button').length]; })()");
+    const spoken = await js("[document.documentElement.lang, document.querySelector('track[default]').srclang, document.querySelector('.video-steps button').textContent.split(' ')[0]].join()");
+    check(spoken === (page.startsWith("en/") ? "en,en,Start" : "it,it,Inizio"), `${page}: the player speaks the language of the page`);
     check(seen[0] > 40 && seen[1] === 2 && seen[2] >= 4, `${video}: plays ${Math.round(seen[0])} s, ${seen[1]} subtitle tracks, ${seen[2]} buttons that jump`);
     if (video.startsWith("00")) { await js("window.scrollTo(0, 0)"); await sleep(800); await shot("video.png"); }
 }
@@ -172,11 +187,20 @@ await waitFor("Python back after a stop", () => js("document.getElementById('pyt
 check((await run(1, "--lr 0.001 --moves 5")) === terminal("lessons/06-learning-rate/lesson.py", ["--lr", "0.001", "--moves", "5"]),
     "after a stop the next run works");
 
+// 4b. the language link leads to the same lesson in the other language, and back
+await js("document.getElementById('nav-language').click()");
+await waitFor("English page", () => js("document.getElementById('page').dataset.path === 'en/lessons/06-learning-rate/README.md'"), 10);
+check((await js("[document.getElementById('nav-home').textContent, document.querySelector('.run button').textContent, document.getElementById('python-status').textContent].join(' | ')"))
+    === "My first model | ▶ Run | Python: ready", "the English page speaks English all around");
+await shot("lesson-06-en.png");
+await js("document.getElementById('nav-language').click()");
+check(await waitFor("Italian page", () => js("document.getElementById('page').dataset.path === 'lessons/06-learning-rate/README.md'"), 10), "and the link goes back to Italian");
+
 // 5. a narrow screen, and no errors in the page
 await open("lessons/02-loss/README.md", 400);
 check(await js("document.documentElement.scrollWidth <= window.innerWidth"), "no sideways scrolling on a 400 px screen");
 await shot("lesson-02-narrow.png");
-check(pageErrors.length === 0, `no JavaScript errors in the page${pageErrors.length ? ": " + pageErrors.join(" | ") : ""}`);
+await open("en/README.md", 400);
+check(await js("document.documentElement.scrollWidth <= window.innerWidth"), "no sideways scrolling on the English home page either");
 
-console.log(failures ? `${failures} check(s) failed` : "all checks passed");
-process.exit(failures ? 1 : 0);
+finish();
