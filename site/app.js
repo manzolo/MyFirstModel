@@ -169,7 +169,7 @@ async function hydrateVideo(link, path) {
         link.replaceWith("🎬 video non ancora girato");
         return;
     }
-    link.replaceWith("🎬 il video è qui sotto");
+    link.replaceWith("🎬 il video è qui sopra");
 
     const box = document.createElement("section");
     box.className = "video";
@@ -186,19 +186,19 @@ async function hydrateVideo(link, path) {
 
     try {
         const chapters = await (await fetch(`${base}.chapters.json`)).json();
-        if (!stillHere()) return;
+        if (!box.isConnected) return;
         for (const chapter of chapters) {
             const button = document.createElement("button");
             button.type = "button";
             button.textContent = `${chapter.label} · ${clock(chapter.t)}`;
-            button.addEventListener("click", () => { video.currentTime = chapter.t; video.play(); });
+            button.addEventListener("click", () => { video.currentTime = chapter.t; video.play().catch(() => {}); });
             box.querySelector(".video-steps").append(button);
         }
     } catch {}
 
     try {
         const texts = cueTexts(await (await fetch(`${base}.it.vtt`)).text());
-        if (!stillHere() || !texts.length) return;
+        if (!box.isConnected || !texts.length) return;
         const transcript = document.createElement("details");
         transcript.className = "transcript";
         const summary = document.createElement("summary");

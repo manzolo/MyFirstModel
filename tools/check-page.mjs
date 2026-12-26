@@ -114,7 +114,7 @@ check((await js("document.querySelector('#page table a').getAttribute('href')"))
 await shot("home.png");
 
 // 2. every step of every lesson prints what the terminal prints
-for (const lesson of readdirSync(join(ROOT, "lessons")).sort()) {
+for (const lesson of process.argv.includes("--videos") ? [] : readdirSync(join(ROOT, "lessons")).sort()) {   // --videos: only the players
     await open(`lessons/${lesson}/README.md`);
     const commands = await js(`[...document.querySelectorAll('form.run')].map(f =>
         [f.querySelector('.run-cmd').textContent.replace('python3 ', ''), f.querySelector('.run-args').value])`);

@@ -208,7 +208,7 @@ figure { margin: 1.25rem 0; }
 figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 
 .video { margin: 0 0 1.5rem; }
-.video video { display: block; width: 100%; border-radius: 10px; background: #000; }
+.video video { display: block; width: 100%; border: 1px solid var(--line); border-radius: 10px; background: #000; }
 .video-steps { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
 .video-steps button { min-width: 0; padding: 0.2rem 0.8rem; font-weight: 600; background: transparent; color: var(--text); border: 2px solid var(--accent); }
 .transcript p { margin: 0.5rem 0; }

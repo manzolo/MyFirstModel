@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:07.640
+Hai mai sentito dire: hanno pubblicato i pesi del modello? Oggi vediamo cosa vuol dire, e lo facciamo anche noi
+
+00:00:08.831 --> 00:00:16.188
+Quello che un modello sa sta tutto nei suoi pesi, e i pesi sono numeri. Allora basta scriverli in un file
+
+00:00:17.132 --> 00:00:24.226
+Chi ha il file ricostruisce la rete con la stessa forma, ci versa dentro i numeri, e il modello funziona subito
+
+00:00:25.933 --> 00:00:32.416
+Addestriamo la rete delle cifre e salviamo. Dodici kilobyte: meno di una foto piccola
+
+00:00:32.872 --> 00:00:43.181
+Guardiamoci dentro. Quattro tabelle di numeri, 2410 in tutto. Nessuna immagine, nessuna regola scritta
+
+00:00:43.641 --> 00:00:51.372
+Adesso lo usiamo senza addestrare niente. Gli mostro una cifra, e risponde subito: zero
+
+00:00:51.830 --> 00:01:01.193
+Addestrare costa, usare costa pochissimo. E un modello è aperto del tutto solo se ci sono anche il codice e i dati, come qui

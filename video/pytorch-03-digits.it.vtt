@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:09.783
+Finora gli esempi erano quattro, o sette. Adesso dati veri: quasi milleottocento cifre, scritte a mano da persone diverse
+
+00:00:10.241 --> 00:00:17.321
+Ogni cifra è un quadratino di otto puntini per otto. Per la rete sono solo sessantaquattro numeri
+
+00:00:18.113 --> 00:00:26.313
+In fondo ci sono dieci neuroni, uno per cifra. Ognuno dà il suo punteggio, e vince il più alto
+
+00:00:26.766 --> 00:00:36.214
+E poi l'idea più importante: l'esame. Mettiamo da parte quasi quattrocento cifre, e non le usiamo mai per studiare
+
+00:00:36.668 --> 00:00:42.777
+Prima si guardano i dati. Questo si riconosce, altri si fatica anche a occhio
+
+00:00:43.541 --> 00:00:47.531
+Senza studiare ne indovina una su dieci: sta tirando a caso
+
+00:00:48.699 --> 00:00:54.684
+Dopo tremila mosse ne riconosce più di 96 su 100, fra quelle che non ha mai visto
+
+00:00:55.642 --> 00:01:04.770
+Se studia solo cinquanta cifre, su quelle è perfetta. Ma all'esame scende a 80 su 100: in buona parte le ha imparate a memoria
+
+00:01:06.300 --> 00:01:12.103
+Per questo il voto che conta è sempre quello dell'esame, su esempi tenuti da parte

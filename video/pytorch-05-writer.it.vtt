@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:06.487
+Eccoci. Oggi costruiamo un modello che scrive, e lo costruiamo coi pezzi che hai già
+
+00:00:07.829 --> 00:00:13.067
+Tutto sta in una domanda sola: date le ultime sedici lettere, qual è la prossima?
+
+00:00:14.702 --> 00:00:22.945
+Gli esempi sono gratis: ogni libro ne è pieno. Noi usiamo Pinocchio, più di duecentomila esempi
+
+00:00:23.398 --> 00:00:31.086
+Va a scuola. All'inizio indovina una lettera su cento, alla fine quasi una su due, su pagine che non ha mai visto
+
+00:00:32.770 --> 00:00:37.133
+Ci vogliono pochi secondi, e i pesi stanno in un file più piccolo di una foto
+
+00:00:39.071 --> 00:00:48.676
+Gli chiedo: il povero buratti, e poi? È quasi sicuro: enne. Ha letto burattino tante volte
+
+00:00:49.135 --> 00:00:58.228
+E adesso scrive, una lettera alla volta. Non ha senso, ma sembra italiano. Nessuno gli ha spiegato cos'è una parola
+
+00:00:58.686 --> 00:01:05.905
+Questa manopola si chiama temperatura: quanto osa quando sceglie. Con troppo coraggio diventa un pasticcio
+
+00:01:07.058 --> 00:01:15.994
+I modelli grandi fanno lo stesso mestiere, indovinare il pezzo dopo. Ma vedono molte più pagine, e hanno miliardi di pesi
+
+00:01:16.501 --> 00:01:24.413
+All'inizio avevi un numero solo, che contava i passi. Questo ne ha più di duecentomila, scrive, e l'hai fatto tu

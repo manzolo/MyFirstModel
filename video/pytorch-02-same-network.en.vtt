@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:07.554
+Before building new things, we redo the stairs light network. That way you see PyTorch does no magic
+
+00:00:08.830 --> 00:00:16.699
+Here is the training. It is the usual circle: the model and the loss, the slopes, the move
+
+00:00:17.152 --> 00:00:25.825
+This word, backward, is our whole lesson thirteen: the blame going back, layer by layer
+
+00:00:26.281 --> 00:00:33.236
+The network is described by listing its layers: two neurons, then one, each with its sigmoid
+
+00:00:33.688 --> 00:00:42.365
+The check that matters. On the left the slopes from our code, on the right its own. They are equal, to the last digit
+
+00:00:42.846 --> 00:00:49.649
+We train it, with the same start and the same moves. And it answers like ours
+
+00:00:50.100 --> 00:00:58.481
+And with the unlucky start it gets stuck too, in the same place. The tool is better, but the landscape is the same
+
+00:00:59.472 --> 00:01:05.987
+What used to be fifty lines is now ten. But you know what lies underneath

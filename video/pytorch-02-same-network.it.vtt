@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:07.554
+Prima di costruire cose nuove, rifacciamo la rete della luce delle scale. Così si vede che PyTorch non fa magie
+
+00:00:08.830 --> 00:00:16.699
+Ecco l'addestramento. È il solito cerchio: il modello e la loss, le pendenze, la mossa
+
+00:00:17.152 --> 00:00:25.825
+Questa parola, backward, è tutta la nostra lezione tredici: la colpa che torna indietro, strato per strato
+
+00:00:26.281 --> 00:00:33.236
+La rete si descrive elencando gli strati: due neuroni, poi uno, ognuno con la sua sigmoide
+
+00:00:33.688 --> 00:00:42.365
+Il controllo che conta. A sinistra le pendenze del nostro codice, a destra le sue. Sono uguali, fino all'ultima cifra
+
+00:00:42.846 --> 00:00:49.649
+La addestriamo, con la stessa partenza e le stesse mosse. E risponde come la nostra
+
+00:00:50.100 --> 00:00:58.481
+E con la partenza sfortunata si blocca anche lui, nello stesso punto. L'attrezzo è migliore, ma il paesaggio è lo stesso
+
+00:00:59.472 --> 00:01:05.987
+Quello che prima erano cinquanta righe adesso sono dieci. Ma tu sai cosa c'è sotto

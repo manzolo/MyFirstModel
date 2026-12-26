@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:06.487
+Here we are. Today we build a model that writes, and we build it with the pieces you already have
+
+00:00:07.829 --> 00:00:13.067
+It all comes down to one question: given the last sixteen letters, which one is next?
+
+00:00:14.702 --> 00:00:22.945
+The examples are free: every book is full of them. We use Pinocchio, over two hundred thousand examples
+
+00:00:23.398 --> 00:00:31.086
+It goes to school. At first it guesses one letter in a hundred, in the end almost one in two, on pages it has never seen
+
+00:00:32.770 --> 00:00:37.133
+It takes a few seconds, and the weights fit in a file smaller than a photo
+
+00:00:39.071 --> 00:00:48.676
+I ask: il povero buratti, and then? It is almost sure: N. It has read burattino, puppet, many times
+
+00:00:49.135 --> 00:00:58.228
+And now it writes, one letter at a time. It makes no sense, but it looks like Italian. Nobody told it what a word is
+
+00:00:58.686 --> 00:01:05.905
+This knob is called temperature: how daring it is when choosing. With too much courage it becomes a mess
+
+00:01:07.058 --> 00:01:15.994
+The large models do the same job, guessing the next piece. But they see many more pages, and have billions of weights
+
+00:01:16.501 --> 00:01:24.413
+You started from a single number, counting steps. This one has over two hundred thousand, it writes, and you made it

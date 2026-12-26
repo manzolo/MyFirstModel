@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:06.904
+Hai costruito una rete neurale a mano. Adesso puoi permetterti gli attrezzi di chi lo fa di mestiere
+
+00:00:08.045 --> 00:00:17.077
+Questo capitolo si fa sul proprio PC, dal terminale. Se vuoi solo guardare va bene: qui vedi quello che è uscito davvero sul nostro
+
+00:00:18.203 --> 00:00:27.651
+PyTorch è una cassetta di attrezzi gratuita e aperta. Calcola da sola le pendenze, e può fare i conti sulla scheda video
+
+00:00:28.107 --> 00:00:37.459
+Il processore è un bravo artigiano: fa di tutto, poche cose per volta. La scheda video è una fabbrica, con migliaia di operai semplici
+
+00:00:39.122 --> 00:00:48.517
+Per installarlo bastano due righe. La prima crea una stanza separata per gli attrezzi, la seconda ci mette dentro PyTorch
+
+00:00:48.972 --> 00:00:57.033
+Una gara: due tabelle enormi da moltiplicare. Sul nostro PC la scheda video è più di trenta volte più veloce
+
+00:00:57.491 --> 00:01:04.486
+Ma con due tabelle piccole vince il processore. Mettere in moto la fabbrica per così pochi numeri non conviene
+
+00:01:06.149 --> 00:01:11.856
+Se la scheda video non ce l'hai, si fa tutto lo stesso, solo un po' più piano
