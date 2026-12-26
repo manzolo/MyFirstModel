@@ -102,3 +102,5 @@ lezione → si rilegge il suo copione in `video/clips/` e, se serve, si rigira q
 
 Dal 2026-12-26 il repo è su GitHub come **bozza privata** (`manzolo/MyFirstModel`), per scelta di Andrea. Renderlo pubblico,
 accendere Pages o pubblicare i video: solo a giro finito e con il suo sì. Gli mp4 restano fuori da git.
+Autore dei commit: `Andrea Manzi <manzolo@libero.it>`, direttamente su `main`.
+Lo stato del progetto sta in `~/Workspaces/GemelloDigitaleManzolo/20_Progetti/my-first-model.md`.
