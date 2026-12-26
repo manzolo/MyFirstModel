@@ -1,31 +1,37 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:05.783
+00:00:00.101 --> 00:00:05.784
 Now we have a mark for every weight. What shape does it make, if we try them all in a row?
 
-00:00:07.329 --> 00:00:16.144
+00:00:07.331 --> 00:00:16.146
 It is shaped like a valley. The loss is high at the sides, and there is a bottom in the middle. The weight we want is at the bottom
 
-00:00:17.487 --> 00:00:25.730
+00:00:17.489 --> 00:00:25.732
 Let's try sixteen weights, from zero to 1.5. Each row is a weight, and the bar is its loss
 
-00:00:26.187 --> 00:00:34.942
+00:00:26.188 --> 00:00:34.943
 The bars get shorter, then longer again: it is the valley, on its side. The bottom is near 0.8
 
-00:00:35.401 --> 00:00:41.567
+00:00:35.403 --> 00:00:41.569
 I zoom in on the bottom: from 0.7 to 0.8, in smaller steps
 
-00:00:42.021 --> 00:00:50.474
+00:00:42.022 --> 00:00:50.475
 And closer still. There it is: 0.755. It is the best weight for these four walks
 
-00:00:50.930 --> 00:00:57.388
-So are we done? No. Trying everything only works because there is a single weight
+00:00:50.931 --> 00:01:00.173
+So why not always do that? Let's add just one weight. For example, one for steps on the flat and one for steps uphill
 
-00:00:57.844 --> 00:01:02.997
-With three weights, sixteen values each, the attempts are already over four thousand
+00:01:00.802 --> 00:01:08.159
+It is like the lock on a suitcase. For every position of the first wheel, you must try all those of the second
 
-00:01:04.645 --> 00:01:10.754
+00:01:10.031 --> 00:01:19.020
+The attempts don't add up, they multiply: sixteen times sixteen. With two weights they are already 256
+
+00:01:19.477 --> 00:01:24.299
+With a third weight we multiply by sixteen again: more than four thousand
+
+00:01:25.492 --> 00:01:31.420
 With ten weights they are over a million million. And real models have billions of weights
 
-00:01:11.873 --> 00:01:17.460
+00:01:32.721 --> 00:01:38.308
 We need a way down to the bottom without seeing the whole valley. That is the next lesson
