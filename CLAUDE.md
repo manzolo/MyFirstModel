@@ -100,6 +100,5 @@ lezione → si rilegge il suo copione in `video/clips/` e, se serve, si rigira q
 
 ## Pubblicazione
 
-Il repo resta **locale e privato** finché Andrea non ha finito il giro. Niente push né repo su GitHub senza
-il suo sì. Autore dei commit: `Andrea Manzi <manzolo@libero.it>`, direttamente su `main`.
-Lo stato del progetto sta in `~/Workspaces/GemelloDigitaleManzolo/20_Progetti/my-first-model.md`.
+Dal 2026-12-26 il repo è su GitHub come **bozza privata** (`manzolo/MyFirstModel`), per scelta di Andrea. Renderlo pubblico,
+accendere Pages o pubblicare i video: solo a giro finito e con il suo sì. Gli mp4 restano fuori da git.
