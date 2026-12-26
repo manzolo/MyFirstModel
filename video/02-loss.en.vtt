@@ -27,5 +27,5 @@ With 0.7 it is a bit higher, almost 0.1. So of the two 0.8 is better, with no ne
 00:01:14.719 --> 00:01:26.023
 I try 0.75, and the loss drops again. But it never reaches zero: the walks are not perfect, and one weight can't please them all
 
-00:01:26.479 --> 00:01:32.560
+00:01:26.479 --> 00:01:32.645
 From here on, training means one precise thing: finding the weight with the lowest loss

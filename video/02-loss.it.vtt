@@ -27,5 +27,5 @@ Con 0,7 viene un po' più alta, quasi 0,1. Quindi fra i due è meglio 0,8, e non
 00:01:14.719 --> 00:01:26.023
 Provo 0,75, e la loss scende ancora. Ma non arriva a zero: le camminate non sono perfette, e un peso solo non può accontentarle tutte
 
-00:01:26.479 --> 00:01:32.560
+00:01:26.479 --> 00:01:32.645
 Da qui in avanti addestrare vuol dire una cosa precisa: trovare il peso con la loss più bassa

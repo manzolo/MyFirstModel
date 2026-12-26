@@ -33,6 +33,7 @@ const chrome = spawn(process.env.CHROME || "google-chrome", [
     "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows",
     "--disable-renderer-backgrounding", "--window-size=1100,900", "about:blank",
 ], { stdio: "ignore" });
+for (const signal of ["SIGTERM", "SIGINT"]) process.on(signal, () => process.exit(1));   // stopped halfway: still tidy up
 process.on("exit", () => {
     try { chrome.kill(); } catch {}
     try { server.kill(); } catch {}

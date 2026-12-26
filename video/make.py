@@ -26,7 +26,7 @@ SPOKEN = [
     (r"\bGPT\b", "gi pi ti"), (r"\bChatGPT\b", "ciat gi pi ti"), (r"\bseed\b", "sid"), (r"\bembedding\b", "embeddin"),
     (r"\battention\b", "attenscion"), (r"\btoken\b", "tòken"), (r"\bNumPy\b", "nam pai"), (r"\bGPU\b", "gi pi u"),
     (r"\bCPU\b", "ci pi u"), (r"\bXOR\b", "csor"),
-    (r"\bbassa\b", "bàssa"),  # came out "bassà" (Manzolo, 2026-12-26)
+    (r"\bbassa\b", "bàssa"),  # came out "bassà"; chosen by ear among three samples (Manzolo, 2026-12-26)
 ]
 
 
