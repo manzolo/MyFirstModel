@@ -54,7 +54,7 @@ def train(model, study, exam, moves, device, say=print):
             with torch.no_grad():
                 scores = model(exam_x)
                 loss, right = guess(scores, exam_y).item(), (scores.argmax(1) == exam_y).float().mean().item()
-            say(f"  mossa {move:6d}   loss = {loss:.3f}   lettere indovinate nel testo mai visto: {100 * right:4.1f}%")
+            say(f"  mossa {move:6d}   loss = {loss:.3f}   indovinate {100 * right:4.1f} su 100")
         if move == moves:
             break
         some = torch.randint(len(x), (512,), device=device, generator=dice)   # 512 examples at a time
@@ -103,6 +103,7 @@ def main(argv=None):
         cut = len(numbers) * 9 // 10   # the last tenth of the book is the exam
         print(f"{len(text)} lettere, {len(letters)} diverse; {sum(p.numel() for p in model.parameters())} pesi; "
               f"lavora {'la scheda video' if device == 'cuda' else 'il processore'}")
+        print("l'esame: le pagine che non studia mai")
         start = time.perf_counter()
         train(model.to(device), numbers[:cut], numbers[cut:], args.moves, device)
         WEIGHTS.parent.mkdir(exist_ok=True)
@@ -127,7 +128,7 @@ def main(argv=None):
             print(f"  {name:7s} {100 * chance:5.1f}%  {'█' * round(chance * 40)}")
         return
     for line in write(model, letters, args.start, args.write, args.temperature, args.seed).split("\n"):
-        print(textwrap.fill(line, 74))
+        print(textwrap.fill(line, 66))
 
 
 if __name__ == "__main__":

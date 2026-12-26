@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:08.300
+Fin qui hai guardato costruire. Adesso tocca a te: questo è un banco di lavoro, e i pezzi li scegli tu
+
+00:00:08.756 --> 00:00:16.138
+Ogni addestramento è un cerchio di quattro pezzi: il modello, la loss, la pendenza e la mossa
+
+00:00:16.592 --> 00:00:25.624
+Il problema è quello della pizzeria: ritrovare sette euro a pizza e tre di consegna. Per ogni buco hai tre pezzi, e uno solo va bene
+
+00:00:27.321 --> 00:00:33.004
+Ecco i pezzi sul banco. Se vuoi provarci da solo, ferma il video qui
+
+00:00:34.264 --> 00:00:41.536
+Parto da quattro pezzi sbagliati, e li correggo uno alla volta. Così com'è, l'addestramento esplode
+
+00:00:42.135 --> 00:00:52.166
+Il modello: tre pizze costano tre volte una pizza, più la consegna. Quindi una moltiplicazione, più il bias. Pezzo due
+
+00:00:52.621 --> 00:01:02.759
+La loss era già giusta: la media degli sbagli al quadrato. La pendenza invece è una differenza: destra meno sinistra. Pezzo tre
+
+00:01:03.214 --> 00:01:12.246
+Anche la mossa era giusta: contro la pendenza. E adesso funziona: sette euro a pizza, tre di consegna
+
+00:01:12.704 --> 00:01:20.211
+Rompiamolo apposta. Cambio solo un segno nella mossa, e i pesi corrono in salita, fino a esplodere
+
+00:01:21.290 --> 00:01:30.365
+Questo guasto è più subdolo: un modello senza bias. Non esplode, gira tranquillo, ma sbaglia di un paio di euro
+
+00:01:30.821 --> 00:01:39.437
+Modello, loss, pendenza, mossa. Con questi quattro pezzi si costruisce un peso solo, e anche un modello che scrive

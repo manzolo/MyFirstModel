@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:08.994
+Il nostro metodo funziona, ma è lento: per ogni peso bisogna rifare il conto due volte. Oggi troviamo le pendenze senza tentativi
+
+00:00:10.117 --> 00:00:18.666
+La domanda è da officina. Il neurone ha sbagliato: di chi è la colpa? Di quale peso, e quanta?
+
+00:00:19.120 --> 00:00:25.357
+Si risponde camminando all'indietro, dall'errore verso i pesi. Ci sono tre tappe
+
+00:00:25.992 --> 00:00:37.047
+Prima tappa. La loss è un quadrato, e la pendenza di un quadrato è il doppio del numero. Quindi si parte da due volte lo sbaglio
+
+00:00:37.503 --> 00:00:48.004
+Seconda tappa: si attraversa la sigmoide. Dove la curva è piatta, la colpa passa appena. Dove è ripida, ne passa di più
+
+00:00:48.461 --> 00:00:56.608
+Terza tappa: ogni peso prende la colpa in proporzione al suo ingresso. Se l'ingresso era zero, quel peso non c'entra
+
+00:00:57.548 --> 00:01:05.321
+Vediamolo coi numeri, su un esempio solo. All'andata la risposta è 0,65, e doveva essere zero
+
+00:01:05.919 --> 00:01:19.897
+Al ritorno la colpa è 0,32, dopo la sigmoide 0,07. Va tutta al peso 1 e al bias. Al peso 2 niente: il suo interruttore era aperto
+
+00:01:20.361 --> 00:01:29.326
+Ora il controllo, su tutti e quattro gli esempi. Le due colonne sono uguali. Ma i calcoli sono 24 contro 4
+
+00:01:29.784 --> 00:01:34.883
+Addestriamo con la formula: ottomila calcoli, e le risposte sono giuste
+
+00:01:36.586 --> 00:01:43.805
+Lo stesso addestramento a tentativi ne vuole quarantottomila. E il divario cresce con il numero dei pesi
+
+00:01:45.172 --> 00:01:53.151
+Se vuoi portarti via una cosa sola: la colpa torna indietro, tappa per tappa, e a ogni tappa si moltiplica

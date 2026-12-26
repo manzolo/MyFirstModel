@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:06.946
+We know how to send the blame back through one neuron. Now we send it back through a whole network
+
+00:00:08.831 --> 00:00:17.863
+The network works in two stages. Forward: the switches go in, pass through the first layer, and the answer comes out
+
+00:00:18.319 --> 00:00:25.260
+Then backward. The final neuron takes its blame, and passes it to those it listened to
+
+00:00:25.761 --> 00:00:35.099
+How much does it pass? It depends on the weight joining them. If it is large, a lot gets through; if it is near zero, almost nothing
+
+00:00:35.990 --> 00:00:44.510
+It is called backpropagation. One trip forward, one trip back, and you have all the slopes at once
+
+00:00:44.963 --> 00:00:52.320
+First the check. Here are the nine slopes, by trial and by backpropagation: they match
+
+00:00:52.775 --> 00:00:58.621
+But by trial the network was calculated 72 times, with backpropagation 4
+
+00:00:59.077 --> 00:01:04.507
+Let's train the stairs light network: it learns, with twelve thousand calculations
+
+00:01:05.735 --> 00:01:10.792
+By trial the result is the same, but the calculations become two hundred and sixteen thousand
+
+00:01:13.180 --> 00:01:21.135
+Now a bigger network, 33 weights. With backpropagation the trips are still twelve thousand
+
+00:01:21.981 --> 00:01:27.525
+By trial, instead, we wait. They are almost eight hundred thousand
+
+00:01:31.763 --> 00:01:39.355
+With billions of weights, trial and error would never end. This is why large networks can be trained at all

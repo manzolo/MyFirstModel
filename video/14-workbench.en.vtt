@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:08.300
+So far you have watched the building. Now it is your turn: this is a workbench, and you choose the pieces
+
+00:00:08.756 --> 00:00:16.138
+Every training is a circle of four pieces: the model, the loss, the slope and the move
+
+00:00:16.592 --> 00:00:25.624
+The problem is the pizzeria one: recover seven euros a pizza and three for delivery. For each hole you have three pieces, and only one fits
+
+00:00:27.321 --> 00:00:33.004
+Here are the pieces on the bench. If you want to try by yourself, pause the video here
+
+00:00:34.264 --> 00:00:41.536
+I start from wrong pieces, and fix them one at a time. As it is, the training explodes
+
+00:00:42.135 --> 00:00:52.166
+The model: three pizzas cost three times one pizza, plus delivery. So a multiplication, plus the bias. Piece two
+
+00:00:52.621 --> 00:01:02.759
+The loss was already right: the average of the squared mistakes. The slope, though, is a difference: right minus left. Piece three
+
+00:01:03.214 --> 00:01:12.246
+The move was right too: against the slope. And now it works: seven euros a pizza, three for delivery
+
+00:01:12.704 --> 00:01:20.211
+Let's break it on purpose. I change just one sign in the move, and the weights run uphill, until they explode
+
+00:01:21.290 --> 00:01:30.365
+This fault is sneakier: a model without a bias. It does not explode, it runs quietly, but it is off by a couple of euros
+
+00:01:30.821 --> 00:01:39.437
+Model, loss, slope, move. With these four pieces you build a single weight, and also a model that writes

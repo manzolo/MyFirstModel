@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:10.022
+Finora il modello rispondeva con una quantità. Ma tante domande vogliono un sì o un no. È un gatto? È spam?
+
+00:00:10.479 --> 00:00:18.167
+Prendiamo il caso più semplice: due interruttori in serie e una lampadina. Si accende solo se sono chiusi tutti e due
+
+00:00:19.637 --> 00:00:26.827
+Ci fa comodo una risposta sempre fra zero e uno: vicino a uno vuol dire sì, vicino a zero vuol dire no
+
+00:00:27.722 --> 00:00:35.495
+Allora dopo la somma mettiamo questa curva, la sigmoide. Schiaccia qualunque numero fra zero e uno
+
+00:00:35.954 --> 00:00:43.450
+Una funzione messa all'uscita del neurone si chiama funzione di attivazione. Ora il neurone è completo
+
+00:00:44.039 --> 00:00:54.124
+Prima senza. Il neurone risponde anche meno 0,25. E lo 0,25 non è un no convinto
+
+00:00:54.582 --> 00:01:02.519
+Con la sigmoide è un'altra cosa: 0,93 quando sono chiusi tutti e due, quasi zero negli altri casi
+
+00:01:02.975 --> 00:01:11.260
+Attenzione: è un punteggio, non una certezza. Un modello può dire 0,99 e sbagliare
+
+00:01:11.713 --> 00:01:21.630
+Stesso neurone, altri esempi: gli interruttori in parallelo, dove ne basta uno. Impara anche questo, con pesi diversi
+
+00:01:22.089 --> 00:01:30.790
+Il programma non è cambiato, sono cambiati gli esempi e quindi i pesi. Quello che un modello sa sta tutto nei pesi

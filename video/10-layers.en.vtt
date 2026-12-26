@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.101 --> 00:00:07.277
+Today we meet a problem a single neuron cannot solve. And we solve it by putting three together
+
+00:00:08.473 --> 00:00:17.174
+It is the light on the stairs. One switch at the bottom, one at the top: the bulb is on when they are in different positions
+
+00:00:18.131 --> 00:00:27.718
+In this drawing a neuron can only draw one straight line. In the third box no line separates the lit dots from the dark ones
+
+00:00:28.503 --> 00:00:34.904
+An electrician would say it in pieces: it is on if at least one is closed, but not both
+
+00:00:35.519 --> 00:00:45.742
+So we need three neurons. Two answer the two questions, the third listens to the first two. Two layers: a neural network
+
+00:00:46.202 --> 00:00:54.783
+First the neuron alone, after two thousand moves. It answers 0.50 to everything. Its way of saying: no idea
+
+00:00:55.239 --> 00:01:01.583
+Now the three neurons, with weights chosen by me. All four answers are right
+
+00:01:02.037 --> 00:01:08.690
+Let's look inside. The first column answers at least one, the second answers both
+
+00:01:09.144 --> 00:01:17.067
+In the last row both say yes, and the final neuron says off. It is exactly the electrician's reasoning
+
+00:01:18.087 --> 00:01:26.870
+Each layer prepares answers for the next one. But I chose these weights. In the next lesson the network finds them

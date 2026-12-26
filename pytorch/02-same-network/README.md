@@ -13,12 +13,13 @@ Ti ricordi il cerchio dei quattro pezzi? Modello, loss, pendenza, mossa. Eccolo 
 
 ```python
 for _ in range(moves):
-    optimizer.zero_grad()                              # dimentica le pendenze vecchie
-    loss = ((network(INPUTS) - TRUTH) ** 2).mean()     # modello e loss
-    loss.backward()                                    # pendenze
-    optimizer.step()                                   # mossa
+    optimizer.zero_grad()                            # si azzera
+    loss = ((network(INPUTS) - TRUTH) ** 2).mean()   # modello e loss
+    loss.backward()                                  # pendenze
+    optimizer.step()                                 # mossa
 ```
 
+- `zero_grad()` dimentica le pendenze della mossa prima;
 - `network(INPUTS)` calcola le risposte per tutti e quattro gli esempi in un colpo solo;
 - `loss.backward()` è **tutta la nostra lezione 13** in una parola: la colpa torna indietro, strato per strato;
 - `optimizer.step()` sposta ogni peso contro la sua pendenza, di un pezzetto deciso dal learning rate.
@@ -27,8 +28,8 @@ E la rete si descrive elencando gli strati:
 
 ```python
 network = torch.nn.Sequential(
-    torch.nn.Linear(2, 2), torch.nn.Sigmoid(),    # primo strato: 2 ingressi, 2 neuroni
-    torch.nn.Linear(2, 1), torch.nn.Sigmoid(),    # neurone finale: 2 ingressi, 1 risposta
+    torch.nn.Linear(2, 2), torch.nn.Sigmoid(),   # 2 ingressi, 2 neuroni
+    torch.nn.Linear(2, 1), torch.nn.Sigmoid(),   # neurone finale
 )
 ```
 

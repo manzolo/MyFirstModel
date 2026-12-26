@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.100 --> 00:00:07.137
+Adesso leviamo le mani. I pesi della rete non li scelgo più io: li trova lei, partendo dagli esempi
+
+00:00:08.115 --> 00:00:16.219
+Le manopole sono nove: tre per ognuno dei primi due neuroni, e tre per quello finale. Il metodo è sempre lo stesso
+
+00:00:17.487 --> 00:00:26.324
+Cambia solo la partenza. Se i neuroni partissero uguali resterebbero uguali per sempre. Allora i pesi si tirano a caso
+
+00:00:26.779 --> 00:00:34.371
+Tremila mosse. All'inizio la loss sembra ferma, poi crolla: la rete ha trovato la strada
+
+00:00:34.827 --> 00:00:41.672
+E le risposte sono giuste, come quelle coi pesi scelti a mano. Ma stavolta ha fatto tutto da sola
+
+00:00:43.128 --> 00:00:51.467
+Cambio il seme, cioè la partenza a caso. Stavolta non ce la fa: due risposte su quattro restano a 0,50
+
+00:00:51.922 --> 00:01:01.509
+Con tante manopole il paesaggio non è più una valle sola. Ci sono altipiani e conche, e da certe partenze ci si finisce dentro
+
+00:01:02.007 --> 00:01:08.586
+Un rimedio è una rete un po' più grande: un neurone in più nel primo strato. E impara
+
+00:01:09.236 --> 00:01:17.383
+Ultima prova: togliamo l'attivazione. Torna a rispondere 0,50 a tutto, come un neurone solo
+
+00:01:17.840 --> 00:01:24.227
+Senza attivazione tanti strati valgono come uno. È lei che rende utile metterli in fila

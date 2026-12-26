@@ -36,7 +36,8 @@ def main(argv=None):
     print(f"  processore:    {cpu * 1000:9.2f} millesimi di secondo")
     if torch.cuda.is_available():
         gpu = race("cuda", args.size)
-        print(f"  scheda video:  {gpu * 1000:9.2f} millesimi di secondo   ({torch.cuda.get_device_name(0)})")
+        print(f"  scheda video:  {gpu * 1000:9.2f} millesimi di secondo")
+        print(f"                 ({torch.cuda.get_device_name(0)})")
         print(f"  la scheda video è {cpu / gpu:.1f} volte più veloce" if gpu < cpu
               else f"  qui il processore è {gpu / cpu:.1f} volte più veloce")
     else:

@@ -51,20 +51,21 @@ caso, e la mossa la fa **Adam**, un ottimizzatore che regola da solo la lunghezz
 <!-- expected -->
 ```
 238363 lettere, 69 diverse; 234173 pesi; lavora la scheda video
-  mossa      0   loss = 4.287   lettere indovinate nel testo mai visto:  0.9%
-  mossa    400   loss = 1.951   lettere indovinate nel testo mai visto: 40.4%
-  mossa    800   loss = 1.808   lettere indovinate nel testo mai visto: 44.8%
-  mossa   1200   loss = 1.758   lettere indovinate nel testo mai visto: 46.3%
-  mossa   1600   loss = 1.743   lettere indovinate nel testo mai visto: 46.8%
-  mossa   2000   loss = 1.747   lettere indovinate nel testo mai visto: 47.1%
-  mossa   2400   loss = 1.751   lettere indovinate nel testo mai visto: 48.1%
+l'esame: le pagine che non studia mai
+  mossa      0   loss = 4.287   indovinate  0.9 su 100
+  mossa    400   loss = 1.951   indovinate 40.4 su 100
+  mossa    800   loss = 1.807   indovinate 44.9 su 100
+  mossa   1200   loss = 1.759   indovinate 46.4 su 100
+  mossa   1600   loss = 1.744   indovinate 46.9 su 100
+  mossa   2000   loss = 1.746   indovinate 47.3 su 100
+  mossa   2400   loss = 1.755   indovinate 47.9 su 100
   4 secondi; pesi salvati in pytorch/out/writer.pt, 0.9 MB
 ```
 
 All'inizio ne indovina una su cento, alla fine quasi una su due, su pagine mai viste. Sono pochi secondi con la scheda video, e poco
 più col solo processore. I tuoi numeri possono cambiare un poco.
 
-Prova anche `--moves 6000`: a un certo punto la loss sul testo mai visto smette di scendere e **risale**. È l'overfitting della lezione 3: ha
+Prova anche `--moves 6000`: a un certo punto la loss sul testo mai visto smette di scendere e **risale**. È l'overfitting della lezione delle cifre: ha
 cominciato a imparare il libro a memoria.
 </details>
 
@@ -79,11 +80,11 @@ cominciato a imparare il libro a memoria.
 <!-- expected -->
 ```
 dopo «il povero buratti» secondo il modello viene:
-  n        94.9%  ██████████████████████████████████████
-  spazio    2.3%  █
-  ,         0.5%
-  ?         0.4%
-  l         0.3%
+  n        96.5%  ███████████████████████████████████████
+  spazio    1.5%  █
+  a         0.4%
+  ,         0.3%
+  l         0.2%
 ```
 
 È quasi sicuro: «n». Ha letto «burattino» tante volte.
@@ -99,12 +100,13 @@ dopo «il povero buratti» secondo il modello viene:
 
 <!-- expected -->
 ```
-Pinocchio piangendo di come di assere a la formarsa e tutto passi, e
-stalimente. Pinocchio andò il burattino che le mani legno in non soto di
-prangere al Grava arla teni cape di mentire di grossa.
+Pinocchio piangendo di come avi su il campanna alla volte di legno
+e cescere cove un palci a contra vi pamendo e al Grava per il
+cando al buoto, compera il frama, alle in becca e per la
+burattina.
 — Perchè?
-— Perchè il Guandarmo al cammina di ascere un saltano per la passere a cuo
-nammane. Gette la volta di d
+— Perchè il Guandarmi osstamendo a cascone di segnò a perchè per
+paverso il burattino sentirsi al burat
 ```
 
 Non vuol dire niente, eppure guardalo bene: le parole hanno la lunghezza giusta, ci sono gli spazi, le virgole, i trattini dei
@@ -121,14 +123,13 @@ dialoghi, e molte parole sono italiane davvero. Nessuno gli ha insegnato cos'è 
 
 <!-- expected -->
 ```
-Pinocchio pirnava labrico!...»
-quatti sempre, mancorno, di tente là gridlo...
-Ma —Uteprume! —
-Sombacitandi: di hetrare? — rivverdendatisto:
-INoma pen iarimi, Puvero! e io apresi menti? — Rriò sontrle, pezzondisper
-dei trosinario»
-— Inè ci Pincunconivione tacco prese gli ripolli, intre cova settì,
-quanch' in c
+Pinocchio di nestò
+allacchio, tusto in bure, cattracqua di nel le, erziglicando. —
+trivutiva che baccianatti! Fhete r'andurei il burattino, vioma
+pencheano!
+— Vvellore io apirsi menti? — Rrgòzzontrotò per tormigliane in
+tadera fuosi!?...» Pi rà renne voletto, una secciparò, soscendosi
+e vrate? Se'pito l'ova d
 ```
 
 Troppo coraggio: diventa un pasticcio. Prova anche 0.3, che è prudente e ripetitivo.

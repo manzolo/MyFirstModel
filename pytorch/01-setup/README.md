@@ -60,9 +60,10 @@ Se un giorno vuoi togliere tutto, basta cancellare la cartella `.venv`.
 ```
 PyTorch 2.16.0+cu132
 moltiplico due tabelle da 6000 x 6000 numeri
-  processore:       980.92 millesimi di secondo
-  scheda video:      18.24 millesimi di secondo   (NVIDIA GeForce RTX 3080 Ti)
-  la scheda video è 53.8 volte più veloce
+  processore:       608.19 millesimi di secondo
+  scheda video:      18.71 millesimi di secondo
+                 (NVIDIA GeForce RTX 3080 Ti)
+  la scheda video è 32.5 volte più veloce
 ```
 
 I tuoi tempi saranno diversi: dipendono dal PC. Se non hai una scheda video adatta, il programma lo dice e va
@@ -81,9 +82,10 @@ avanti lo stesso.
 ```
 PyTorch 2.16.0+cu132
 moltiplico due tabelle da 10 x 10 numeri
-  processore:         0.01 millesimi di secondo
-  scheda video:       0.04 millesimi di secondo   (NVIDIA GeForce RTX 3080 Ti)
-  qui il processore è 6.6 volte più veloce
+  processore:         0.00 millesimi di secondo
+  scheda video:       0.04 millesimi di secondo
+                 (NVIDIA GeForce RTX 3080 Ti)
+  qui il processore è 9.2 volte più veloce
 ```
 
 Stavolta vince il processore. Mettere in moto la fabbrica per cento numeri costa più che farli a mano.
