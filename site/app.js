@@ -187,8 +187,13 @@ async function hydrateVideo(link, path) {
     const source = link.getAttribute("href");
     const base = source.replace(/\.mp4$/, "");
     const stillHere = () => main.dataset.path === path && link.isConnected;
-    let there = false;
-    try { there = (await fetch(source, { method: "HEAD" })).ok; } catch {}
+    let there = false, version = "";
+    try {
+        const response = await fetch(source, { method: "HEAD", cache: "no-cache" });
+        there = response.ok;
+        // the date in the address: a video made again is never taken from the browser's memory
+        version = `?v=${Date.parse(response.headers.get("Last-Modified")) || 0}`;
+    } catch {}
     if (!stillHere()) return;
     if (!there) {
         link.replaceWith(`🎬 ${words.noVideo}`);
@@ -201,16 +206,16 @@ async function hydrateVideo(link, path) {
     box.setAttribute("aria-label", words.video);
     box.innerHTML = `
         <video controls preload="metadata" playsinline>
-            <source src="${source}" type="video/mp4">
-            <track kind="subtitles" srclang="it" label="Italiano" src="${base}.it.vtt"${lang === "it" ? " default" : ""}>
-            <track kind="subtitles" srclang="en" label="English" src="${base}.en.vtt"${lang === "en" ? " default" : ""}>
+            <source src="${source}${version}" type="video/mp4">
+            <track kind="subtitles" srclang="it" label="Italiano" src="${base}.it.vtt${version}"${lang === "it" ? " default" : ""}>
+            <track kind="subtitles" srclang="en" label="English" src="${base}.en.vtt${version}"${lang === "en" ? " default" : ""}>
         </video>
         <div class="video-steps" role="group" aria-label="${words.jump}"></div>`;
     const video = box.querySelector("video");
     main.querySelector("h1").after(box);
 
     try {
-        const chapters = await (await fetch(`${base}.chapters.json`)).json();
+        const chapters = await (await fetch(`${base}.chapters.json`, { cache: "no-cache" })).json();
         if (!box.isConnected) return;
         for (const chapter of chapters) {
             const button = document.createElement("button");
@@ -222,7 +227,7 @@ async function hydrateVideo(link, path) {
     } catch {}
 
     try {
-        const texts = cueTexts(await (await fetch(`${base}.${lang}.vtt`)).text());
+        const texts = cueTexts(await (await fetch(`${base}.${lang}.vtt`, { cache: "no-cache" })).text());
         if (!box.isConnected || !texts.length) return;
         const transcript = document.createElement("details");
         transcript.className = "transcript";

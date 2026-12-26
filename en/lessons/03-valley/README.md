@@ -17,8 +17,8 @@ get:
 A **valley**. At the sides the loss is high (weights too small or too big), in the middle there is a point where it is as
 low as it can be. Everything people mean by "training a model" is **getting to the bottom of this valley**.
 
-We already have one way to find it: try them all and keep the best. With a single weight it works. At the end of the
-lesson you will see why it can't be done with many weights, and why we will need a cleverer idea.
+We already have one way to find it: try them all and keep the best. With a single weight it works, and in the first three
+steps that is just what we do. In the last three we ask what would happen if the weights were two, then three, then ten.
 
 ## The code
 
@@ -124,8 +124,43 @@ sometimes 0.0068, but it is the same bottom). The average step of whoever took t
 Nobody typed that in: it came out of the examples.
 </details>
 
-**Step 4.** To find it we made 16 + 11 + 11 attempts. No big deal, with one weight. But a real model has many weights, and
-they have to be tried **in every combination**. How many attempts does it take with 3 weights?
+We found the right weight by trying them. So why not always do that? To understand, let's add **just one weight**, and count the
+attempts.
+
+What would a second weight be for? So far the model looked at one thing only: how many steps you took. But uphill, steps are
+shorter. A more careful model could count the steps on the flat and the ones uphill separately, with a knob for each:
+
+```
+kilometres = weight1 × steps on the flat + weight2 × steps uphill
+```
+
+We won't build it now (two knobs together come in lesson 07). Here we care about one question only: **how many attempts** does it
+take to find both?
+
+Think of the lock on a suitcase, the kind with little wheels. With a single wheel you try its positions and you are done. With two
+wheels it is not enough to try first one and then the other: it opens only with the right **pair**. So, for **every** position of the
+first, you have to try **all** those of the second. Our knobs are the same: the best weight for the flat depends on the one you have
+set for uphill.
+
+**Step 4.** Two weights, with 16 values to try for each, as in step 1.
+
+```
+python3 en/lessons/03-valley/lesson.py --how-many 2
+```
+
+<details><summary>What you should see</summary>
+
+<!-- expected -->
+```
+16 values to try for each of 2 weights
+attempts needed: 16 x 16 = 256
+```
+
+Not 16 + 16, but **16 × 16**: sixteen values of the second weight for each of the sixteen of the first. From 16 attempts we have gone
+to 256, by adding a single knob.
+</details>
+
+**Step 5.** One more knob: three weights. Before you press, try to say what will come out.
 
 ```
 python3 en/lessons/03-valley/lesson.py --how-many 3
@@ -136,19 +171,36 @@ python3 en/lessons/03-valley/lesson.py --how-many 3
 <!-- expected -->
 ```
 16 values to try for each of 3 weights
-attempts needed: 4096
+attempts needed: 16 x 16 x 16 = 4096
 ```
 
-Sixteen values for the first weight, times sixteen for the second, times sixteen for the third: already more than four
-thousand. Now put 10 in the field. Then 1000. Even a small model has millions of weights: the whole life of the universe
-would not be enough to try them all. We need a way to go down into the valley **without looking at all of it**.
+Times 16 again: more than four thousand. That is the rule: **every extra weight multiplies the attempts by 16**.
+</details>
+
+**Step 6.** Now ten weights. That is still very few.
+
+```
+python3 en/lessons/03-valley/lesson.py --how-many 10
+```
+
+<details><summary>What you should see</summary>
+
+<!-- expected -->
+```
+16 values to try for each of 10 weights
+attempts needed: 1099511627776
+```
+
+More than a million million attempts. And the models that write have millions or billions of weights: trying every combination is
+impossible for any computer. We need a way to go down into the valley **without looking at all of it**. That is the next lesson, and to
+learn it we go back to our single weight.
 </details>
 
 ## What you have seen
 
 - The loss, seen for all the weights, has the shape of a valley with a bottom.
 - The bottom is the best weight: 0.755.
-- Trying every weight works only when there are very few of them.
+- Every extra weight **multiplies** the attempts by 16: trying them all works only when there are very few weights.
 
 ## The new words
 
@@ -158,6 +210,6 @@ would not be enough to try them all. We need a way to go down into the valley **
 
 ## Done when…
 
-You have found 0.755 by narrowing the range, and you have seen how many attempts 1000 weights would take.
+You have found 0.755 by narrowing the range, and you can say why with two weights the attempts are 16 × 16 and not 16 + 16.
 
 ← [Lesson 02](../02-loss/README.md) · → [Lesson 04 · The slope](../04-slope/README.md)

@@ -18,8 +18,8 @@ Una **valle**. Ai lati la loss è alta (pesi troppo piccoli o troppo grandi), in
 più bassa possibile. Tutto quello che si intende con «addestrare un modello» è **arrivare in fondo a questa
 valle**.
 
-Un modo per trovarlo c'è già: provarli tutti e tenere il migliore. Con un peso solo funziona. Alla fine
-della lezione vedrai perché con tanti pesi non si può fare, e perché ci servirà un'idea più furba.
+Un modo per trovarlo c'è già: provarli tutti e tenere il migliore. Con un peso solo funziona, e nei primi tre
+passi facciamo proprio così. Negli ultimi tre ci chiediamo cosa succederebbe se i pesi fossero due, poi tre, poi dieci.
 
 ## Il codice
 
@@ -125,8 +125,44 @@ Eccolo: **0,755**, con una loss di circa 0,00675 (i programmi ne stampano quattr
 l'ha scritto: è venuto fuori dagli esempi.
 </details>
 
-**Passo 4.** Per trovarlo abbiamo fatto 16 + 11 + 11 tentativi. Poco male, con un peso solo. Ma un modello
-vero ha tanti pesi, e vanno provati **in tutte le combinazioni**. Quanti tentativi servono con 3 pesi?
+Il peso giusto l'abbiamo trovato, provandoli. Allora perché non fare sempre così? Per capirlo aggiungiamo **un peso
+solo**, e contiamo i tentativi.
+
+A cosa servirebbe un secondo peso? Finora il modello guardava una cosa sola: quanti passi hai fatto. Ma in salita i passi
+sono più corti. Un modello più attento potrebbe contare i passi in piano e quelli in salita separatamente, con una manopola per
+ciascuno:
+
+```
+chilometri = peso1 × passi in piano + peso2 × passi in salita
+```
+
+Non lo costruiamo adesso (due manopole insieme arrivano nella lezione 07). Qui ci interessa solo una domanda: **quanti
+tentativi** servono per trovarle tutte e due?
+
+Pensa al lucchetto di una valigia, quello con le rotelle. Con una rotella sola provi le sue posizioni e hai finito. Con due
+rotelle non basta provare prima l'una e poi l'altra: si apre solo con la **coppia** giusta. Quindi, per **ogni** posizione della
+prima, devi provare **tutte** quelle della seconda. Le nostre manopole sono uguali: il peso migliore per il piano dipende da
+quello che hai messo per la salita.
+
+**Passo 4.** Due pesi, con 16 valori da provare per ciascuno, come nel passo 1.
+
+```
+python3 lessons/03-valley/lesson.py --how-many 2
+```
+
+<details><summary>Cosa dovresti vedere</summary>
+
+<!-- expected -->
+```
+16 valori da provare per ognuno di 2 pesi
+tentativi necessari: 16 x 16 = 256
+```
+
+Non 16 + 16, ma **16 × 16**: sedici valori del secondo peso per ognuno dei sedici del primo. Da 16 tentativi siamo passati a
+256, aggiungendo una manopola sola.
+</details>
+
+**Passo 5.** Un'altra manopola: tre pesi. Prima di premere, prova a dire quanto verrà.
 
 ```
 python3 lessons/03-valley/lesson.py --how-many 3
@@ -137,19 +173,36 @@ python3 lessons/03-valley/lesson.py --how-many 3
 <!-- expected -->
 ```
 16 valori da provare per ognuno di 3 pesi
-tentativi necessari: 4096
+tentativi necessari: 16 x 16 x 16 = 4096
 ```
 
-Sedici valori per il primo peso, per sedici del secondo, per sedici del terzo: già più di quattromila. Ora
-metti 10 nella casella. Poi 1000. Un modello piccolo ha milioni di pesi: provarli tutti non basterebbe la
-vita dell'universo. Ci serve un modo per scendere nella valle **senza guardarla tutta**.
+Ancora per 16: più di quattromila. È la regola: **ogni peso in più moltiplica i tentativi per 16**.
+</details>
+
+**Passo 6.** Adesso dieci pesi. Sono ancora pochissimi.
+
+```
+python3 lessons/03-valley/lesson.py --how-many 10
+```
+
+<details><summary>Cosa dovresti vedere</summary>
+
+<!-- expected -->
+```
+16 valori da provare per ognuno di 10 pesi
+tentativi necessari: 1099511627776
+```
+
+Più di mille miliardi di tentativi. E i modelli che scrivono hanno milioni o miliardi di pesi: provare tutte le combinazioni è
+impossibile per qualunque computer. Ci serve un modo per scendere nella valle **senza guardarla tutta**. È la prossima
+lezione, e per impararlo torniamo al nostro peso solo.
 </details>
 
 ## Cosa hai visto
 
 - La loss, guardata per tutti i pesi, ha la forma di una valle con un fondo.
 - Il fondo è il peso migliore: 0,755.
-- Provare tutti i pesi funziona solo se sono pochissimi.
+- Ogni peso in più **moltiplica** i tentativi per 16: provarli tutti funziona solo se i pesi sono pochissimi.
 
 ## Le parole nuove
 
@@ -159,6 +212,6 @@ vita dell'universo. Ci serve un modo per scendere nella valle **senza guardarla 
 
 ## Fatto quando…
 
-Hai trovato 0,755 restringendo l'intervallo, e hai visto quanti tentativi servirebbero con 1000 pesi.
+Hai trovato 0,755 restringendo l'intervallo, e sai dire perché con due pesi i tentativi sono 16 × 16 e non 16 + 16.
 
 ← [Lezione 02](../02-loss/README.md) · → [Lezione 04 · La pendenza](../04-slope/README.md)

@@ -34,6 +34,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
         self.send_header("Content-Length", str(end - start + 1))
         self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Last-Modified", self.date_time_string(os.path.getmtime(path)))
         self.end_headers()
         self.range = (start, end)
         return open(path, "rb")

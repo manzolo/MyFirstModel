@@ -61,6 +61,8 @@ def main(argv=None):
 
     if args.how_many:
         text = str(attempts(args.how_many))
+        if 2 <= args.how_many <= 4:
+            text = " x ".join(["16"] * args.how_many) + f" = {text}"
         if len(text) > 30:
             text = f"un numero di {len(text)} cifre"
         print(f"16 valori da provare per ognuno di {args.how_many} pesi")

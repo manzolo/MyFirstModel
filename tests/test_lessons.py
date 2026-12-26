@@ -124,7 +124,8 @@ class Lesson03(Base):
     def test_attempts(self):
         self.assertEqual(self.m.attempts(1), 16)
         self.assertEqual(self.m.attempts(3), 4096)
-        self.assertIn("4096", run_main(self.m, ["--how-many", "3"]))
+        self.assertIn("16 x 16 = 256", run_main(self.m, ["--how-many", "2"]))
+        self.assertIn("16 x 16 x 16 = 4096", run_main(self.m, ["--how-many", "3"]))
         self.assertIn("un numero di 1205 cifre", run_main(self.m, ["--how-many", "1000"]))
 
     def test_output_marks_the_lowest(self):
