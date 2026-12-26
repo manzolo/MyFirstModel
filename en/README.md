@@ -2,6 +2,8 @@
 
 [Versione italiana](../README.md)
 
+**[Open the lessons in the page](https://manzolo.github.io/MyFirstModel/#en/README.md)**: nothing to install.
+
 **Together we build, from scratch, a small artificial intelligence model. And while we build it, we understand what
 weights, loss, gradient, neurons and all those words you keep hearing really are.**
 
@@ -63,7 +65,7 @@ it. You can do it right after the Wall. The words met so far are in the [glossar
 ## From the terminal
 
 ```
-git clone <this repo>
+git clone https://github.com/manzolo/MyFirstModel.git
 cd MyFirstModel
 python3 en/lessons/00-rule-by-hand/lesson.py
 ```

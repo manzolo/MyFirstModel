@@ -2,6 +2,8 @@
 
 [English version](en/README.md)
 
+**[Apri le lezioni nella pagina](https://manzolo.github.io/MyFirstModel/)**: niente da installare.
+
 **Costruiamo insieme, da zero, un piccolo modello di intelligenza artificiale. E mentre lo costruiamo,
 capiamo cosa sono i pesi, la loss, il gradiente, i neuroni e tutte le parole che si sentono dire.**
 
@@ -65,7 +67,7 @@ legge e si guarda. Si può fare subito dopo il Muro. Le parole incontrate fin qu
 ## Dal terminale
 
 ```
-git clone <questo repo>
+git clone https://github.com/manzolo/MyFirstModel.git
 cd MyFirstModel
 python3 lessons/00-rule-by-hand/lesson.py
 ```

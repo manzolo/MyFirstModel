@@ -3,7 +3,7 @@
 Un video per lezione, un minuto e mezzo circa, con **gli stessi passi numerati** della pagina: chi guarda soltanto segue lo
 stesso percorso di chi scrive.
 
-- **Formato** (deciso da Andrea il 2026-12-25): voce italiana, sottotitoli italiani e inglesi.
+- **Formato** (deciso il 2026-12-25): voce italiana, sottotitoli italiani e inglesi.
 - `clips/NN-name.mjs` è il copione: una scena è una frase in due lingue più quello che succede sulla pagina. `clips/lib.mjs`
   sono i gesti (inquadra un testo, premi Esegui, colora una riga).
 - **Prima la voce, poi la ripresa**: ogni scena resta sullo schermo esattamente quanto dura la sua frase.

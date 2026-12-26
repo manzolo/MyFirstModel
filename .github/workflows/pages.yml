@@ -1,6 +1,5 @@
 # Puts the page online: the lessons from main, the videos from the media branch.
-# Started by hand only (Actions > Pages > Run workflow), and only once Andrea says so:
-# with a free account GitHub Pages needs a public repository.
+# Started by hand only (Actions > Pages > Run workflow).
 name: Pages
 
 on:

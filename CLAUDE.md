@@ -1,8 +1,8 @@
 # Il mio primo modello — regole del repo
 
-Il repo dove Andrea **costruisce il suo primo modello e intanto impara**, con Claude accanto; e che poi,
+Il repo dove l'autore **costruisce il suo primo modello e intanto impara**, con Claude accanto; e che,
 pubblicato, fa fare lo stesso giro a chiunque. Chiesto il 2026-12-25: minima complessità, dal mattone alla
-casa, teoria e pratica nella stessa pagina, tutto aperto, fino ai pesi pubblicati. Andrea parte da zero sulle
+casa, teoria e pratica nella stessa pagina, tutto aperto, fino ai pesi pubblicati. L'autore parte da zero sulle
 reti neurali: i termini li ha sentiti, non li ha mai toccati. È **tutto in uno**: non si rimanda ad altri
 repo della collana EDU per capire una cosa.
 
@@ -10,18 +10,18 @@ repo della collana EDU per capire una cosa.
 
 1. `README.md`: la tabella del percorso dice a che capitolo siamo.
 2. `git log -5` e `make test`.
-3. Chiedi ad Andrea da quale lezione si riprende. Una lezione scritta non è una lezione fatta: è fatta quando
+3. Chiedi all'autore da quale lezione si riprende. Una lezione scritta non è una lezione fatta: è fatta quando
    l'ha provata lui.
 
 ## Come si lavora
 
 - **Chi legge non sa niente.** La prima stesura (2026-12-25, quattro lezioni) partiva da «peso» e «loss» senza dire cos'è
-  un modello: Andrea si è fermato alla prima lezione («non ci capisco già niente»). Si prende per mano: ogni lezione comincia
+  un modello, e chi leggeva si è fermato alla prima lezione. Si prende per mano: ogni lezione comincia
   da dove si è arrivati, spiega perché serve il pezzo nuovo, e solo dopo lo nomina.
-- Una lezione scritta non è una lezione fatta: è fatta quando l'ha provata Andrea. Dove inciampa è materiale: si
+- Una lezione scritta non è una lezione fatta: è fatta quando qualcuno che parte da zero l'ha provata. Dove inciampa è materiale: si
   riscrive *quella* pagina, e se serve si rigira il video.
 - In chat, facendo una lezione insieme: un passo per messaggio, poi si aspetta cosa vede.
-- Se Andrea è fuori e ascolta soltanto: frasi brevi, un'immagine, niente simboli né tabelle.
+- Se chi impara è fuori e ascolta soltanto: frasi brevi, un'immagine, niente simboli né tabelle.
 
 ## Com'è fatta una lezione
 
@@ -100,7 +100,6 @@ lezione → si rilegge il suo copione in `video/clips/` e, se serve, si rigira q
 
 ## Pubblicazione
 
-Dal 2026-12-26 il repo è su GitHub come **bozza privata** (`manzolo/MyFirstModel`), per scelta di Andrea. Renderlo pubblico,
-accendere Pages o pubblicare i video: solo a giro finito e con il suo sì. Gli mp4 restano fuori da git.
-Autore dei commit: `Andrea Manzi <manzolo@libero.it>`, direttamente su `main`.
-Lo stato del progetto sta in `~/Workspaces/GemelloDigitaleManzolo/20_Progetti/my-first-model.md`.
+Pubblico dal 2026-12-26: https://github.com/manzolo/MyFirstModel, pagina su https://manzolo.github.io/MyFirstModel/.
+Commit direttamente su `main`. **La pagina online non si aggiorna da sola**: si lancia il workflow *Pages* a mano
+(`gh workflow run pages.yml`), dopo `video/publish.sh` se è cambiato un video. Gli mp4 stanno solo sul ramo `media`.
