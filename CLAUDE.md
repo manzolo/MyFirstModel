@@ -57,6 +57,8 @@ chiama `main(argv)` dello stesso `lesson.py`. In locale: `make serve`.
 - Ogni `lesson.py` deve avere `main(argv=None)` e non leggere da tastiera né da file fuori dalla sua cartella.
 - Una lezione lunga da eseguire deve stampare mentre lavora: la pagina mostra l'uscita riga per riga e ha il
   pulsante «Ferma».
+- Un clic su un link a un `.py` apre il codice in una finestra a colori (`site/highlight.js`). Mette in evidenza il pezzo sotto
+  `# --- new in this lesson`, fino al titolo `# ---` seguente o alle funzioni che leggono i valori: quel commento non si toglie.
 - **Da misurare prima di prometterlo**: quanto ci mette il browser ad addestrare il modello finale.
 
 ## L'inglese

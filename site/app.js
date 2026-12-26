@@ -2,6 +2,7 @@
 // in them runnable. The address after "#" is the path of a Markdown file.
 
 import { render } from "./markdown.js";
+import { highlight, newLines } from "./highlight.js";
 
 // The Italian pages are at the root of the repo; the English ones have the same path under en/.
 const WORDS = {
@@ -14,6 +15,8 @@ const WORDS = {
         jump: "Vai a un punto del video", transcript: "Trascrizione del video",
         notFound: (path, home) => `# Pagina non trovata\n\nNon trovo \`${path}\`. [Torna all'inizio](${home}).`,
         chapter: label => label,
+        code: "Il codice", lines: n => `${n} righe`, newPiece: "Vai al pezzo nuovo", copy: "Copia", copied: "Copiato", close: "Chiudi",
+        legend: "In evidenza: il pezzo nuovo di questa lezione.",
     },
     en: {
         title: "My first model", glossary: "Glossary", nav: "Navigation",
@@ -23,6 +26,8 @@ const WORDS = {
         noVideo: "video not filmed yet", videoAbove: "the video is above (Italian voice, English subtitles)", video: "Video of the lesson",
         jump: "Go to a point in the video", transcript: "Transcript of the video",
         notFound: (path, home) => `# Page not found\n\nI cannot find \`${path}\`. [Back to the start](${home}).`,
+        code: "The code", lines: n => `${n} lines`, newPiece: "Go to the new piece", copy: "Copy", copied: "Copied", close: "Close",
+        legend: "Highlighted: the new piece of this lesson.",
         chapter: label => ({ "Inizio": "Start", "L'idea": "The idea", "In breve": "In short", "Cosa manca": "What it lacks",
             "Si prepara": "Setting up" })[label] || label.replace("Passo", "Step"),
     },
@@ -261,7 +266,62 @@ function setLanguage(path) {
     status.textContent = words[status.dataset.state];
 }
 
+// --- the code of a lesson ---------------------------------------------------------
+// A click on a link to a .py file opens it in a window over the page, in colour. The link
+// still works as a link (middle click, "open in a new tab"), and if the file can't be read.
+
+async function openCode(link) {
+    const path = link.getAttribute("href");
+    let source;
+    try {
+        source = await lessonSource(path);
+    } catch {
+        location.href = path;
+        return;
+    }
+    const fresh = newLines(source);
+    const lines = highlight(source).map((html, n) => {
+        const isNew = fresh && n + 1 >= fresh[0] && n + 1 <= fresh[1];
+        return `<span class="line${isNew ? " new" : ""}" data-n="${n + 1}">${html || " "}</span>`;
+    });
+    const box = document.createElement("dialog");
+    box.className = "code";
+    box.setAttribute("aria-labelledby", "code-title");
+    box.innerHTML = `
+        <header>
+            <div><h2 id="code-title">${words.code}</h2><p>${path} · ${words.lines(lines.length)}</p></div>
+            <button type="button" class="code-close" aria-label="${words.close}" title="${words.close}">✕</button>
+        </header>
+        <pre tabindex="0" aria-label="${path}"><code>${lines.join("")}</code></pre>
+        <footer>
+            ${fresh ? `<p>${words.legend}</p><button type="button" class="code-new">${words.newPiece}</button>` : ""}
+            <button type="button" class="code-copy">${words.copy}</button>
+        </footer>`;
+    box.querySelector(".code-close").addEventListener("click", () => box.close());
+    box.addEventListener("click", event => { if (event.target === box) box.close(); });   // a click outside the window
+    box.addEventListener("close", () => { box.remove(); link.focus({ preventScroll: true }); });
+    box.querySelector(".code-new")?.addEventListener("click", () => {
+        const pre = box.querySelector("pre");
+        pre.scrollTop = box.querySelector(".line.new").offsetTop - pre.offsetTop - 12;
+    });
+    const copy = box.querySelector(".code-copy");
+    copy.addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(source); copy.textContent = words.copied; } catch {}
+    });
+    document.body.append(box);
+    box.showModal();
+    box.querySelector("pre").focus();
+}
+
+main.addEventListener("click", event => {
+    const link = event.target.closest('a[href$=".py"]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    openCode(link);
+});
+
 async function show() {
+    document.querySelector("dialog.code")?.close();
     const path = currentPath();
     setLanguage(path);
     let markdown;

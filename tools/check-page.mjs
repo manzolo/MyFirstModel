@@ -188,6 +188,22 @@ await waitFor("Python back after a stop", () => js("document.getElementById('pyt
 check((await run(1, "--lr 0.001 --moves 5")) === terminal("lessons/06-learning-rate/lesson.py", ["--lr", "0.001", "--moves", "5"]),
     "after a stop the next run works");
 
+// 4a. the code opens in a window over the page: in colour, with the new piece marked, closed by Esc
+await js("document.querySelector('#page a[href$=\".py\"]').click()");
+await waitFor("code window", () => js("!!document.querySelector('dialog.code[open] .line')"), 10);
+check(await js("fetch('lessons/06-learning-rate/lesson.py').then(r => r.text()).then(t => [...document.querySelectorAll('dialog.code .line')].map(l => l.textContent.trimEnd()).join('\\n') === t.trimEnd())"),
+    "the code window shows the whole lesson.py");
+check(await js("document.querySelectorAll('.code .line.new').length > 5 && document.querySelectorAll('.code .py-keyword').length > 10"), "in colour, with the new piece marked");
+await js("document.querySelector('.code-new').click()");
+check(await js("(() => { const p = document.querySelector('.code pre').getBoundingClientRect(), l = document.querySelector('.line.new').getBoundingClientRect(); return l.top >= p.top && l.top < p.top + 60; })()"), "the button goes to the new piece");
+await shot("code.png");
+await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
+await shot("code-dark.png");
+await send("Emulation.setEmulatedMedia", { features: [] });
+for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+await waitFor("code window closed", () => js("!document.querySelector('dialog.code')"), 5);
+check(await js("document.activeElement.matches('a[href$=\".py\"]')"), "Esc closes it and the keyboard is back on the link");
+
 // 4b. the language link leads to the same lesson in the other language, and back
 await js("document.getElementById('nav-language').click()");
 await waitFor("English page", () => js("document.getElementById('page').dataset.path === 'en/lessons/06-learning-rate/README.md'"), 10);
@@ -201,6 +217,10 @@ check(await waitFor("Italian page", () => js("document.getElementById('page').da
 await open("lessons/02-loss/README.md", 400);
 check(await js("document.documentElement.scrollWidth <= window.innerWidth"), "no sideways scrolling on a 400 px screen");
 await shot("lesson-02-narrow.png");
+await js("document.querySelector('#page a[href$=\".py\"]').click()");
+await waitFor("code window", () => js("!!document.querySelector('dialog.code[open] .line')"), 10);
+check(await js("document.querySelector('dialog.code').getBoundingClientRect().right <= window.innerWidth && document.querySelector('.code-copy').getBoundingClientRect().bottom <= window.innerHeight"), "the code window fits a 400 px screen");
+await shot("code-narrow.png");
 await open("en/README.md", 400);
 check(await js("document.documentElement.scrollWidth <= window.innerWidth"), "no sideways scrolling on the English home page either");
 

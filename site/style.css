@@ -212,3 +212,59 @@ figure img { display: block; width: 100%; height: auto; border-radius: 12px; bor
 .video-steps { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
 .video-steps button { min-width: 0; padding: 0.2rem 0.8rem; font-weight: 600; background: transparent; color: var(--text); border: 2px solid var(--accent); }
 .transcript p { margin: 0.5rem 0; }
+
+/* the code of a lesson, in a window over the page */
+
+dialog.code {
+    width: min(64rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.45);
+}
+
+dialog.code[open] { display: flex; flex-direction: column; }
+dialog.code::backdrop { background: rgb(20 14 10 / 0.6); }
+body:has(dialog.code[open]) { overflow: hidden; }
+
+.code header, .code footer { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 1rem; background: var(--surface); }
+.code header { justify-content: space-between; border-bottom: 1px solid var(--line); }
+.code footer { flex-wrap: wrap; justify-content: flex-end; border-top: 1px solid var(--line); }
+.code h2 { margin: 0; padding: 0; border: 0; font-size: 1.15rem; }
+.code header p { margin: 0; color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+.code footer p { margin: 0 auto 0 0; color: var(--muted); font-size: 0.9rem; }
+.code footer button { min-width: 0; }
+.code footer .code-copy, .code .code-close { background: transparent; color: var(--text); border: 2px solid var(--line); }
+.code .code-close { min-width: 44px; padding: 0; }
+
+.code pre {
+    --py-comment: #7a6a5e; --py-string: #2f6b3a; --py-number: #8a4b00; --py-keyword: #8f2d56; --py-def: #2a5b8c;
+    flex: 1;
+    min-height: 0;
+    margin: 0;
+    padding: 0.75rem 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 0;
+    background: var(--bg);
+    line-height: 1.6;
+}
+
+.code pre code { display: block; width: max-content; min-width: 100%; }
+.code .line { display: block; padding-right: 1.5rem; white-space: pre; border-left: 4px solid transparent; }
+.code .line::before { content: attr(data-n); display: inline-block; width: 3.2rem; padding-right: 1.1rem; text-align: right; color: var(--muted); opacity: 0.7; }
+.code .line.new { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, transparent); }
+
+.py-comment { color: var(--py-comment); font-style: italic; }
+.py-string { color: var(--py-string); }
+.py-number { color: var(--py-number); }
+.py-keyword { color: var(--py-keyword); font-weight: 700; }
+.py-def { color: var(--py-def); font-weight: 700; }
+
+@media (prefers-color-scheme: dark) {
+    .code pre { --py-comment: #a39385; --py-string: #a5cf9b; --py-number: #f0b878; --py-keyword: #f29bb7; --py-def: #92c0ee; }
+}

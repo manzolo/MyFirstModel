@@ -8,6 +8,7 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { render, inline } from "../site/markdown.js";
+import { highlight, newLines } from "../site/highlight.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lessons = readdirSync(join(ROOT, "lessons")).sort();
@@ -107,5 +108,29 @@ test("every link and picture of every page leads somewhere, in the same language
         }
         const videos = [...readFileSync(join(ROOT, page), "utf8").matchAll(/\]\(([^)\s]+)\.mp4\)/g)];
         for (const [, video] of videos) assert.ok(existsSync(join(ROOT, dirname(page), `${video}.en.vtt`)), `${page}: missing ${video}`);
+    }
+});
+
+test("code in colour: known input, expected output", () => {
+    assert.deepEqual(highlight('def f(x):\n    return x < 2  # "no"\n'), [
+        '<span class="py-keyword">def</span> <span class="py-def">f</span>(x):',
+        '    <span class="py-keyword">return</span> x &lt; <span class="py-number">2</span>  <span class="py-comment"># "no"</span>']);
+    assert.deepEqual(highlight('"""one\n\ntwo"""'), ['<span class="py-string">"""one</span>', "", '<span class="py-string">two"""</span>']);
+    assert.deepEqual(highlight("w1 = f'# {a}'"), [`w1 = <span class="py-string">f'# {a}'</span>`]);
+});
+
+test("the new piece of a lesson is found, and stops where the rest begins", () => {
+    assert.deepEqual(newLines("a = 1\n# --- new in this lesson ---\n\ndef f():\n    pass\n\n\ndef main():\n    f()\n"), [2, 5]);
+    assert.equal(newLines("a = 1\n"), null);
+});
+
+test("every program of the lessons: colours lose no character", () => {
+    const plain = html => html.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    for (const root of ["lessons", "pytorch", "en/lessons", "en/pytorch"]) {
+        for (const name of readdirSync(join(ROOT, root)).filter(name => /^\d\d-/.test(name))) {
+            const source = readFileSync(join(ROOT, root, name, "lesson.py"), "utf8");
+            assert.equal(highlight(source).map(plain).join("\n") + "\n", source, `${root}/${name}`);
+            if (root.endsWith("lessons") && !/^(00|01|14)/.test(name)) assert.ok(newLines(source), `${root}/${name}: no new piece marked`);
+        }
     }
 });
