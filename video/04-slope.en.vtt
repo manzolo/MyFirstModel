@@ -6,13 +6,13 @@ How do you reach the bottom of a valley, if you can't see all of it?
 00:00:05.759 --> 00:00:14.418
 Imagine being on a mountain, at night, in the fog. You can't see the valley floor, but under your feet you feel which way is down
 
-00:00:15.774 --> 00:00:24.017
+00:00:15.774 --> 00:00:24.209
 With numbers it is the same. I move the weight a hair to the left, then a hair to the right, and see where the loss is lower
 
 00:00:25.432 --> 00:00:33.205
 The result is a number called the slope. Its sign tells which way is down, its size tells how steep it is
 
-00:00:34.804 --> 00:00:40.679
+00:00:34.804 --> 00:00:40.583
 I put my feet on the weight 0.5. To the right the loss is a little lower
 
 00:00:41.132 --> 00:00:49.574

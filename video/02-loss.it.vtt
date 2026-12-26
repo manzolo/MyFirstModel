@@ -18,7 +18,7 @@ Ecco i conti per il peso 0,5, una riga per camminata. Lo sbaglio, e accanto lo s
 00:00:44.278 --> 00:00:52.443
 In fondo c'è il voto: circa 1,96. Da solo non dice molto. Serve per confrontare
 
-00:00:52.902 --> 00:01:03.427
+00:00:52.902 --> 00:01:03.331
 Con il peso 0,8 la loss scende a 0,07: quasi trenta volte più bassa. Adesso il confronto lo può fare anche un computer
 
 00:01:03.885 --> 00:01:14.261
@@ -27,5 +27,5 @@ Con 0,7 viene un po' più alta, quasi 0,1. Quindi fra i due è meglio 0,8, e non
 00:01:14.719 --> 00:01:26.023
 Provo 0,75, e la loss scende ancora. Ma non arriva a zero: le camminate non sono perfette, e un peso solo non può accontentarle tutte
 
-00:01:26.479 --> 00:01:32.922
+00:01:26.479 --> 00:01:32.560
 Da qui in avanti addestrare vuol dire una cosa precisa: trovare il peso con la loss più bassa

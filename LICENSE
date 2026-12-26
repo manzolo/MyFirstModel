@@ -20,6 +20,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-The lessons (the Markdown text under lessons/, README files and glossary) are
-licensed under Creative Commons Attribution-ShareAlike 4.0 International
+The lessons (the Markdown text and pictures under lessons/, pytorch/ and en/, the
+README files, the glossaries, the video scripts and subtitles) are licensed under Creative Commons Attribution-ShareAlike 4.0 International
 (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+
+The voice of the videos is synthetic, made with XTTS-v2 under the Coqui Public
+Model License: non-commercial use only. The videos as published are therefore
+for non-commercial use only.

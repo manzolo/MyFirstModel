@@ -86,5 +86,14 @@ change.
 
 ## Licences
 
-Everything is open. Code: MIT. Lesson texts and pictures: CC BY-SA 4.0. Data: only public domain or freely licensed, stated in the
-lesson that uses them (*Pinocchio* is in the public domain, the digits are CC BY 4.0). See [`LICENSE`](../LICENSE).
+Everything is open, **except the voice of the videos**.
+
+- **Code**: MIT.
+- **Lesson texts, pictures, video scripts and subtitles**: CC BY-SA 4.0.
+- **Data**: only public domain or freely licensed, stated in the lesson that uses them (*Pinocchio* is in the public domain, the
+  digits are CC BY 4.0).
+- **Voice of the videos**: it is synthetic, made with XTTS-v2, whose licence (Coqui Public Model License) allows **non-commercial
+  use only**. So the videos, as they are, cannot be used commercially. Anyone who needs to can make the voice again with another
+  program: scripts and subtitles are here.
+
+See [`LICENSE`](../LICENSE).

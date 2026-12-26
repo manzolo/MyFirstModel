@@ -6,13 +6,13 @@ Come si arriva in fondo a una valle, se non la si vede tutta?
 00:00:05.759 --> 00:00:14.418
 Immagina di essere in montagna, di notte, nella nebbia. Il fondovalle non lo vedi, ma sotto i piedi senti da che parte scende
 
-00:00:15.774 --> 00:00:24.017
+00:00:15.774 --> 00:00:24.209
 Coi numeri si fa uguale. Sposto il peso di un pelo a sinistra, poi di un pelo a destra, e guardo dove la loss è più bassa
 
 00:00:25.432 --> 00:00:33.205
 Il risultato è un numero che si chiama pendenza. Il segno dice da che parte si scende, la grandezza dice quanto è ripido
 
-00:00:34.804 --> 00:00:40.679
+00:00:34.804 --> 00:00:40.583
 Metto i piedi sul peso 0,5. A destra la loss è un po' più bassa
 
 00:00:41.132 --> 00:00:49.574

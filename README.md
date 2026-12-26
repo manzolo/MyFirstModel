@@ -86,5 +86,14 @@ pagina in un Chrome senza finestra, preme «Esegui» su ogni passo e confronta c
 
 ## Licenze
 
-Tutto aperto. Codice: MIT. Testi delle lezioni e figure: CC BY-SA 4.0. Dati: solo di pubblico dominio o con
-licenza libera, dichiarata nella lezione che li usa (*Pinocchio* è di pubblico dominio, le cifre sono CC BY 4.0). Vedi [`LICENSE`](LICENSE).
+Tutto aperto, **tranne la voce dei video**.
+
+- **Codice**: MIT.
+- **Testi delle lezioni, figure, copioni e sottotitoli**: CC BY-SA 4.0.
+- **Dati**: solo di pubblico dominio o con licenza libera, dichiarata nella lezione che li usa (*Pinocchio* è di pubblico
+  dominio, le cifre sono CC BY 4.0).
+- **Voce dei video**: è sintetica, fatta con XTTS-v2, la cui licenza (Coqui Public Model License) permette **solo usi non
+  commerciali**. Quindi i video, così come sono, non si possono usare a scopo commerciale. Chi ne ha bisogno può rifare la
+  voce con un altro programma: copioni e sottotitoli sono qui.
+
+Vedi [`LICENSE`](LICENSE).
