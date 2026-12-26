@@ -3,29 +3,50 @@ WEBVTT
 00:00:00.100 --> 00:00:06.487
 Eccoci. Oggi costruiamo un modello che scrive, e lo costruiamo coi pezzi che hai già
 
-00:00:07.829 --> 00:00:13.067
+00:00:07.830 --> 00:00:13.068
 Tutto sta in una domanda sola: date le ultime sedici lettere, qual è la prossima?
 
 00:00:14.702 --> 00:00:22.945
 Gli esempi sono gratis: ogni libro ne è pieno. Noi usiamo Pinocchio, più di duecentomila esempi
 
-00:00:23.398 --> 00:00:31.086
+00:00:23.397 --> 00:00:32.013
+Seguiamo un esempio. La rete vuole numeri: allora ogni lettera ha la sua riga di 24 numeri, in una tabella
+
+00:00:32.467 --> 00:00:40.336
+All'inizio sono a caso, e l'addestramento li corregge come gli altri pesi. Questa tabella si chiama embedding
+
+00:00:41.410 --> 00:00:50.581
+Mettiamo in fila le sedici righe, nell'ordine delle lettere. Sedici per ventiquattro fa 384: sono gli ingressi
+
+00:00:51.036 --> 00:01:02.116
+Poi uno strato di 512 neuroni, come quelli che conosci. Cambia l'attivazione: se la somma è negativa risponde zero, se no la lascia com'è
+
+00:01:02.573 --> 00:01:12.117
+In fondo c'è un neurone per ogni segno del libro: 69. I loro punteggi diventano probabilità, che insieme fanno cento per cento
+
+00:01:13.159 --> 00:01:25.846
+Il libro dice qual era la lettera giusta. Se il modello le aveva dato poca probabilità, la loss è alta. Poi la colpa torna indietro, come sempre
+
+00:01:26.304 --> 00:01:35.571
+Ogni mossa guarda 512 esempi presi a caso. E a spostare i pesi è Adam, che tiene conto anche delle mosse di prima
+
+00:01:36.605 --> 00:01:44.293
 Va a scuola. All'inizio indovina una lettera su cento, alla fine quasi una su due, su pagine che non ha mai visto
 
-00:00:32.770 --> 00:00:37.133
+00:01:45.977 --> 00:01:50.340
 Ci vogliono pochi secondi, e i pesi stanno in un file più piccolo di una foto
 
-00:00:39.071 --> 00:00:48.676
+00:01:52.278 --> 00:02:01.883
 Gli chiedo: il povero buratti, e poi? È quasi sicuro: enne. Ha letto burattino tante volte
 
-00:00:49.135 --> 00:00:58.228
+00:02:02.342 --> 00:02:11.435
 E adesso scrive, una lettera alla volta. Non ha senso, ma sembra italiano. Nessuno gli ha spiegato cos'è una parola
 
-00:00:58.686 --> 00:01:05.905
-Questa manopola si chiama temperatura: quanto osa quando sceglie. Con troppo coraggio diventa un pasticcio
+00:02:11.893 --> 00:02:23.016
+Quando scrive, tira a sorte: le lettere più probabili escono più spesso. Con la temperatura alta escono anche le altre, e diventa un pasticcio
 
-00:01:07.058 --> 00:01:15.994
+00:02:23.477 --> 00:02:32.413
 I modelli grandi fanno lo stesso mestiere, indovinare il pezzo dopo. Ma vedono molte più pagine, e hanno miliardi di pesi
 
-00:01:16.501 --> 00:01:24.413
+00:02:32.919 --> 00:02:40.831
 All'inizio avevi un numero solo, che contava i passi. Questo ne ha più di duecentomila, scrive, e l'hai fatto tu

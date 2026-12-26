@@ -7,7 +7,7 @@ stesso percorso di chi scrive.
 - `clips/NN-name.mjs` è il copione: una scena è una frase in due lingue più quello che succede sulla pagina. `clips/lib.mjs`
   sono i gesti (inquadra un testo, premi Esegui, colora una riga).
 - **Prima la voce, poi la ripresa**: ogni scena resta sullo schermo esattamente quanto dura la sua frase.
-- In git stanno copioni, sottotitoli (`.vtt`) e capitoli (`.chapters.json`). I file `.mp4` no: se manca, la pagina scrive «video
+- In git stanno copioni, sottotitoli (`.vtt`) e capitoli (`.chapters.json`). I file `.mp4` stanno sul ramo `media` (qui sotto): se manca, la pagina scrive «video
   non ancora girato».
 - Voce sintetica XTTS-v2: licenza per il **solo uso non commerciale**.
 
@@ -30,3 +30,14 @@ mbot studio down
 `video/studio.sh` porta nella VM l'**ultimo commit**: prima si committa. La prova a vuoto (`--dry`) lascia una foto per scena in
 `artifacts/tour/out/<clip>.rehearsal/`: si guardano prima di girare. Le parole che la voce legge male si correggono in `SPOKEN`
 (`make.py`), mai nei sottotitoli.
+
+## Dove stanno gli mp4
+
+Sul ramo `media` di GitHub, che contiene solo quelli: chi scarica le lezioni non si porta dietro i video. Il ramo ha **un commit solo**,
+riscritto ogni volta, così le riprese vecchie non si accumulano. Dopo aver rifatto un video:
+
+```
+video/publish.sh
+```
+
+La pagina online la compone `.github/workflows/pages.yml` (le lezioni da `main`, i video da `media`). Parte solo a mano.

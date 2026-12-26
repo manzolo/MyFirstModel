@@ -1,37 +1,43 @@
 WEBVTT
 
-00:00:00.101 --> 00:00:08.994
+00:00:00.100 --> 00:00:08.993
 Our method works, but it is slow: for every weight we redo the sum twice. Today we find the slopes without trial and error
 
-00:00:10.117 --> 00:00:18.666
-It is a workshop question. The neuron got it wrong: whose fault is it? Which weight, and how much?
+00:00:10.115 --> 00:00:16.473
+The question is always the same, once per weight: if I increase it by a hair, how much does the loss change?
 
-00:00:19.120 --> 00:00:25.357
-We answer by walking backwards, from the error to the weights. There are three stages
+00:00:18.631 --> 00:00:26.500
+But the weight does not touch the loss directly. It changes the sum, which changes the answer, which changes the loss
 
-00:00:25.992 --> 00:00:37.047
-First stage. The loss is a square, and the slope of a square is twice the number. So we start from twice the mistake
+00:00:27.789 --> 00:00:36.338
+It is a row of gears. We find how much each one counts, and multiply. Starting from the end, backwards
 
-00:00:37.503 --> 00:00:48.004
-Second stage: we go through the sigmoid. Where the curve is flat, little blame gets through. Where it is steep, more does
+00:00:36.791 --> 00:00:49.318
+First stage: from the loss to the answer. It is twice the mistake, divided by four, because the loss averages four examples. That makes about 0.32
 
-00:00:48.461 --> 00:00:56.608
-Third stage: each weight takes blame in proportion to its input. If the input was zero, that weight is not involved
+00:00:49.776 --> 00:01:01.610
+Second stage: the sigmoid. At this point its slope is about 0.23. We multiply, and about 0.07 is left
 
-00:00:57.548 --> 00:01:05.321
-Let's see it with numbers, on one example. On the way out the answer is 0.65, and it should have been zero
+00:01:02.067 --> 00:01:12.664
+Third stage: we multiply by the input. The first switch is one, and everything gets through. The second is zero: here that weight does not count
 
-00:01:05.919 --> 00:01:19.897
-On the way back the blame is 0.32, after the sigmoid 0.07. It all goes to weight 1 and the bias. Weight 2 gets nothing: its switch was open
+00:01:13.152 --> 00:01:21.256
+The number that travels back we call blame. It is not a cake to share out: each weight gets its own number, with its own sign
 
-00:01:20.361 --> 00:01:29.326
+00:01:22.881 --> 00:01:30.281
+Here is the same calculation done by the program. On the way out the answer is 0.65, and it should have been zero
+
+00:01:31.753 --> 00:01:46.243
+On the way back 0.32, then 0.07. It arrives in full at weight 1, and in full at the bias too. Weight 2 gets zero: its switch was open
+
+00:01:46.708 --> 00:01:55.673
 Now the check, on all four examples. The two columns are the same. But the calculations are 24 against 4
 
-00:01:29.784 --> 00:01:34.883
+00:01:56.128 --> 00:02:01.227
 Let's train with the formula: eight thousand calculations, and the answers are right
 
-00:01:36.586 --> 00:01:43.805
+00:02:02.929 --> 00:02:10.148
 The same training by trial and error takes forty-eight thousand. And the gap grows with the number of weights
 
-00:01:45.172 --> 00:01:53.151
+00:02:11.515 --> 00:02:19.494
 If you take away one thing: the blame travels back, stage by stage, and at each stage it is multiplied

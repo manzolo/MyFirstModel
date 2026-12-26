@@ -1,6 +1,6 @@
 WEBVTT
 
-00:00:00.101 --> 00:00:10.022
+00:00:00.100 --> 00:00:10.021
 So far the model answered with a quantity. But many questions want a yes or a no. Is it a cat? Is it spam?
 
 00:00:10.479 --> 00:00:18.167
@@ -9,7 +9,7 @@ Take the simplest case: two switches in series and a light bulb. It lights up on
 00:00:19.637 --> 00:00:26.827
 We would like an answer always between zero and one: close to one means yes, close to zero means no
 
-00:00:27.722 --> 00:00:35.495
+00:00:27.723 --> 00:00:35.496
 So after the sum we put this curve, the sigmoid. It squashes any number between zero and one
 
 00:00:35.954 --> 00:00:43.450
@@ -18,14 +18,17 @@ A function placed at the neuron's output is called an activation function. Now t
 00:00:44.039 --> 00:00:54.124
 First without it. The neuron even answers minus 0.25. And 0.25 is not a firm no
 
-00:00:54.582 --> 00:01:02.519
-With the sigmoid it is another story: 0.93 when both are closed, almost zero otherwise
+00:00:54.582 --> 00:01:04.627
+Now we add the sigmoid, and train the neuron from scratch. 0.93 when both are closed, almost zero otherwise
 
-00:01:02.975 --> 00:01:11.260
+00:01:05.085 --> 00:01:17.495
+Look at the weights. One switch alone is worth 5.5, minus 8.3 of bias: the sum is negative, off. Two together get past it: on
+
+00:01:17.958 --> 00:01:26.243
 Careful: it is a score, not a certainty. A model can say 0.99 and be wrong
 
-00:01:11.713 --> 00:01:21.630
+00:01:26.698 --> 00:01:36.615
 Same neuron, other examples: switches in parallel, where one is enough. It learns this too, with different weights
 
-00:01:22.089 --> 00:01:30.790
+00:01:37.073 --> 00:01:45.774
 The program did not change, the examples did, and so did the weights. Everything a model knows is in its weights

@@ -3,23 +3,23 @@ WEBVTT
 00:00:00.101 --> 00:00:06.904
 You have built a neural network by hand. Now you can afford the tools the professionals use
 
-00:00:08.045 --> 00:00:17.077
+00:00:08.044 --> 00:00:17.076
 This chapter is done on your own PC, in the terminal. Just watching is fine too: here you see what really came out on ours
 
-00:00:18.203 --> 00:00:27.651
+00:00:18.202 --> 00:00:27.650
 PyTorch is a free and open toolbox. It works out the slopes by itself, and can do the sums on the graphics card
 
-00:00:28.107 --> 00:00:37.459
+00:00:28.105 --> 00:00:37.457
 The processor is a good craftsman: it does everything, a few things at a time. The graphics card is a factory, with thousands of simple workers
 
-00:00:39.122 --> 00:00:48.517
-Two lines are enough to install it. The first makes a separate room for the tools, the second puts PyTorch inside
+00:00:39.120 --> 00:00:49.272
+If you already have Python and the project folder, two lines are enough. The first makes a separate room for the tools, the second puts PyTorch inside
 
-00:00:48.972 --> 00:00:57.033
+00:00:50.706 --> 00:00:58.767
 A race: two huge tables to multiply. On our PC the graphics card is over thirty times faster
 
-00:00:57.491 --> 00:01:04.486
+00:00:59.224 --> 00:01:06.219
 But with two small tables the processor wins. Starting up the factory for so few numbers is not worth it
 
-00:01:06.149 --> 00:01:11.856
+00:01:07.882 --> 00:01:13.589
 If you don't have a graphics card, everything still works, just a little slower

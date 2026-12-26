@@ -1,9 +1,9 @@
 WEBVTT
 
-00:00:00.101 --> 00:00:07.501
+00:00:00.100 --> 00:00:07.500
 Oggi costruiamo il mattone di tutte le reti neurali: il neurone. E scoprirai che lo conosci già quasi tutto
 
-00:00:08.544 --> 00:00:15.443
+00:00:08.543 --> 00:00:15.442
 La pizzeria vende anche le bibite. Sugli scontrini ora ci sono due quantità, e un totale solo
 
 00:00:15.986 --> 00:00:24.645
@@ -12,20 +12,20 @@ La regola si allunga: ogni ingresso ha il suo peso. Si moltiplica, si somma tutt
 00:00:25.099 --> 00:00:34.974
 Questa cosa qui è un neurone. Gli ingressi arrivano da sinistra, ognuno col suo peso, e a destra esce un numero solo
 
-00:00:35.433 --> 00:00:41.820
-Lo addestriamo con sette scontrini. Parte da zero, e i tre numeri si muovono insieme
+00:00:35.433 --> 00:00:44.454
+Lo addestriamo con sette scontrini. Parte da zero, e si muovono insieme tre numeri: due prezzi e la consegna
 
-00:00:42.590 --> 00:00:51.857
+00:00:44.910 --> 00:00:54.177
 Pizza sette euro, bibita due e cinquanta, consegna tre. Il modello vedeva solo il totale, eppure ha separato i tre prezzi
 
-00:00:52.317 --> 00:00:57.651
+00:00:54.637 --> 00:00:59.971
 Ora la prova che conta: sei pizze e tre bibite, un ordine che non ha mai visto
 
-00:00:58.975 --> 00:01:10.126
+00:01:01.295 --> 00:01:12.446
 Dice 52 euro e 50. Facciamo il conto noi: 42 di pizze, 7 e 50 di bibite, 3 di consegna. Giusto
 
-00:01:10.588 --> 00:01:19.161
+00:01:12.908 --> 00:01:21.481
 Con trenta mosse soltanto dice 53 euro. È vicino, ma i prezzi non sono ancora quelli giusti
 
-00:01:19.617 --> 00:01:27.998
+00:01:21.937 --> 00:01:30.318
 Rispondere bene a casi nuovi si chiama generalizzare. Non succede da solo: va sempre controllato, con esempi tenuti da parte

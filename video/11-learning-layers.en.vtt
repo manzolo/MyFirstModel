@@ -1,31 +1,31 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:07.137
+00:00:00.101 --> 00:00:07.138
 Now we take our hands off. I no longer choose the network's weights: it finds them, from the examples
 
-00:00:08.115 --> 00:00:16.219
+00:00:08.116 --> 00:00:16.220
 There are nine knobs: three for each of the first two neurons, and three for the final one. The method is still the same
 
-00:00:17.487 --> 00:00:26.324
+00:00:17.488 --> 00:00:26.325
 Only the start changes. If the neurons began equal, they would stay equal forever. So the weights are drawn at random
 
 00:00:26.779 --> 00:00:34.371
 Three thousand moves. At first the loss seems stuck, then it collapses: the network has found the way
 
-00:00:34.827 --> 00:00:41.672
-And the answers are right, like those with hand-picked weights. But this time it did everything by itself
+00:00:34.825 --> 00:00:44.134
+The answers are right, as before. But inside it organised itself in its own way: we did not choose the neurons' questions
 
-00:00:43.128 --> 00:00:51.467
+00:00:44.625 --> 00:00:52.964
 I change the seed, that is the random start. This time it fails: two answers out of four stay at 0.50
 
-00:00:51.922 --> 00:01:01.509
+00:00:53.419 --> 00:01:03.006
 With many knobs the landscape is no longer a single valley. There are plateaus and hollows, and from some starts you end up in one
 
-00:01:02.007 --> 00:01:08.586
+00:01:03.504 --> 00:01:10.083
 One remedy is a slightly bigger network: one more neuron in the first layer. And it learns
 
-00:01:09.236 --> 00:01:17.383
+00:01:10.732 --> 00:01:18.879
 Last test: we remove the activation. It goes back to answering 0.50 to everything, like a single neuron
 
-00:01:17.840 --> 00:01:24.227
+00:01:19.334 --> 00:01:25.721
 Without activation many layers are worth just one. It is what makes stacking them useful

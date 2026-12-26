@@ -3,35 +3,38 @@ WEBVTT
 00:00:00.101 --> 00:00:06.946
 Sappiamo far tornare la colpa indietro dentro un neurone. Adesso la facciamo tornare attraverso una rete intera
 
-00:00:08.831 --> 00:00:17.863
+00:00:08.832 --> 00:00:17.864
 La rete lavora in due tempi. In avanti: gli interruttori entrano, passano per il primo strato, ed esce la risposta
 
-00:00:18.319 --> 00:00:25.260
+00:00:18.318 --> 00:00:25.259
 Poi all'indietro. Il neurone finale prende la sua colpa, e la passa a quelli che ha ascoltato
 
-00:00:25.761 --> 00:00:35.099
-Quanta ne passa? Dipende dal peso che li collega. Se quel peso è grande ne passa tanta, se è vicino a zero quasi niente
+00:00:25.760 --> 00:00:37.132
+Quanta ne passa? Si moltiplica per il peso che li collega. Se è vicino a zero, quasi niente. Se è negativo, la colpa cambia segno
 
-00:00:35.990 --> 00:00:44.510
+00:00:37.589 --> 00:00:51.108
+Un esempio: colpa 0,04, peso meno 2. Fa meno 0,08. Poi c'è la sigmoide di quel neurone, e resta meno 0,02
+
+00:00:51.567 --> 00:01:00.087
 Si chiama backpropagation. Un giro in avanti, uno indietro, e si hanno tutte le pendenze insieme
 
-00:00:44.963 --> 00:00:52.320
+00:01:00.541 --> 00:01:07.898
 Prima il controllo. Ecco le nove pendenze, a tentativi e con la backpropagation: coincidono
 
-00:00:52.775 --> 00:00:58.621
+00:01:08.352 --> 00:01:14.198
 Ma a tentativi la rete è stata calcolata 72 volte, con la backpropagation 4
 
-00:00:59.077 --> 00:01:04.507
+00:01:14.655 --> 00:01:20.085
 Addestriamo la rete della luce delle scale: impara, con dodicimila calcoli
 
-00:01:05.735 --> 00:01:10.792
+00:01:21.313 --> 00:01:26.370
 A tentativi dà lo stesso risultato, ma i calcoli diventano duecentosedicimila
 
-00:01:13.180 --> 00:01:21.135
-Proviamo una rete più grande: i pesi adesso sono trentatré. Con la backpropagation i giri sono ancora dodicimila
+00:01:28.757 --> 00:01:39.176
+Proviamo una rete più grande: i pesi adesso sono trentatré. Ogni giro fa più conti, perché la rete è più grande, ma i giri sono ancora dodicimila
 
-00:01:21.981 --> 00:01:27.525
+00:01:39.915 --> 00:01:45.459
 A tentativi, invece, si aspetta. Sono quasi ottocentomila
 
-00:01:31.763 --> 00:01:39.355
+00:01:52.265 --> 00:01:59.857
 Con miliardi di pesi, a tentativi non si finirebbe mai. È per questo che le reti grandi si possono addestrare

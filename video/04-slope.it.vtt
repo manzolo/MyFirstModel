@@ -3,29 +3,35 @@ WEBVTT
 00:00:00.100 --> 00:00:04.090
 Come si arriva in fondo a una valle, se non la si vede tutta?
 
-00:00:05.759 --> 00:00:14.418
+00:00:05.758 --> 00:00:14.417
 Immagina di essere in montagna, di notte, nella nebbia. Il fondovalle non lo vedi, ma sotto i piedi senti da che parte scende
 
-00:00:15.774 --> 00:00:24.209
+00:00:15.773 --> 00:00:24.208
 Coi numeri si fa uguale. Sposto il peso di un pelo a sinistra, poi di un pelo a destra, e guardo dove la loss è più bassa
 
-00:00:25.432 --> 00:00:33.205
-Il risultato è un numero che si chiama pendenza. Il segno dice da che parte si scende, la grandezza dice quanto è ripido
+00:00:25.431 --> 00:00:33.620
+Il risultato si chiama pendenza. Risponde sempre alla stessa domanda: se aumento il peso, la loss sale o scende?
 
-00:00:34.804 --> 00:00:40.583
+00:00:35.015 --> 00:00:44.214
+Attento al segno meno. Non vuol dire: diminuisci il peso. Vuol dire che la loss scende, se il peso aumenta
+
+00:00:44.668 --> 00:00:50.447
 Metto i piedi sul peso 0,5. A destra la loss è un po' più bassa
 
-00:00:41.132 --> 00:00:49.574
-La pendenza è meno 15. Il segno meno vuol dire: andando a destra si scende. Il peso deve crescere
+00:00:50.900 --> 00:01:00.764
+Il peso è aumentato, e la loss è scesa: la pendenza è negativa, meno 15. È la strada giusta, quindi il peso deve crescere
 
-00:00:50.033 --> 00:00:57.529
-Adesso dall'altra parte della valle, sul peso 1. Il segno è più: qui il peso deve calare
+00:01:01.224 --> 00:01:12.237
+Adesso dall'altra parte della valle, sul peso 1. Se il peso aumenta, la loss sale. Il segno è più, e il peso deve calare
 
-00:00:57.984 --> 00:01:05.384
-Vicino al fondo, sul peso 0,7, la pendenza è solo meno 3. Il terreno è quasi piatto
+00:01:12.695 --> 00:01:17.005
+La regola è una sola: il peso va dalla parte opposta al segno
 
-00:01:05.839 --> 00:01:10.508
+00:01:18.353 --> 00:01:28.398
+Vicino al fondo, sul peso 0,7, la pendenza è meno 3. Il peso deve ancora crescere, ma il terreno è quasi piatto
+
+00:01:28.855 --> 00:01:33.524
 E proprio sul fondo la pendenza è zero. Siamo arrivati
 
-00:01:10.960 --> 00:01:19.064
+00:01:33.976 --> 00:01:42.080
 Con due conti soli sappiamo da che parte andare, senza provare tutta la valle. Manca una cosa: muoversi davvero

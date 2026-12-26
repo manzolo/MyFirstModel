@@ -1,9 +1,9 @@
 WEBVTT
 
-00:00:00.101 --> 00:00:07.501
+00:00:00.100 --> 00:00:07.500
 Today we build the brick of every neural network: the neuron. And you will find you already know most of it
 
-00:00:08.544 --> 00:00:15.443
+00:00:08.543 --> 00:00:15.442
 The pizzeria sells drinks too. The receipts now have two quantities, and a single total
 
 00:00:15.986 --> 00:00:24.645
@@ -12,20 +12,20 @@ The rule gets longer: each input has its own weight. Multiply, add everything up
 00:00:25.099 --> 00:00:34.974
 This thing here is a neuron. Inputs come in from the left, each with its weight, and a single number comes out on the right
 
-00:00:35.433 --> 00:00:41.820
-We train it with seven receipts. It starts from zero, and the three numbers move together
+00:00:35.433 --> 00:00:44.454
+We train it with seven receipts. It starts from zero, and three numbers move together: two prices and the delivery
 
-00:00:42.590 --> 00:00:51.857
+00:00:44.910 --> 00:00:54.177
 Pizza seven euros, drink two fifty, delivery three. It separated the prices, though it only saw the totals
 
-00:00:52.317 --> 00:00:57.651
+00:00:54.637 --> 00:00:59.971
 Now the test that matters: six pizzas and three drinks, an order it has never seen
 
-00:00:58.975 --> 00:01:10.126
+00:01:01.295 --> 00:01:12.446
 It says 52.50 euros. Let's do the sum: 42 for pizzas, 7.50 for drinks, 3 for delivery. Correct
 
-00:01:10.588 --> 00:01:19.161
+00:01:12.908 --> 00:01:21.481
 With only thirty moves it says 53 euros. It is close, but the prices are not right yet
 
-00:01:19.617 --> 00:01:27.998
+00:01:21.937 --> 00:01:30.318
 Answering new cases well is called generalizing. It does not happen by itself: always check it, with examples kept aside

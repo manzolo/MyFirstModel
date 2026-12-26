@@ -3,29 +3,35 @@ WEBVTT
 00:00:00.101 --> 00:00:07.277
 Oggi incontriamo un problema che un neurone solo non può risolvere. E lo risolviamo mettendone tre insieme
 
-00:00:08.473 --> 00:00:17.174
+00:00:08.472 --> 00:00:17.173
 È la luce delle scale. Un interruttore in fondo, uno in cima: la lampadina è accesa quando sono in posizioni diverse
 
-00:00:18.131 --> 00:00:27.718
-Un neurone, in questo disegno, può solo tirare una riga dritta. Nel terzo riquadro nessuna riga separa i punti accesi da quelli spenti
+00:00:18.130 --> 00:00:25.306
+Disegniamo le quattro combinazioni. Attento, non è la valle: qui i due lati sono i due interruttori
 
-00:00:28.503 --> 00:00:34.904
+00:00:26.502 --> 00:00:40.011
+Se la somma è positiva, la sigmoide supera 0,5, e leggiamo sì. Se è negativa resta sotto, e leggiamo no. Il confine, dove la somma fa zero, è una riga dritta
+
+00:00:40.470 --> 00:00:45.249
+Ma nel terzo riquadro nessuna riga dritta separa i punti accesi da quelli spenti
+
+00:00:46.985 --> 00:00:53.386
 Un elettricista lo direbbe a pezzi: è accesa se almeno uno è chiuso, ma non tutti e due
 
-00:00:35.519 --> 00:00:45.742
+00:00:53.999 --> 00:01:04.222
 Allora servono tre neuroni. Due rispondono alle due domande, il terzo ascolta i primi due. Sono due strati: una rete neurale
 
-00:00:46.202 --> 00:00:54.783
+00:01:04.683 --> 00:01:13.264
 Prima il neurone da solo, dopo duemila mosse. Risponde 0,50 a tutto. È il suo modo di dire: boh
 
-00:00:55.239 --> 00:01:01.583
+00:01:13.720 --> 00:01:20.064
 Ora i tre neuroni, coi pesi scelti da me. Tutte e quattro le risposte sono giuste
 
-00:01:02.037 --> 00:01:08.690
+00:01:20.518 --> 00:01:27.171
 Guardiamoci dentro. La prima colonna risponde ad almeno uno, la seconda a tutti e due
 
-00:01:09.144 --> 00:01:17.067
+00:01:27.625 --> 00:01:35.548
 Nell'ultima riga sono sì tutte e due, e il neurone finale dice spenta. È proprio il ragionamento dell'elettricista
 
-00:01:18.087 --> 00:01:26.870
+00:01:36.568 --> 00:01:45.351
 Ogni strato prepara le risposte per quello dopo. Però questi pesi li ho scelti io. Nella prossima lezione li trova la rete

@@ -1,28 +1,31 @@
 WEBVTT
 
-00:00:00.100 --> 00:00:09.783
+00:00:00.101 --> 00:00:09.784
 So far we had four examples, or seven. Now real data: almost eighteen hundred digits, handwritten by different people
 
-00:00:10.241 --> 00:00:17.321
-Each digit is a little square of eight dots by eight. For the network it is just sixty-four numbers
+00:00:10.240 --> 00:00:19.315
+Each digit is a little square of eight dots by eight. Each dot becomes a number, in a row they are sixty-four: the inputs
 
-00:00:18.113 --> 00:00:26.313
+00:00:20.541 --> 00:00:28.741
 At the end there are ten neurons, one per digit. Each gives its score, and the highest wins
 
-00:00:26.766 --> 00:00:36.214
+00:00:29.197 --> 00:00:38.855
+And the right answer? If it is a three, we ask the neuron of the three for one, and all the others for zero. The rest is as before
+
+00:00:39.310 --> 00:00:48.758
 Then the most important idea: the exam. We set aside almost four hundred digits, and never use them for studying
 
-00:00:36.668 --> 00:00:42.777
+00:00:49.213 --> 00:00:55.322
 First we look at the data. This one is easy to recognize, others are hard even by eye
 
-00:00:43.541 --> 00:00:47.531
+00:00:56.085 --> 00:01:00.075
 Without studying it gets one in ten: it is guessing at random
 
-00:00:48.699 --> 00:00:54.684
+00:01:01.243 --> 00:01:07.228
 After three thousand moves it recognizes over 96 in 100, among those it has never seen
 
-00:00:55.642 --> 00:01:04.770
+00:01:08.186 --> 00:01:17.314
 If it studies only fifty digits, it is perfect on those. But at the exam it drops to 80 in 100: to a large extent it learned them by heart
 
-00:01:06.300 --> 00:01:12.103
+00:01:18.844 --> 00:01:24.647
 That is why the mark that counts is always the exam's, on examples kept aside

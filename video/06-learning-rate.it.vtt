@@ -3,26 +3,26 @@ WEBVTT
 00:00:00.101 --> 00:00:07.928
 Nella lezione scorsa c'era un pezzetto di pendenza, fissato da me. Ma quanto deve essere grande quel pezzetto?
 
-00:00:08.759 --> 00:00:14.218
-Quel numero si chiama learning rate. Più è grande, più le mosse sono lunghe
+00:00:08.758 --> 00:00:18.249
+Quel numero si chiama learning rate. Il segno meno decide il verso della mossa, il learning rate decide quanto è lunga
 
-00:00:15.202 --> 00:00:23.722
+00:00:18.704 --> 00:00:27.224
 Troppo piccolo, e si va a passettini da formica. Troppo grande, e a ogni passo si salta dall'altra parte della valle
 
-00:00:24.287 --> 00:00:30.674
+00:00:27.789 --> 00:00:34.176
 Quello buono lo conosciamo già: 0,01. In poche mosse è sul fondo
 
-00:00:31.130 --> 00:00:40.884
+00:00:34.631 --> 00:00:44.385
 Dieci volte più piccolo. Dopo venti mosse è solo a metà strada o poco più. Non è sbagliato: è lento
 
-00:00:41.341 --> 00:00:51.344
+00:00:44.842 --> 00:00:54.845
 Adesso 0,04, quattro volte quello buono. Guarda i pesi: saltano da una parte all'altra, sempre più lontano
 
-00:00:51.802 --> 00:00:58.231
+00:00:55.302 --> 00:01:01.731
 La loss invece di scendere sale, e non si ferma più. Si dice che l'addestramento diverge
 
-00:00:58.887 --> 00:01:08.541
-Con 0,03 siamo proprio sul confine: salta da una parte all'altra, ma ogni volta un po' meno, e piano piano scende
+00:01:02.387 --> 00:01:12.276
+Con 0,03 siamo vicini al confine: salta da una parte all'altra, ma ogni volta un po' meno, e piano piano scende
 
-00:01:08.999 --> 00:01:17.850
+00:01:12.733 --> 00:01:21.584
 Il learning rate buono cambia da un problema all'altro, e di solito si trova provando. È la prima cosa da guardare quando un addestramento non va

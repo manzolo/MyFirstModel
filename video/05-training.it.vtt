@@ -6,26 +6,32 @@ Questa è la lezione in cui il computer comincia a imparare da solo
 00:00:05.617 --> 00:00:16.893
 Siamo ancora nella nebbia. Senti la pendenza, fai un passo in discesa. Risenti la pendenza, un altro passo. E così fino al fondo
 
-00:00:17.349 --> 00:00:23.750
+00:00:17.348 --> 00:00:23.749
 In numeri è una riga sola: il peso nuovo è il peso vecchio, meno un pezzetto della pendenza
 
-00:00:25.221 --> 00:00:33.048
+00:00:25.220 --> 00:00:35.209
+Facciamo la prima mossa a mano. Il peso è zero, la pendenza è meno 45. Un centesimo di quella fa meno 0,45
+
+00:00:35.665 --> 00:00:46.606
+Togliere meno 0,45 è come aggiungere 0,45, come quando ti tolgono un debito. Quindi il peso cresce, e la loss scende
+
+00:00:47.062 --> 00:00:54.889
 Dove è ripido le mosse sono lunghe, vicino al fondo si accorciano da sole. Ripetere questa mossa è l'addestramento
 
-00:00:34.379 --> 00:00:39.880
+00:00:56.220 --> 00:01:01.721
 Partiamo dal peso zero, il modello che non sa niente. Venti mosse
 
-00:00:40.332 --> 00:00:54.406
+00:01:02.174 --> 00:01:16.248
 Dopo una mossa è a 0,45. Dopo otto è già a 0,75. Alla fine arriva a 0,755: lo stesso numero trovato provandoli tutti
 
-00:00:54.866 --> 00:01:04.357
+00:01:16.712 --> 00:01:26.203
 E se partiamo dall'altra parte? Da 1,5 il peso scende, invece di salire, e arriva nello stesso posto
 
-00:01:04.814 --> 00:01:13.985
+00:01:26.661 --> 00:01:35.832
 Con cinque mosse soltanto si ferma a 0,747: vicino, ma non arrivato. Addestrare di più vuol dire fare più mosse
 
-00:01:14.442 --> 00:01:21.799
+00:01:36.289 --> 00:01:43.646
 Attenzione: ogni volta che premi Esegui si riparte da capo. Il programma non ricorda i pesi della volta prima
 
-00:01:23.028 --> 00:01:32.686
+00:01:44.875 --> 00:01:54.533
 Nessuno ha scritto 0,755 nel programma. L'ha trovato lui, da quattro esempi. Questo è un modello addestrato

@@ -24,7 +24,7 @@ export const scenes = [
     s("four", "Passo 4", "Proviamo una rete più grande: i pesi adesso sono trentatré. Ogni giro fa più conti, perché la rete è più grande, ma i giri sono ancora dodicimila",
         "Now a bigger network, 33 weights. Each trip does more sums, because the network is bigger, but the trips are still twelve thousand", async a => { await a.press(4); await a.mark(4, "33 pesi", "addestramento: "); }),
     s("five", "Passo 5", "A tentativi, invece, si aspetta. Sono quasi ottocentomila",
-        "By trial, instead, we wait. They are almost eight hundred thousand", async a => { await a.press(5); await a.mark(5, "addestramento: "); }),
+        "By trial, instead, we wait. They are almost eight hundred thousand", async a => { await a.press(5); await a.mark(5, "addestramento: "); await a.wait(3000); }),
     s("end", "In breve", "Con miliardi di pesi, a tentativi non si finirebbe mai. È per questo che le reti grandi si possono addestrare",
         "With billions of weights, trial and error would never end. This is why large networks can be trained at all", a => a.heading("Cosa hai visto")),
 ];

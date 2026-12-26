@@ -6,8 +6,8 @@ The computer can't judge bars by eye. It needs a single number saying how wrong 
 00:00:08.545 --> 00:00:18.089
 We build it in three moves. First: the mistake on each walk, what the model says minus the truth
 
-00:00:18.544 --> 00:00:27.480
-Second: we multiply each mistake by itself. It becomes always positive, and big mistakes count much more
+00:00:18.544 --> 00:00:27.661
+Second: we multiply each mistake by itself. It is never negative, and big mistakes count much more
 
 00:00:28.201 --> 00:00:35.128
 Third: we take the average. That number is called the loss. The lower, the better

@@ -3,29 +3,50 @@ WEBVTT
 00:00:00.100 --> 00:00:06.487
 Here we are. Today we build a model that writes, and we build it with the pieces you already have
 
-00:00:07.829 --> 00:00:13.067
+00:00:07.830 --> 00:00:13.068
 It all comes down to one question: given the last sixteen letters, which one is next?
 
 00:00:14.702 --> 00:00:22.945
 The examples are free: every book is full of them. We use Pinocchio, over two hundred thousand examples
 
-00:00:23.398 --> 00:00:31.086
+00:00:23.397 --> 00:00:32.013
+Let's follow one example. The network wants numbers: so each letter has its own row of 24 numbers, in a table
+
+00:00:32.467 --> 00:00:40.336
+At first they are random, and the training corrects them like the other weights. This table is called an embedding
+
+00:00:41.410 --> 00:00:50.581
+We put the sixteen rows in a line, in the order of the letters. Sixteen times twenty-four makes 384: they are the inputs
+
+00:00:51.036 --> 00:01:02.116
+Then a layer of 512 neurons, like the ones you know. The activation changes: if the sum is negative it answers zero, otherwise it leaves it as it is
+
+00:01:02.573 --> 00:01:12.117
+At the end there is one neuron for each sign in the book: 69. Their scores become probabilities, which together make one hundred per cent
+
+00:01:13.159 --> 00:01:25.846
+The book says which letter was right. If the model had given it little probability, the loss is high. Then the blame travels back, as always
+
+00:01:26.304 --> 00:01:35.571
+Each move looks at 512 examples picked at random. And the weights are moved by Adam, which also takes the previous moves into account
+
+00:01:36.605 --> 00:01:44.293
 It goes to school. At first it guesses one letter in a hundred, in the end almost one in two, on pages it has never seen
 
-00:00:32.770 --> 00:00:37.133
+00:01:45.977 --> 00:01:50.340
 It takes a few seconds, and the weights fit in a file smaller than a photo
 
-00:00:39.071 --> 00:00:48.676
+00:01:52.278 --> 00:02:01.883
 I ask: il povero buratti, and then? It is almost sure: N. It has read burattino, puppet, many times
 
-00:00:49.135 --> 00:00:58.228
+00:02:02.342 --> 00:02:11.435
 And now it writes, one letter at a time. It makes no sense, but it looks like Italian. Nobody told it what a word is
 
-00:00:58.686 --> 00:01:05.905
-This knob is called temperature: how daring it is when choosing. With too much courage it becomes a mess
+00:02:11.893 --> 00:02:23.016
+When it writes, it draws lots: the likely letters come up more often. With a high temperature the others come up too, and it becomes a mess
 
-00:01:07.058 --> 00:01:15.994
+00:02:23.477 --> 00:02:32.413
 The large models do the same job, guessing the next piece. But they see many more pages, and have billions of weights
 
-00:01:16.501 --> 00:01:24.413
+00:02:32.919 --> 00:02:40.831
 You started from a single number, counting steps. This one has over two hundred thousand, it writes, and you made it

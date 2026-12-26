@@ -6,8 +6,8 @@ Il computer non può guardare le strisce a occhio. Gli serve un numero solo, che
 00:00:08.545 --> 00:00:18.089
 Lo costruiamo in tre mosse. La prima: lo sbaglio di ogni camminata, cioè quello che dice il modello, meno la verità
 
-00:00:18.544 --> 00:00:27.480
-La seconda: moltiplichiamo ogni sbaglio per sé stesso. Così diventa sempre positivo, e gli sbagli grandi pesano molto di più
+00:00:18.544 --> 00:00:27.661
+La seconda: moltiplichiamo ogni sbaglio per sé stesso. Così non è mai negativo, e gli sbagli grandi pesano molto di più
 
 00:00:28.201 --> 00:00:35.128
 La terza: facciamo la media. Quel numero si chiama loss. Più è basso, meglio è

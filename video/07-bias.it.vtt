@@ -1,31 +1,31 @@
 WEBVTT
 
-00:00:00.101 --> 00:00:08.674
+00:00:00.100 --> 00:00:08.673
 Finora il modello aveva una manopola sola. Adesso ne aggiungiamo un'altra, e per capire perché serve andiamo in pizzeria
 
-00:00:09.473 --> 00:00:17.897
+00:00:09.472 --> 00:00:17.896
 Abbiamo quattro scontrini: quante pizze, e quanto si è pagato. Una pizza dieci euro, due pizze diciassette
 
-00:00:18.354 --> 00:00:27.180
+00:00:18.352 --> 00:00:27.178
 Due pizze non costano il doppio di una. C'è qualcosa che si paga comunque: la consegna. Con un peso solo non si può dire
 
-00:00:28.154 --> 00:00:37.463
+00:00:28.153 --> 00:00:37.462
 Allora la regola prende un secondo buco. Il peso è il prezzo di una pizza, e il numero fisso che si aggiunge alla fine si chiama bias
 
-00:00:38.454 --> 00:00:45.975
-Si addestra esattamente come prima: ogni manopola ha la sua pendenza, e a ogni mossa si spostano tutte e due
+00:00:38.454 --> 00:00:47.141
+Si addestra come prima. Muovo una manopola tenendo ferma l'altra, e trovo la sua pendenza. Poi si spostano tutte e due
 
-00:00:46.969 --> 00:00:54.422
+00:00:47.682 --> 00:00:55.135
 Prima proviamo senza bias, e si vede subito il problema. La loss si ferma a 2, e non scende più
 
-00:00:54.879 --> 00:00:59.954
+00:00:55.591 --> 00:01:00.666
 Ora con tutte e due le manopole. La loss scende quasi a zero
 
-00:01:00.406 --> 00:01:08.361
+00:01:01.118 --> 00:01:09.073
 E il modello ha ritrovato il listino: sette euro a pizza, tre di consegna. Nessuno glielo aveva detto
 
-00:01:08.820 --> 00:01:18.407
+00:01:09.532 --> 00:01:19.119
 Con venti mosse soltanto i conti quasi tornano, ma per lui la consegna costa due euro e quaranta. Il bias arriva per ultimo
 
-00:01:18.864 --> 00:01:26.125
+00:01:19.577 --> 00:01:26.838
 Se un modello non può esprimere la regola giusta, addestrarlo di più non serve. Bisogna dargli il pezzo che manca

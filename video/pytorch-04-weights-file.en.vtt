@@ -1,22 +1,25 @@
 WEBVTT
 
-00:00:00.101 --> 00:00:07.640
+00:00:00.100 --> 00:00:07.639
 Have you ever heard: they have released the model's weights? Today we see what it means, and we do it too
 
-00:00:08.831 --> 00:00:16.188
+00:00:08.829 --> 00:00:16.186
 Everything a model knows is in its weights, and weights are numbers. So we just write them to a file
 
-00:00:17.132 --> 00:00:24.226
+00:00:17.129 --> 00:00:24.223
 Whoever has the file rebuilds the network with the same shape, pours in the numbers, and the model works at once
 
-00:00:25.933 --> 00:00:32.416
+00:00:25.930 --> 00:00:32.413
 We train the digits network and save. Twelve kilobytes: less than a small photo
 
-00:00:32.872 --> 00:00:43.181
+00:00:32.869 --> 00:00:43.178
 Let's look inside. Four tables of numbers, 2410 in all. No pictures, no written rules
 
-00:00:43.641 --> 00:00:51.372
-Now we use it without training anything. I show it a digit, and it answers at once: zero
+00:00:43.638 --> 00:00:54.971
+Now we use it without training. I pick picture number seven. Careful: seven is the number of the picture, inside there is a zero
 
-00:00:51.830 --> 00:01:01.193
+00:00:55.429 --> 00:00:58.630
+And the model answers at once: zero
+
+00:00:59.083 --> 00:01:08.446
 Training is costly, using costs very little. And a model is fully open only if the code and the data are there too, as here
