@@ -55,7 +55,7 @@ Twelve kilobytes: less than a small photo. In there is everything the network ha
 Numbers and nothing else. `0.weight` are the weights of the first layer: 32 neurons, 64 inputs each. No digits, no pictures, no written rules: just 2410 knobs in the right position.
 </details>
 
-**Step 3.** Let's use it, **without training**: ask it about one digit of the exam.
+**Step 3.** Let's use it, **without training**: ask it about one digit of the exam. Careful with the 7: it is the **number of the picture**, not the digit. In picture number 7 there is a **zero**, and that is what it has to answer.
 
 ```
 .venv/bin/python en/pytorch/04-weights-file/lesson.py --ask 7

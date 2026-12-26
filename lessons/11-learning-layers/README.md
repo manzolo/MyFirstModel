@@ -11,7 +11,8 @@ metodo del capitolo Argilla.
 ## L'idea
 
 Contiamo le manopole della rete: i due neuroni del primo strato hanno due pesi e un bias ciascuno (sei
-numeri), il neurone finale altri due pesi e un bias (tre). In tutto **nove numeri**.
+numeri), il neurone finale altri due pesi e un bias (tre). In tutto **nove numeri**: sei pesi e tre
+bias, che il programma per brevità chiama tutti «pesi».
 
 Per addestrarla non serve nessuna idea nuova:
 
@@ -96,8 +97,10 @@ rete con 2 neuroni nel primo strato: 9 pesi, seme 1, learning rate 2
 ```
 
 Guarda la loss: per le prime 500 mosse sembra ferma intorno a 0,25, il «boh» della lezione 10. Poi, di
-colpo, crolla. La rete ha trovato da sola una combinazione di pesi che fa la luce delle scale. Nessuno le
-ha detto «uno dei neuroni deve chiedersi se sono chiusi tutti e due»: l'ha scoperto lei.
+colpo, crolla. La rete ha trovato da sola una combinazione di pesi che fa la luce delle scale. 
+
+Le risposte sono giuste come quelle della lezione 10, ma **dentro** non è detto che i neuroni si facciano le stesse domande. «Almeno
+uno?» e «tutti e due?» le avevamo scelte noi. Qui le abbiamo dato solo la risposta finale giusta, e lei si è organizzata a modo suo.
 </details>
 
 **Passo 2.** Cambia la partenza: seme 2.

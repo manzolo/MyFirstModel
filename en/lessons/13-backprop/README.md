@@ -16,12 +16,14 @@ answers in between**: we will need them.
 
 **Backward.** We start from the error on the final answer.
 
-- For the **final neuron** it is lesson 12, exactly: starting blame, back through its sigmoid, shared among its weights according to its inputs (which here are the
-  answers of the first layer).
-- Then the new stage. How much blame goes to a **neuron of the first layer**? It depends on how much the final neuron listened to it, that is, on **the weight that joins
-  them**. Large weight: it was listened to, lots of blame. Weight close to zero: it was ignored, almost none. Negative weight: it was listened to **the other way round**, and the
-  blame changes sign. In numbers: `blame of the final neuron × weight that joins them`.
-- Once there, the blame does what it knows how to do: back through that neuron's sigmoid, and shared among its weights according to the switches.
+- For the **final neuron** it is lesson 12, exactly. Its inputs, here, are the answers of the first layer.
+- Then the new stage: going from the final neuron to a **neuron of the first layer**. It is one more gear in the row, and it counts as much as **the weight that joins
+  them**: `blame of the final neuron × weight that joins them`. Large weight: that neuron counted a lot, and lots of blame comes back to it. Weight close to zero: almost none.
+  Negative weight: it was pushing the other way, and the blame **changes sign**.
+- Once there, the blame does what it knows how to do: it goes through that neuron's sigmoid, and reaches its weights multiplied by its inputs, the switches.
+
+Careful not to mix up two numbers: the **weight** is the knob as it is now, and here we only read it; the **slope** is what we are computing. The weights are corrected
+afterwards, all together, at the end of the trip.
 
 ![One arrow goes forward to compute the answer, one goes back to share out the blame.](backprop.svg)
 

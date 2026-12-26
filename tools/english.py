@@ -83,8 +83,8 @@ PROGRAMS = {
         ("un pelo a destra   (peso {", "a hair to the right (weight {"),
         ("pendenza = {", "slope = {"),
         ("è piatto: sei sul fondo della valle", "it is flat: you are at the bottom of the valley"),
-        ("andando a destra si scende: il peso deve crescere", "going right means downhill: the weight must grow"),
-        ("andando a destra si sale: il peso deve calare", "going right means uphill: the weight must shrink"),
+        ("se il peso aumenta, la loss scende: il peso deve crescere", "if the weight grows, the loss drops: the weight must grow"),
+        ("se il peso aumenta, la loss sale: il peso deve calare", "if the weight grows, the loss rises: the weight must shrink"),
     ],
     "lessons/05-training": [
         ("Lascia che il peso impari da solo.", "Let the weight learn by itself."),

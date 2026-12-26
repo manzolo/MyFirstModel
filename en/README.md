@@ -9,8 +9,9 @@ With clay, water and sun you make a brick. With many bricks a wall, then a house
 clay: one single number. The goal is a model that writes, with its weights published and the recipe to make it again.
 
 **You don't need to know anything beforehand**: no maths, no programming, not even what a model is. Every word is
-explained at the moment it is needed, and every idea is tried out straight away. There is nothing to install either: you
-do the lessons **inside the page**, with a real Python running in the browser.
+explained at the moment it is needed, and every idea is tried out straight away. Lessons 00 to 14 don't ask
+you to install anything: you do them **inside the page**, with a real Python running in the browser. Only the five PyTorch ones, at the
+end, have to be run on your own PC; but those too can be followed by reading, or by watching the videos.
 
 ## Before you trust it
 

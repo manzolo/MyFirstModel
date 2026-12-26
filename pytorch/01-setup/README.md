@@ -27,6 +27,12 @@ lezione; le reti piccole delle altre stanno benissimo sul processore.
 
 ## Prepariamo l'officina
 
+**Se guardi soltanto, salta pure alla gara qui sotto**: non devi installare niente.
+
+Se invece vuoi provare, servono due cose: Python già installato, e la cartella di questo progetto (`MyFirstModel`) sul tuo PC. I
+comandi si scrivono nel **terminale**, la finestra dove al posto dei pulsanti si scrive. E si scrivono stando dentro
+`MyFirstModel`, quella che contiene `lessons` e `pytorch`: è la «cartella del repo».
+
 Si fa una volta sola, dalla cartella del repo. Il primo comando crea una stanza separata per gli attrezzi (si chiama
 **ambiente virtuale**, sta nella cartella `.venv`), così non si tocca niente del resto del PC. Il secondo ci mette dentro
 PyTorch: sono alcuni gigabyte, serve un po' di pazienza.

@@ -4,13 +4,14 @@ Chapter **Clay** · [🎬 video](../../../video/06-learning-rate.mp4) · [the co
 
 ## Where we are
 
-In lesson 05 the weight went down to the bottom by itself. Each move used "a small piece" of the slope, and that piece was
+In lesson 05 the weight reached the bottom of the valley by itself. Each move used "a small piece" of the slope, and that piece was
 fixed: 0.01. I had chosen it. Now you choose it, and we see what happens when it is wrong.
 
 ## The idea
 
-That number is called the **learning rate** (`lr` for short). The move is `learning rate × slope`: for the same slope, a
-bigger learning rate makes **longer moves**.
+That number is called the **learning rate** (`lr` for short). The move is the same as before:
+`new weight = old weight − learning rate × slope`. The minus decides the **direction**, the learning rate the **length**: for the same
+slope, the bigger it is, the longer the move.
 
 - **Too small**: ant steps. It goes down, but it takes thousands of moves.
 - **Right**: a few moves and you are at the bottom.

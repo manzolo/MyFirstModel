@@ -4,14 +4,15 @@ Capitolo **Argilla** · [🎬 video](../../video/06-learning-rate.mp4) · [il co
 
 ## Dove siamo
 
-Nella lezione 05 il peso è sceso da solo fino al fondo. Ogni mossa usava «un pezzetto» della pendenza, e
+Nella lezione 05 il peso è arrivato da solo sul fondo della valle. Ogni mossa usava «un pezzetto» della pendenza, e
 quel pezzetto era fisso: 0,01. L'avevo scelto io. Adesso lo scegli tu, e vediamo cosa succede quando è
 sbagliato.
 
 ## L'idea
 
-Quel numero si chiama **learning rate** (si abbrevia `lr`). La mossa è `learning rate × pendenza`: a parità di
-pendenza, un learning rate più grande fa **mosse più lunghe**.
+Quel numero si chiama **learning rate** (si abbrevia `lr`). La mossa è quella di prima:
+`peso nuovo = peso vecchio − learning rate × pendenza`. Il meno decide il **verso**, il learning rate la **lunghezza**: a parità
+di pendenza, più è grande e più la mossa è lunga.
 
 - **Troppo piccolo**: passettini da formica. Si scende, ma servono migliaia di mosse.
 - **Giusto**: poche mosse e sei sul fondo.

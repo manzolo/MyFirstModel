@@ -23,9 +23,14 @@ Why can't a neuron do it? Let's draw the four combinations as dots, yellow if th
 
 ![Three panels with the four positions of the two switches. In series and in parallel one straight line separates on from off; for the staircase light it cannot.](one-line.svg)
 
-A neuron makes a weighted sum: in this picture that amounts to **drawing a straight line** and saying "yes on this side, no on that
-side". For series and parallel one line is enough. For the staircase light it isn't: the two yellow dots are at opposite corners, and no
-straight line separates them from the white ones.
+Careful: this picture is not the valley. Here the two sides are the **two switches**, and each dot is a combination.
+
+Where does the line come from? The neuron makes its weighted sum. If it is positive, the sigmoid answers more than 0.5: "yes". If it is
+negative, it answers less than 0.5: "no". In between are the points where the sum is zero, and those points all lie on a **straight line**: it
+is the border between yes and no. Changing the weights and the bias only means moving the line, or tilting it.
+
+For series and parallel one line is enough. For the staircase light it isn't: the two yellow dots are at opposite corners, and no straight
+line separates them from the white ones.
 
 How would an electrician solve it? In pieces. "The lamp is on if **at least one** is closed, but **not both**." These are two questions a
 neuron can handle (the first is the parallel circuit, the second is the series one!), plus a third that combines them.

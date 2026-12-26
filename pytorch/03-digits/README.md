@@ -9,14 +9,17 @@ lezione 00 dicevamo che nessuno sa scrivere la regola per riconoscere un gatto. 
 
 ## L'idea
 
-Ogni cifra è un quadratino di 8 × 8 puntini, più o meno scuri: **64 numeri**. Per la rete un'immagine è solo questo.
+Ogni cifra è un quadratino di 8 × 8 puntini. Ogni puntino diventa un numero fra 0 e 1, che dice quanto è scuro. Si leggono una riga
+dopo l'altra, come un libro, e si mettono in fila: **64 numeri**. Sono i 64 ingressi: per la rete un'immagine è solo questo.
 
 La rete è come quella delle scale, più grande: 64 ingressi, 32 neuroni nel primo strato, e **dieci neuroni finali**, uno per ogni
 cifra. Ognuno dà il suo punteggio («per me è un 3», «per me è un 8») e vince il più alto.
 
-E come le diciamo qual è la risposta giusta? Con dieci numeri, uno per neurone. Per un 3 sono `0 0 0 1 0 0 0 0 0 0`: si chiede al
+E come le diciamo qual è la risposta giusta? Con dieci numeri, uno per neurone, nell'ordine delle cifre: 0, 1, 2,
+3… Per un 3 sono `0 0 0 1 0 0 0 0 0 0` (l'1 è al quarto posto, perché si comincia dallo zero): si chiede al
 neurone del 3 di avvicinarsi a 1, e agli altri nove di stare vicini a 0. La loss è la solita: la media degli sbagli al
-quadrato, su tutte e dieci le risposte.
+quadrato, su tutte e dieci le risposte. La loss serve a correggere i pesi; a noi, per capire come va, interessa un conto più semplice:
+**quante ne indovina su cento**.
 
 E c'è un'idea nuova, la più importante del capitolo: **l'esame**. Se uno studente vede in anticipo le domande dell'esame, il
 voto non dice se ha capito: può averle imparate a memoria. Con le reti è uguale. Perciò mettiamo da parte 397 cifre e non le

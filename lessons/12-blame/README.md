@@ -14,33 +14,41 @@ neurone solo, nella prossima sulla rete.
 
 ## L'idea
 
-Torniamo al neurone della lezione 09 (interruttori in serie). Quando sbaglia, facciamoci una domanda da
-officina: **di chi è la colpa?** Di quale peso, e quanta?
+Torniamo al neurone della lezione 09 (interruttori in serie). La domanda è sempre quella della lezione 04, una per ogni peso: **«se lo
+aumento di un pelo, di quanto cambia la loss?»** Finora per rispondere si provava. Adesso ci arriviamo con un conto.
 
-Si risponde camminando **all'indietro**, dall'errore verso i pesi. Facciamolo con un esempio vero: il primo
-interruttore è chiuso (1), il secondo aperto (0), quindi la lampadina è spenta e la risposta giusta è 0. Il
-neurone, coi pesi ancora sbagliati, risponde 0,65.
+Un peso però non tocca la loss direttamente. Cambia la **somma**, la somma cambia la **risposta**, e la risposta cambia la **loss**:
 
-**Tappa 1: dalla loss alla risposta.** Se la risposta salisse di un pelo, di quanto salirebbe la loss? La loss è
-il quadrato dello sbaglio, e per il quadrato c'è una regola comodissima: **la pendenza del quadrato è il doppio
-del numero**. Provala: 0,60 al quadrato fa 0,3600; 0,61 al quadrato fa 0,3721. Il numero è salito di 0,01, il
-quadrato di circa 0,012: poco più di 1,2 volte tanto, cioè il doppio di 0,60. Quindi la tappa 1 è
-`2 × sbaglio`, diviso 4 perché la loss è una media di quattro esempi.
+```
+peso → somma → risposta → loss
+```
 
-**Tappa 2: attraverso la sigmoide.** La sigmoide è ripida al centro e piatta agli estremi (guarda la curva della
-lezione 09). Dove è ripida, muovere la somma muove tanto la risposta; dove è piatta, quasi niente. Anche qui
-c'è una regola pronta: la sua pendenza è `risposta × (1 − risposta)`. Con 0,5 fa 0,25, il massimo; con 0,99 fa
-0,01. La colpa si **moltiplica** per questo numero.
+È una fila di ingranaggi. Se il primo fa girare il secondo al doppio, e il secondo fa girare il terzo al triplo, dal primo al
+terzo è 2 × 3 = 6 volte. Quindi: si trova quanto conta ogni ingranaggio, e **si moltiplica**. Si parte dal fondo, dalla loss, e si
+cammina **all'indietro**.
 
-**Tappa 3: dalla somma ai pesi.** Ogni peso entra nella somma moltiplicato per il suo ingresso. Se l'ingresso è 0
-(interruttore aperto), quel peso in questo esempio non ha fatto niente: colpa zero. Se è 1, si prende la colpa
-intera. Il bias entra sempre, quindi la prende sempre intera.
+Facciamolo con un esempio vero: il primo interruttore è chiuso (1), il secondo aperto (0), quindi la lampadina è spenta e la
+risposta giusta è 0. Il neurone, coi pesi ancora sbagliati, risponde 0,6457.
 
-Il numero che arriva a ogni peso, sommato sui quattro esempi, **è la sua pendenza**: la stessa che cercavamo a
-tentativi, ma trovata calcolando il neurone una volta sola per esempio.
+**Tappa 1: dalla loss alla risposta.** La loss è il quadrato dello sbaglio, e per il quadrato c'è una regola comodissima: **la
+pendenza del quadrato è il doppio del numero**. Provala: 0,60 al quadrato fa 0,3600; 0,61 al quadrato fa 0,3721. Il numero è salito
+di 0,01, il quadrato di circa 0,012: circa 1,2 volte tanto, cioè il doppio di 0,60. Poi si divide per 4, perché la loss è la media
+di quattro esempi. Qui: `2 × 0,6457 ÷ 4 ≈ 0,3228`.
 
-La parola «colpa» è un'immagine; sotto c'è una pendenza, e come tutte le pendenze ha un **segno**: più vuol dire
-«questo peso deve calare», meno «deve crescere».
+**Tappa 2: attraverso la sigmoide.** La sigmoide è ripida al centro e piatta agli estremi (guarda la curva della lezione 09). Anche
+qui c'è una regola pronta: la sua pendenza è `risposta × (1 − risposta)`. Qui: `0,6457 × 0,3543 ≈ 0,2288`. È il secondo ingranaggio, quindi
+si moltiplica: `0,3228 × 0,2288 ≈ 0,0739`.
+
+**Tappa 3: dalla somma ai pesi.** Ogni peso entra nella somma moltiplicato per il suo ingresso, quindi l'ultimo ingranaggio **è
+l'ingresso**. Il primo interruttore vale 1: `0,0739 × 1 = 0,0739`. Il secondo vale 0: `0,0739 × 0 = 0`. Il suo peso in questo esempio non
+conta niente: anche se lo cambi, la somma resta uguale. Il bias entra nella somma così com'è: 0,0739.
+
+Ecco le tre pendenze per questo esempio, arrotondate: 0,07 – 0 – 0,07. Si fa lo stesso per gli altri tre esempi, si sommano, e si hanno le
+pendenze vere: le stesse che trovavamo a tentativi, ma calcolando il neurone una volta sola per esempio.
+
+Il numero che torna indietro lo chiameremo **colpa**, ma è solo un soprannome: dice quanto cambierebbe la loss se quel pezzo
+aumentasse di un pelo. Non è una torta da dividere in fette: il primo peso e il bias prendono 0,07 **tutti e due**. E ha un segno, come ogni pendenza: più vuol dire «questo peso
+deve calare», meno «deve crescere».
 
 ## Il codice
 
@@ -84,8 +92,8 @@ ritorno
            al bias:        0.0739
 ```
 
-All'andata si calcola la risposta: 0,65 invece di 0. Al ritorno la colpa parte da 0,32, attraversa la sigmoide e
-diventa 0,07, poi si divide: tutta al peso 1 e al bias, **niente** al peso 2, perché il suo interruttore era aperto.
+All'andata si calcola la risposta: 0,65 invece di 0. Al ritorno la colpa parte da 0,32 e attraversando la sigmoide diventa 0,07.
+Arriva intera sia al peso 1 sia al bias. Al peso 2 arriva **zero**, perché il suo interruttore era aperto.
 </details>
 
 **Passo 2.** Lo stesso per tutti e quattro gli esempi, sommati. A sinistra le pendenze trovate a tentativi, a

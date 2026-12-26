@@ -9,13 +9,14 @@ one for recognising a 5.
 
 ## The idea
 
-Each digit is a little square of 8 × 8 dots, more or less dark: **64 numbers**. For the network a picture is just this.
+Each digit is a little square of 8 × 8 dots. Each dot becomes a number between 0 and 1, saying how dark it is. We read them one row after the other, like a book, and put them in a line: **64 numbers**. They are the
+64 inputs: for the network a picture is just this.
 
 The network is like the staircase one, only bigger: 64 inputs, 32 neurons in the first layer, and **ten final neurons**, one per digit. Each gives its score ("I think it's a 3", "I think it's an 8") and the
 highest wins.
 
-And how do we tell it the right answer? With ten numbers, one per neuron. For a 3 they are `0 0 0 1 0 0 0 0 0 0`: we ask the neuron of the 3 to get close to 1, and the other nine to stay close to 0. The loss is the
-usual one: the average of the squared mistakes, over all ten answers.
+And how do we tell it the right answer? With ten numbers, one per neuron, in the order of the digits: 0, 1, 2, 3… For a 3 they are `0 0 0 1 0 0 0 0 0 0` (the 1 is in fourth place, because we start from zero): we ask the neuron of the 3 to get close to 1, and the other nine to stay close to 0. The loss is the
+usual one: the average of the squared mistakes, over all ten answers. The loss is for correcting the weights; for us, to see how it is going, a simpler count matters: **how many it gets right out of a hundred**.
 
 And there is a new idea, the most important of the chapter: **the exam**. If a student sees the exam questions beforehand, the mark doesn't tell whether they understood: they may have learned them by heart. With
 networks it is the same. So we set 397 digits aside and **never** use them to correct the weights. In the end, that is the mark that counts.

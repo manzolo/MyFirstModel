@@ -24,6 +24,11 @@ It is not compulsory: the whole chapter works with the processor alone. We will 
 
 ## Setting up the workshop
 
+**If you are only watching, skip to the race below**: you don't have to install anything.
+
+If you want to try, you need two things: Python already installed, and the folder of this project (`MyFirstModel`) on your PC. The commands are typed in the **terminal**, the window where you type instead of
+pressing buttons. And you type them from inside `MyFirstModel`, the one containing `lessons` and `pytorch`: that is "the repo folder".
+
 You do this only once, from the repo folder. The first command creates a separate room for the tools (it is called a **virtual environment** and lives in the `.venv` folder), so the rest of the computer is
 left alone. The second puts PyTorch in it: it is a few gigabytes, so be patient.
 

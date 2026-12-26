@@ -10,7 +10,7 @@ million you can't. Now the network **finds those weights by itself**, with the s
 ## The idea
 
 Let's count the network's knobs: the two neurons of the first layer have two weights and a bias each (six numbers), the final neuron another two
-weights and a bias (three). **Nine numbers** in all.
+weights and a bias (three). **Nine numbers** in all: six weights and three biases, which the program calls all "weights" for short.
 
 To train it we need no new idea:
 
@@ -94,8 +94,10 @@ network with 2 hidden neurons: 9 weights, seed 1, learning rate 2
 ```
 
 Look at the loss: for the first 500 moves it seems stuck around 0.25, the "no idea" of lesson 10. Then, all of a sudden, it collapses. The network has
-found by itself a combination of weights that does the staircase light. Nobody told it "one of the neurons must ask whether both are closed": it
-found its own way.
+found by itself a combination of weights that does the staircase light.
+
+The answers are right, like those of lesson 10, but **inside** the neurons are not necessarily asking the same questions. "At least one?" and "both?" were our
+choice. Here we gave it only the right final answer, and it organised itself in its own way.
 </details>
 
 **Step 2.** Change the start: seed 2.

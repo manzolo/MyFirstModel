@@ -10,8 +10,9 @@ parte dall'argilla: un numero solo. Si arriva a un modello che scrive, con i suo
 ricetta per rifarlo uguale.
 
 **Non serve sapere niente prima**: né matematica, né programmazione, né che cosa sia un modello. Ogni
-parola viene spiegata nel momento in cui serve, e ogni idea si prova subito con le mani. Non serve nemmeno
-installare niente: le lezioni si fanno **dentro la pagina**, con un Python vero che gira nel browser.
+parola viene spiegata nel momento in cui serve, e ogni idea si prova subito con le mani. Le lezioni dalla 00 alla 14 non
+chiedono di installare niente: si fanno **dentro la pagina**, con un Python vero che gira nel browser. Solo le cinque di PyTorch, alla
+fine, vanno eseguite sul proprio PC; ma anche quelle si possono seguire leggendo, o guardando i video.
 
 ## Prima di fidarti
 

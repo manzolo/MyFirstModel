@@ -19,8 +19,15 @@ In numeri, una **mossa** è questa:
 peso nuovo = peso vecchio − un pezzetto della pendenza
 ```
 
-Il **meno** serve ad andare *contro* la pendenza. Se la pendenza è negativa (si scende a destra), togliere
-un numero negativo fa crescere il peso: giusto. Se è positiva, il peso cala: giusto anche questo.
+Il **meno** serve ad andare dalla parte opposta al segno della pendenza, come abbiamo visto nella lezione 04. Facciamo la prima
+mossa a mano. Il peso è 0, la sua pendenza è −45,3, e il pezzetto è un centesimo: −0,453.
+
+```
+peso nuovo = 0 − (−0,453) = 0 + 0,453 = 0,453
+```
+
+Togliere −0,453 è come aggiungere 0,453: se ti tolgono un debito di 5 euro, è come averne 5 in più. Quindi il peso
+**cresce**, e la loss **scende**, da 17,1 a 2,7. Se invece la pendenza è positiva si toglie davvero, e il peso cala.
 
 E c'è un regalo. Lontano dal fondo la pendenza è grande, quindi le mosse sono lunghe. Vicino al fondo la
 pendenza è piccola, quindi le mosse si accorciano **da sole**. Il peso rallenta e si ferma dove deve, senza
@@ -72,7 +79,8 @@ python3 lessons/05-training/lesson.py --start 0 --moves 20
 ```
 
 Guarda la colonna del peso: 0, poi 0,45, poi 0,63, 0,70… e si ferma a **0,755**. È lo stesso fondo che nella
-lezione 03 avevi trovato provando 38 pesi. Stavolta nessuno ha guardato la valle: il peso è sceso da solo.
+lezione 03 avevi trovato provando 38 pesi. Stavolta nessuno ha guardato la valle: il peso è **cresciuto** da solo
+da 0 a 0,755, e intanto la loss è **scesa** quasi a zero.
 E guarda le mosse: la prima è lunga 0,45, la quinta 0,01. Si accorciano da sole.
 </details>
 

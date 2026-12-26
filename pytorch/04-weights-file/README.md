@@ -57,7 +57,8 @@ Numeri e basta. `0.weight` sono i pesi del primo strato: 32 neuroni, 64 ingressi
 immagine, nessuna regola scritta: solo 2410 manopole nella posizione giusta.
 </details>
 
-**Passo 3.** Usiamolo, **senza addestrare**: chiediamogli una cifra dell'esame.
+**Passo 3.** Usiamolo, **senza addestrare**: chiediamogli una cifra dell'esame. Attento al 7: è il **numero
+dell'immagine**, non la cifra. Dentro l'immagine numero 7 c'è disegnato uno **zero**, ed è quello che deve rispondere.
 
 ```
 .venv/bin/python pytorch/04-weights-file/lesson.py --ask 7

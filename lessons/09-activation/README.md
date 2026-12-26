@@ -82,7 +82,8 @@ Con gli interruttori aperti dice −0,25; con tutti e due chiusi, 0,75. Tagliand
 giusta, ma i numeri sono scomodi: uno è addirittura negativo, e lo 0,25 non è un no convinto.
 </details>
 
-**Passo 2.** Ora **con** la sigmoide.
+**Passo 2.** Ora mettiamo la sigmoide e **addestriamo il neurone da capo**. Non è un ritocco alle risposte di prima: a ogni mossa i
+pesi si correggono tenendo conto anche della curva.
 
 ```
 python3 lessons/09-activation/lesson.py --circuit series --activation sigmoid
@@ -102,9 +103,13 @@ due interruttori in serie, attivazione: sigmoide, learning rate 1
 ```
 
 Adesso le risposte sono chiare: 0,00 – 0,06 – 0,06 per le tre combinazioni spente, **0,93** per l'unica
-accesa. Guarda i pesi: ogni interruttore vale circa 5,5, e il bias è −8,3. Un interruttore solo (5,5 − 8,3)
-dà una somma negativa: spento. Tutti e due (11 − 8,3) la rendono positiva: acceso. Il neurone ha imparato
-che **servono tutti e due**.
+accesa. Guarda i pesi: sono diversi da quelli del passo 1. Ogni interruttore vale 5,48, e il bias è −8,31. Rifacciamo i
+conti:
+
+- un interruttore solo: 5,48 − 8,31 = −2,83. La somma è negativa, e la sigmoide la schiaccia a 0,06: **spento**;
+- tutti e due: 5,48 + 5,48 − 8,31 = 2,65. La somma è positiva, e la sigmoide la porta a 0,93: **acceso**.
+
+Il neurone ha imparato che **servono tutti e due**.
 </details>
 
 **Passo 3.** Stesso neurone, altro circuito: due interruttori **in parallelo**. Basta chiuderne uno.

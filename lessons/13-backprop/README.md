@@ -17,14 +17,15 @@ finale, esce la risposta. Lungo la strada ci si **segna tutte le risposte interm
 
 **All'indietro.** Si parte dall'errore sulla risposta finale.
 
-- Per il **neurone finale** è la lezione 12, tale e quale: colpa di partenza, indietro attraverso la sua
-  sigmoide, divisa fra i suoi pesi in base ai suoi ingressi (che qui sono le risposte del primo strato).
-- Poi la tappa nuova. Quanta colpa tocca a un **neurone del primo strato**? Dipende da quanto il neurone finale
-  lo ha ascoltato, cioè dal **peso che li collega**. Peso grande: gli ha dato retta, tanta colpa. Peso vicino a
-  zero: l'ha ignorato, quasi niente. Peso negativo: gli ha dato retta **al contrario**, e la colpa cambia segno.
-  In numeri: `colpa del finale × peso che li collega`.
-- Arrivata lì, la colpa fa quello che sa: indietro attraverso la sigmoide di quel neurone, e divisa fra i
-  suoi pesi in base agli interruttori.
+- Per il **neurone finale** è la lezione 12, tale e quale. I suoi ingressi, qui, sono le risposte del primo strato.
+- Poi la tappa nuova: passare dal neurone finale a un **neurone del primo strato**. È un altro ingranaggio della fila, e conta
+  quanto il **peso che li collega**: `colpa del finale × peso che li collega`. Peso grande: quel neurone ha contato molto, e gli
+  torna tanta colpa. Peso vicino a zero: quasi niente. Peso negativo: spingeva al contrario, e la colpa **cambia segno**.
+- Arrivata lì, la colpa fa quello che sa: attraversa la sigmoide di quel neurone, e arriva ai suoi pesi moltiplicata per i suoi
+  ingressi, gli interruttori.
+
+Attento a non confondere due numeri: il **peso** è la manopola com'è adesso, e qui si legge soltanto; la **pendenza** è quello che
+stiamo calcolando. I pesi si correggono dopo, tutti insieme, a giro finito.
 
 ![Una freccia va avanti per calcolare la risposta, una torna indietro per distribuire la colpa.](backprop.svg)
 

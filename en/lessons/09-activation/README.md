@@ -81,7 +81,8 @@ With both switches open it says −0.25; with both closed, 0.75. If we cut at 0.
 awkward: one is even negative, and 0.25 is not a very firm no.
 </details>
 
-**Step 2.** Now **with** the sigmoid.
+**Step 2.** Now we add the sigmoid and **train the neuron from scratch**. It is not a touch-up of the answers above: at every move the weights
+are corrected taking the curve into account too.
 
 ```
 python3 en/lessons/09-activation/lesson.py --circuit series --activation sigmoid
@@ -101,8 +102,12 @@ two switches in series, activation: sigmoid, learning rate 1
 ```
 
 Now the answers are clear: 0.00 – 0.06 – 0.06 for the three combinations with the lamp off, **0.93** for the only one with the lamp
-on. Look at the weights: each switch is worth about 5.5, and the bias is −8.3. One switch alone (5.5 − 8.3) gives a negative sum: off.
-Both (11 − 8.3) make it positive: on. The neuron has learned that **it takes both**.
+on. Look at the weights: they are different from those of step 1. Each switch is worth 5.48, and the bias is −8.31. Let's do the sums:
+
+- one switch alone: 5.48 − 8.31 = −2.83. The sum is negative, and the sigmoid squashes it to 0.06: **off**;
+- both: 5.48 + 5.48 − 8.31 = 2.65. The sum is positive, and the sigmoid takes it to 0.93: **on**.
+
+The neuron has learned that **it takes both**.
 </details>
 
 **Step 3.** Same neuron, another circuit: two switches **in parallel**. Closing one is enough.

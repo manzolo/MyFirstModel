@@ -43,9 +43,9 @@ def main(argv=None):
     if abs(value) < 0.01:
         print("  it is flat: you are at the bottom of the valley")
     elif value < 0:
-        print("  going right means downhill: the weight must grow")
+        print("  if the weight grows, the loss drops: the weight must grow")
     else:
-        print("  going right means uphill: the weight must shrink")
+        print("  if the weight grows, the loss rises: the weight must shrink")
 
 
 if __name__ == "__main__":

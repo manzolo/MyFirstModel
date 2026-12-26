@@ -12,28 +12,37 @@ We need a way to get all the slopes **with a single calculation**. We build it i
 
 ## The idea
 
-Back to the neuron of lesson 09 (switches in series). When it gets something wrong, let's ask a mechanic's question: **who is to blame?** Which weight, and
-how much?
+Back to the neuron of lesson 09 (switches in series). The question is always the one from lesson 04, once per weight: **"if I increase it by a hair, how much
+does the loss change?"** So far we answered by trying. Now we get there with a calculation.
 
-The answer comes from walking **backwards**, from the error to the weights. Let's do it with a real example: the first switch is closed (1), the second open
-(0), so the lamp is off and the right answer is 0. The neuron, with weights that are still wrong, answers 0.65.
+But a weight does not touch the loss directly. It changes the **sum**, the sum changes the **answer**, and the answer changes the **loss**:
 
-**Stage 1: from the loss to the answer.** If the answer went up by a hair, how much would the loss go up? The loss is the square of the mistake, and for
-squares there is a very handy rule: **the slope of the square is twice the number**. Try it: 0.60 squared is 0.3600; 0.61 squared is 0.3721. The number went up
-by 0.01, the square by about 0.012: a little over 1.2 times as much, that is, twice 0.60. So stage 1 is `2 × mistake`, divided by 4 because the loss is an
-average over four examples.
+```
+weight → sum → answer → loss
+```
 
-**Stage 2: through the sigmoid.** The sigmoid is steep in the middle and flat at the ends (look at the curve in lesson 09). Where it is steep, moving the sum
-moves the answer a lot; where it is flat, hardly at all. Here too there is a ready-made rule: its slope is `answer × (1 − answer)`. At 0.5 it gives 0.25, the
-maximum; at 0.99 it gives 0.01. The blame is **multiplied** by this number.
+It is a row of gears. If the first turns the second twice as fast, and the second turns the third three times as fast, from the first to the third it is
+2 × 3 = 6 times. So: we find how much each gear counts, and **we multiply**. We start from the end, from the loss, and walk **backwards**.
 
-**Stage 3: from the sum to the weights.** Each weight enters the sum multiplied by its input. If the input is 0 (switch open), that weight did nothing in this
-example: zero blame. If it is 1, it takes the full blame. The bias always enters, so it always takes it all.
+Let's do it with a real example: the first switch is closed (1), the second open (0), so the lamp is off and the right answer is 0. The neuron, with weights that
+are still wrong, answers 0.6457.
 
-The number that reaches each weight, added up over the four examples, **is its slope**: the same one we were looking for by nudging, but found by computing the
-neuron only once per example.
+**Stage 1: from the loss to the answer.** The loss is the square of the mistake, and for squares there is a very handy rule: **the slope of the square is twice
+the number**. Try it: 0.60 squared is 0.3600; 0.61 squared is 0.3721. The number went up by 0.01, the square by about 0.012: about 1.2 times as much, that is,
+twice 0.60. Then we divide by 4, because the loss is the average of four examples. Here: `2 × 0.6457 ÷ 4 ≈ 0.3228`.
 
-"Blame" is only an image; underneath there is a slope, and like all slopes it has a **sign**: plus means "this weight must shrink", minus "it must grow".
+**Stage 2: through the sigmoid.** The sigmoid is steep in the middle and flat at the ends (look at the curve in lesson 09). Here too there is a ready-made rule: its
+slope is `answer × (1 − answer)`. Here: `0.6457 × 0.3543 ≈ 0.2288`. It is the second gear, so we multiply: `0.3228 × 0.2288 ≈ 0.0739`.
+
+**Stage 3: from the sum to the weights.** Each weight enters the sum multiplied by its input, so the last gear **is the input**. The first switch is 1:
+`0.0739 × 1 = 0.0739`. The second is 0: `0.0739 × 0 = 0`. In this example its weight counts for nothing: even if you change it, the sum stays the same. The bias enters the
+sum as it is: 0.0739.
+
+These are the three slopes for this example, rounded: 0.07 – 0 – 0.07. We do the same for the other three examples, add them up, and we have the real slopes: the same ones we
+found by nudging, but computing the neuron only once per example.
+
+The number that travels back we will call **blame**, but it is only a nickname: it says how much the loss would change if that piece increased by a hair. It is not a cake to cut into slices: the first weight
+and the bias get 0.07 **each**. And it has a sign, like every slope: plus means "this weight must shrink", minus "it must grow".
 
 ## The code
 
@@ -77,8 +86,8 @@ backward
            to the bias:    0.0739
 ```
 
-Going forward we compute the answer: 0.65 instead of 0. Coming back, the blame starts at 0.32, goes through the sigmoid and becomes 0.07, then it is shared out: all
-of it to weight 1 and to the bias, **nothing** to weight 2, because its switch was open.
+Going forward we compute the answer: 0.65 instead of 0. Coming back, the blame starts at 0.32 and going through the sigmoid it becomes 0.07. It arrives in full both at
+weight 1 and at the bias. At weight 2 **zero** arrives, because its switch was open.
 </details>
 
 **Step 2.** The same for all four examples, added up. On the left the slopes found by nudging, on the right the ones from the formula.

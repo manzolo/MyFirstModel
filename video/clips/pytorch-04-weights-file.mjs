@@ -11,8 +11,9 @@ export const scenes = [
         "We train the digits network and save. Twelve kilobytes: less than a small photo", a => a.expected(1, "salvata")),
     s("two", "Passo 2", "Guardiamoci dentro. Quattro tabelle di numeri, 2410 in tutto. Nessuna immagine, nessuna regola scritta",
         "Let's look inside. Four tables of numbers, 2410 in all. No pictures, no written rules", a => a.expected(2, "in tutto")),
-    s("three", "Passo 3", "Adesso lo usiamo senza addestrare niente. Gli mostro una cifra, e risponde subito: zero",
-        "Now we use it without training anything. I show it a digit, and it answers at once: zero", a => a.expected(3, "la risposta")),
+    s("three", "Passo 3", "Adesso lo usiamo senza addestrare. Scelgo l'immagine numero sette. Attento: sette è il numero dell'immagine, dentro è disegnato uno zero",
+        "Now we use it without training. I pick picture number seven. Careful: seven is the number of the picture, inside there is a zero", a => a.text("Attento al 7")),
+    s("three-see", "", "E il modello risponde subito: zero", "And the model answers at once: zero", a => a.expected(3, "la risposta")),
     s("end", "In breve", "Addestrare costa, usare costa pochissimo. E un modello è aperto del tutto solo se ci sono anche il codice e i dati, come qui",
         "Training is costly, using costs very little. And a model is fully open only if the code and the data are there too, as here", a => a.text("Pesi aperti")),
 ];

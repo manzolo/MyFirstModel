@@ -20,23 +20,27 @@ Se la rete sa rispondere, scrive: indovina una lettera, la aggiunge al testo, e 
 E gli esempi con la risposta giusta? Sono **gratis**: ogni pezzo di un libro ne è pieno. Dopo «C'era una vol» viene «t»: lo dice il
 libro. Useremo *Pinocchio*: 238 mila lettere, quindi più di duecentomila esempi.
 
-Seguiamo il viaggio di un esempio. Ci sono tre pezzi nuovi, uno per tappa.
+Seguiamo il viaggio di un esempio solo, dall'inizio alla fine. Il modello ha davanti 16 segni, spazi compresi: `l povero buratti`. Deve
+dire quale viene dopo.
 
-**Le lettere non sono numeri.** Allora a ogni lettera diamo un gruppetto di 24 numeri, a caso all'inizio, e li lasciamo correggere
-dall'addestramento come tutti gli altri pesi. Si chiama **embedding**. Le 16 lettere, messe in fila, diventano 16 × 24 = 384 numeri:
-sono gli ingressi della rete.
+**1. Dalle lettere ai numeri.** La rete sa fare i conti solo coi numeri. Allora c'è una tabella, con una riga di 24 numeri per ogni
+lettera: ogni volta che compare una «b» si prende la riga della «b». All'inizio quei numeri sono a caso, e l'addestramento li corregge
+come tutti gli altri pesi. La tabella si chiama **embedding**. Le 16 righe, messe in fila, fanno 16 × 24 = 384 numeri: sono gli
+ingressi della rete.
 
-Poi c'è uno strato di 512 neuroni, come quelli che conosci. Cambia solo l'attivazione: al posto della sigmoide c'è la **ReLU**, la più
-semplice che esista. Se la somma è negativa risponde 0, se è positiva la lascia com'è.
+**2. Dentro la rete.** C'è uno strato di 512 neuroni, come quelli che conosci: somma pesata, più bias. Cambia solo l'attivazione: al
+posto della sigmoide c'è la **ReLU**, la più semplice che esista. Se la somma è negativa risponde 0, se è positiva la lascia com'è.
 
-**La risposta è una fra 69** (tutte le lettere, maiuscole, spazi e punteggiatura). Come per le cifre: un neurone finale per ognuna.
-Poi i 69 punteggi si trasformano in **probabilità** che sommate fanno 100%. Questa trasformazione si chiama **softmax**.
+**3. Dai numeri alla lettera.** In fondo ci sono 69 neuroni, uno per ogni segno che compare nel libro (lettere, maiuscole, spazi,
+punteggiatura). Come per le cifre: ognuno dà il suo punteggio. Poi i 69 punteggi diventano **probabilità**, che tutte insieme fanno
+100%. Questo passaggio si chiama **softmax**.
 
-**La loss** qui guarda una cosa sola: quanta probabilità il modello aveva dato alla lettera giusta. Tanta, loss bassa. Poca, loss
-alta. Si chiama **cross-entropy**.
+**4. Il voto.** Il libro dice che dopo veniva «n». La loss guarda una cosa sola: quanta probabilità il modello aveva dato proprio alla
+«n». Tanta, loss bassa. Poca, loss alta. Si chiama **cross-entropy**.
 
-Tutto il resto è il solito cerchio, con due accorgimenti per fare prima: a ogni mossa non si guardano tutti gli esempi ma 512 presi a
-caso, e la mossa la fa **Adam**, un ottimizzatore che regola da solo la lunghezza del passo per ogni peso.
+**5. La correzione.** È il solito cerchio: la colpa torna indietro, fino ai numeri della tabella, e tutti i pesi si spostano un po'.
+Con due accorgimenti per fare prima: a ogni mossa si guardano 512 esempi presi a caso, non tutti; e la mossa la fa **Adam**, un
+ottimizzatore che tiene conto anche delle mosse di prima e regola da solo la lunghezza del passo per ogni peso.
 
 ## Proviamo
 
@@ -113,7 +117,9 @@ Non vuol dire niente, eppure guardalo bene: le parole hanno la lunghezza giusta,
 dialoghi, e molte parole sono italiane davvero. Nessuno gli ha insegnato cos'è una parola.
 </details>
 
-**Passo 4.** C'è una manopola per quando scrive: la **temperatura**. Bassa, sceglie quasi sempre la lettera più probabile. Alta, osa.
+**Passo 4.** Quando scrive, il modello non prende sempre la lettera più probabile: **tira a sorte**, e le più probabili escono più
+spesso. La **temperatura** è la manopola di questo sorteggio. Bassa, vincono quasi sempre le favorite. Alta, hanno più speranze anche
+le altre. I pesi non cambiano.
 
 ```
 .venv/bin/python pytorch/05-writer/lesson.py --write 300 --temperature 1.5

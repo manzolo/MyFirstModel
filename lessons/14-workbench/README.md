@@ -66,8 +66,10 @@ buco 4: la mossa
 Prima di andare avanti, scegline uno per buco e scrivi le quattro cifre da qualche parte.
 </details>
 
-**Passo 2.** Monta. Parti da 1111, che è sbagliato, e correggi un buco alla volta finché non leggi «funziona!».
-Una correzione giusta può non bastare a vedere un miglioramento: finché resta un altro pezzo sbagliato, può esplodere lo stesso.
+**Passo 2.** Monta. Parti da 1111: alcuni pezzi sono giusti, altri no. Confrontala con le quattro cifre che hai scritto, e correggi
+un buco alla volta finché non leggi «funziona!». Prima di premere, prova a dire **cosa** stai correggendo: il conto della pizzeria,
+il voto, la pendenza o il verso della mossa. Una correzione giusta può non bastare a vedere un miglioramento: finché resta un altro
+pezzo sbagliato, può esplodere lo stesso.
 
 ```
 python3 lessons/14-workbench/lesson.py --choices 1111

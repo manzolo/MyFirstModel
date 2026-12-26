@@ -18,7 +18,7 @@ e la camminata era di 1,5, lo sbaglio è −0,5.
 **Due: lo eleviamo al quadrato**, cioè lo moltiplichiamo per sé stesso. −0,5 × −0,5 fa 0,25. Perché? Per
 due ragioni:
 
-- il quadrato è sempre positivo. Se sommassimo gli sbagli così come sono, uno sbaglio di −0,5 e uno di +0,5
+- il quadrato non è mai negativo. Se sommassimo gli sbagli così come sono, uno sbaglio di −0,5 e uno di +0,5
   darebbero zero, e un modello che sbaglia sempre sembrerebbe perfetto;
 - uno sbaglio grosso pesa molto più di tanti piccoli: sbagliare di 2 costa 4, sbagliare di 0,5 costa 0,25.
 

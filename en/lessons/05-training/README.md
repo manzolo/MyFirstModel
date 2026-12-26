@@ -17,8 +17,15 @@ In numbers, one **move** is this:
 new weight = old weight − a small piece of the slope
 ```
 
-The **minus** is there to go *against* the slope. If the slope is negative (downhill is to the right), taking away a
-negative number makes the weight grow: correct. If it is positive, the weight shrinks: correct again.
+The **minus** is there to go the opposite way to the sign of the slope, as we saw in lesson 04. Let's make the first move by hand. The
+weight is 0, its slope is −45.3, and the small piece is one hundredth: −0.453.
+
+```
+new weight = 0 − (−0.453) = 0 + 0.453 = 0.453
+```
+
+Taking away −0.453 is like adding 0.453: if someone takes a 5 euro debt off you, it is like having 5 more. So the weight
+**grows**, and the loss **drops**, from 17.1 to 2.7. If the slope is positive we really do take away, and the weight shrinks.
 
 And there is a gift. Far from the bottom the slope is large, so the moves are long. Near the bottom the slope is small, so
 the moves get shorter **by themselves**. The weight slows down and stops where it should, without anyone telling it "that's
@@ -70,8 +77,8 @@ python3 en/lessons/05-training/lesson.py --start 0 --moves 20
 ```
 
 Look at the weight column: 0, then 0.45, then 0.63, 0.70… and it stops at **0.755**. It is the same bottom you found in
-lesson 03 by trying 38 weights. This time nobody looked at the valley: the weight went down by itself. And look at the
-moves: the first is 0.45 long, the fifth 0.01. They get shorter by themselves.
+lesson 03 by trying 38 weights. This time nobody looked at the valley: the weight **grew** by itself from 0 to 0.755, while
+the loss **dropped** almost to zero. And look at the moves: the first is 0.45 long, the fifth 0.01. They get shorter by themselves.
 </details>
 
 **Step 2.** What if it started from the other side of the valley? Try 1.5.

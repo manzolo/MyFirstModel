@@ -25,9 +25,14 @@ accesa:
 
 ![Tre riquadri con le quattro posizioni dei due interruttori. In serie e in parallelo una retta separa le accese dalle spente; nella luce delle scale no.](one-line.svg)
 
-Un neurone fa una somma pesata: in questo disegno equivale a **tirare una riga dritta** e dire «di qua sì,
-di là no». Per la serie e il parallelo una riga basta. Per la luce delle scale no: i due punti gialli stanno
-agli angoli opposti, e nessuna riga dritta li separa dai bianchi.
+Attento: questo disegno non è la valle. Qui i due lati sono i **due interruttori**, e ogni punto è una combinazione.
+
+Da dove viene la riga? Il neurone fa la sua somma pesata. Se è positiva, la sigmoide risponde più di 0,5: «sì». Se è negativa,
+risponde meno di 0,5: «no». In mezzo ci sono i punti dove la somma fa zero, e quei punti stanno tutti su una **riga dritta**: è il
+confine fra il sì e il no. Cambiare pesi e bias vuol dire solo spostare la riga, o inclinarla.
+
+Per la serie e il parallelo una riga basta. Per la luce delle scale no: i due punti gialli stanno agli angoli opposti, e nessuna
+riga dritta li separa dai bianchi.
 
 Come lo risolverebbe un elettricista? A pezzi. «La lampadina è accesa se **almeno uno** è chiuso, ma **non
 tutti e due**.» Sono due domande che un neurone sa fare (la prima è il parallelo, la seconda la serie!),

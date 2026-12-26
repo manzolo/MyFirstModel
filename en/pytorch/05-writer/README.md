@@ -19,20 +19,21 @@ If the network can answer, it can write: it guesses a letter, adds it to the tex
 And the examples with the right answer? They are **free**: every stretch of a book is full of them. In a story, after "once upon a tim" comes "e": the book says so. We will use *Pinocchio*, in the **original Italian**: 238
 thousand letters, so more than two hundred thousand examples. You don't need to read Italian: neither does the model.
 
-Let's follow the journey of one example. There are three new pieces, one per stage.
+Let's follow the journey of a single example, from start to finish. The model has 16 signs in front of it, spaces included: `l povero buratti` (the end of "the poor puppe…"). It has to say which one comes next.
 
-**Letters are not numbers.** So we give each letter a little group of 24 numbers, random at the start, and let the training correct them like all the other weights. This is called an **embedding**. The 16 letters, in a row, become
-16 × 24 = 384 numbers: they are the inputs of the network.
+**1. From letters to numbers.** The network can only calculate with numbers. So there is a table, with a row of 24 numbers for each letter: every time a "b" appears, we take the row of the "b". At the start those numbers are random, and
+the training corrects them like all the other weights. The table is called an **embedding**. The 16 rows, one after the other, make 16 × 24 = 384 numbers: they are the inputs of the network.
 
-Then there is a layer of 512 neurons, like the ones you know. Only the activation changes: instead of the sigmoid there is the **ReLU**, the simplest there is. If the sum is negative it answers 0, if it is positive it leaves it as it is.
+**2. Inside the network.** There is a layer of 512 neurons, like the ones you know: weighted sum, plus bias. Only the activation changes: instead of the sigmoid there is the **ReLU**, the simplest there is. If the sum is negative it answers
+0, if it is positive it leaves it as it is.
 
-**The answer is one out of 69** (all the letters, capitals, spaces and punctuation). As with the digits: one final neuron for each. Then the 69 scores are turned into **probabilities** that add up to 100%. This transformation is called
-**softmax**.
+**3. From numbers to a letter.** At the end there are 69 neurons, one for each sign that appears in the book (letters, capitals, spaces, punctuation). As with the digits: each gives its score. Then the 69 scores become **probabilities**, which
+all together make 100%. This step is called **softmax**.
 
-**The loss** here looks at one thing only: how much probability the model had given to the right letter. A lot, low loss. A little, high loss. It is called **cross-entropy**.
+**4. The mark.** The book says that next came "n". The loss looks at one thing only: how much probability the model had given to that "n". A lot, low loss. A little, high loss. It is called **cross-entropy**.
 
-Everything else is the usual circle, with two adjustments to go faster: at each move we don't look at all the examples but at 512 picked at random, and the move is made by **Adam**, an optimizer that adjusts the length of the step by
-itself for each weight.
+**5. The correction.** It is the usual circle: the blame travels back, all the way to the numbers in the table, and all the weights shift a little. With two adjustments to go faster: at each move we look at 512 examples picked at random, not
+at all of them; and the move is made by **Adam**, an optimizer that also takes the previous moves into account and adjusts the length of the step by itself for each weight.
 
 ## Let's try
 
@@ -104,7 +105,8 @@ condutto il braccipo promette per la volte e che cosa se no
 It means nothing, not even to an Italian. And yet look closely: the words have the right length, there are the spaces, the commas, the dashes of the dialogues, and many of the words really are Italian. Nobody taught it what a word is.
 </details>
 
-**Step 4.** There is a knob for when it writes: the **temperature**. Low, it almost always picks the most likely letter. High, it dares.
+**Step 4.** When it writes, the model does not always take the most likely letter: it **draws lots**, and the likely ones come up more often. The **temperature** is the knob of this draw. Low, the favourites almost always win. High, the others have
+a better chance too. The weights don't change.
 
 ```
 .venv/bin/python en/pytorch/05-writer/lesson.py --write 300 --temperature 1.5

@@ -64,8 +64,9 @@ hole 4: the move
 Before going on, choose one per hole and write the four digits down somewhere.
 </details>
 
-**Step 2.** Assemble. Start from 1111, which is wrong, and correct one hole at a time until you read "it works!". One right correction may not be enough to see an improvement: as long as
-another piece is wrong, it can blow up all the same.
+**Step 2.** Assemble. Start from 1111: some pieces are right, others are not. Compare it with the four digits you wrote down, and correct one hole at a time until you read "it
+works!". Before you press, try to say **what** you are correcting: the pizzeria's sum, the mark, the slope or the direction of the move. One right correction may not be enough to see
+an improvement: as long as another piece is wrong, it can blow up all the same.
 
 ```
 python3 en/lessons/14-workbench/lesson.py --choices 1111
